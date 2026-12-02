@@ -279,6 +279,14 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 .cpdays{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cpdays button{display:flex;flex-direction:column;align-items:center;min-height:58px;border-radius:12px;background:var(--card);border:1px solid var(--line);position:relative}
 .cpdays small{font-size:11px;color:var(--mut)}.cpdays b{font-size:17px}.cpdays i{position:absolute;top:2px;right:6px;color:var(--up);font-style:normal}.cpdays button.on{background:var(--red);border-color:var(--red)}.cpdays button.on b,.cpdays button.on small{color:#fff}
 .fsrc{margin-top:3px;color:var(--mut)!important}
+.fmic summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none}.fmic summary::-webkit-details-marker{display:none}
+.mrow{display:grid;grid-template-columns:110px 1fr 74px;gap:8px;align-items:center;padding:5px 0;font-size:14px;border-top:1px solid var(--line)}.mrow:first-of-type{margin-top:8px}
+.mbg2{height:6px;background:var(--soft);border-radius:4px;overflow:hidden}.mbg2 i{display:block;height:100%;background:#3a8ee2;border-radius:4px}.mbg2 i.full{background:var(--up)}.mbg2 i.lim{background:#e6a823}.mbg2 i.lover{background:var(--red)}
+.mv{text-align:right;font-weight:600}.mv small{display:block;font-weight:400;color:var(--mut);font-size:11px}.fmx{flex-basis:100%;color:var(--mut)}
+.sprow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}.sprow:first-of-type{border-top:0}
+.spchk{width:34px;height:34px;min-height:34px;border-radius:50%;border:2px solid var(--line);padding:0;color:#fff;font-size:18px;flex:none}.spchk.on{background:var(--up);border-color:var(--up)}
+.spname{flex:1;text-align:left;padding:0;font-weight:400;min-height:40px}.spname small{display:block;color:var(--mut);font-size:13px}
+.mwarn{background:light-dark(#fdecec,#3a1717);color:var(--red);border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}.mul span:first-child{color:var(--red);font-weight:700}
 .skipped{color:var(--mut);font-size:14px;margin:4px 2px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .last{color:var(--mut);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
@@ -322,7 +330,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v38</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v39</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><div class="me"><button class="ava" id="ava" aria-label="Profile photo">👤</button><input id="avaf" type="file" accept="image/*" hidden><div><h1>Gym Logging</h1><button class="who" id="who"></button></div></div><div class="seg" aria-label="Units"><button id="u-kg">kg</button><button id="u-lb">lb</button></div></div>
   <div class="secs" id="secs"><button data-sec="gym">🏋️ Gym</button><button data-sec="food">🍽️ Macros</button><button data-sec="team">👥 Social</button></div>
@@ -693,7 +701,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v38</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v39</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1511,10 +1519,11 @@ const r0=n=>Math.round(n).toLocaleString();
 const mealNow=()=>{const h=new Date().getHours();return h<11?'Breakfast':h<16?'Lunch':h<21?'Dinner':'Snacks'};
 function fgrams(p,amt,unit){if(/^s\d$/.test(unit))return amt*(((p.servs||[])[+unit[1]]||{}).g||100);return unit==='serving'?amt*((p.serv&&p.serv.g)||100):amt*(FU[unit]||1)}
 const svShort=l=>String(l||'').replace(/^1\s+/,'').replace(/,.*$/,'');
-function fmac(e){if(e.q)return {kcal:e.q.kcal||0,p:e.q.p||0,c:e.q.c||0,f:e.q.f||0};const p=(S.foods||{})[e.k];if(!p)return {kcal:0,p:0,c:0,f:0};const k=fgrams(p,e.amt,e.unit)/100,x=p.per100;return {kcal:x.kcal*k,p:x.p*k,c:x.c*k,f:x.f*k}}
+function spOf(e){return (S.supps||[]).find(x=>x.id===e.sp)}
+function fmac(e){if(e.sp){const sp=spOf(e),a=e.amt||1;return sp?{kcal:(sp.kcal||0)*a,p:(sp.p||0)*a,c:(sp.c||0)*a,f:(sp.f||0)*a}:{kcal:0,p:0,c:0,f:0}}if(e.q)return {kcal:e.q.kcal||0,p:e.q.p||0,c:e.q.c||0,f:e.q.f||0};const p=(S.foods||{})[e.k];if(!p)return {kcal:0,p:0,c:0,f:0};const k=fgrams(p,e.amt,e.unit)/100,x=p.per100;return {kcal:x.kcal*k,p:x.p*k,c:x.c*k,f:x.f*k}}
 function dayTot(d){return (S.food||[]).filter(e=>e.date===d).reduce((a,e)=>{const m=fmac(e);a.kcal+=m.kcal;a.p+=m.p;a.c+=m.c;a.f+=m.f;return a},{kcal:0,p:0,c:0,f:0})}
-const fname=e=>e.q?e.q.n:((S.foods||{})[e.k]||{}).name||'Food';
-const famt=e=>{if(e.q)return 'Quick add';if(/^s\d$/.test(e.unit)){const p=(S.foods||{})[e.k],sv=p&&p.servs&&p.servs[+e.unit[1]];return `${r1(e.amt)} × ${sv?svShort(sv.label):'serving'}`}return `${r1(e.amt)} ${e.unit==='serving'?(e.amt==1?'serving':'servings'):e.unit}`};
+const fname=e=>e.sp?((spOf(e)||{}).name||'Supplement'):e.q?e.q.n:((S.foods||{})[e.k]||{}).name||'Food';
+const famt=e=>{if(e.sp){const sp=spOf(e);return `${r1(e.amt||1)} × ${sp&&sp.serv||'serving'}`}if(e.q)return 'Quick add';if(/^s\d$/.test(e.unit)){const p=(S.foods||{})[e.k],sv=p&&p.servs&&p.servs[+e.unit[1]];return `${r1(e.amt)} × ${sv?svShort(sv.label):'serving'}`}return `${r1(e.amt)} ${e.unit==='serving'?(e.amt==1?'serving':'servings'):e.unit}`};
 function suggestT(){const bw=[...S.body].sort((a,b)=>a.date<b.date?-1:1).pop(),kg=bw?bw.kg:75,ph=S.phase||'maint';
   const kcal=Math.round(kg*(ph==='cut'?28:ph==='bulk'?36:32)/10)*10,p=Math.round(kg*2.0),f=Math.round(kg*0.8),c=Math.max(0,Math.round((kcal-p*4-f*9)/4));return {kcal,p,c,f}}
 function bar(lbl,v,t,cls){const pc=t?Math.min(100,v/t*100):0,over=t&&v>t*1.05;return `<div class="fmb"><div class="mbt"><b>${lbl}</b><span>${r0(v)}${t?` / ${r0(t)}`:''} g</span></div><div class="mbg"><i class="${cls}${over?' over':''}" style="width:${pc}%"></i></div></div>`}
@@ -1529,12 +1538,13 @@ function renderToday(){const d=fday(),T=S.macroT,tot=dayTot(d),es=(S.food||[]).f
     ${T?`<div class="mbg big"><i class="k${tot.kcal>T.kcal*1.05?' over':''}" style="width:${Math.min(100,tot.kcal/T.kcal*100)}%"></i></div>`:''}
     ${bar('Protein',tot.p,T&&T.p,'p')}${bar('Carbs',tot.c,T&&T.c,'c')}${bar('Fat',tot.f,T&&T.f,'f')}
     ${T?`<button class="mini" id="ftset" style="margin-top:8px">Edit targets</button>`:''}</div>
+   ${micCard(d)}
    ${T?'':`<div class="card"><b>Set your daily targets</b><div class="note" style="margin:4px 0 8px">Starting point from your weight and phase. Adjust anytime.</div>${tForm(suggestT())}</div>`}
    <div class="facts"><button data-fa="scan"><span>▦</span>Scan barcode</button><button data-fa="label"><span>🏷️</span>Label photo</button><button data-fa="search"><span>🔍</span>Search</button><button data-fa="quick"><span>✏️</span>Quick add</button></div>
    ${rec.length?`<div class="lbl">Recent · tap to add again</div><div class="frec">${rec.map(e=>`<button data-frec="${esc(e.k)}">${esc(fname(e))}</button>`).join('')}</div>`:''}
    ${FMEALS.map(m=>{const xs=es.filter(e=>e.meal===m);const k=xs.reduce((a,e)=>a+fmac(e).kcal,0);
      return `<div class="card fmeal"><div class="lh"><b>${m}</b><span class="note" style="margin:0">${xs.length?r0(k)+' kcal':''}</span></div>
-      ${xs.map(e=>{const x=fmac(e);return `<button class="fitem" data-fe="${e.id}"><span><b>${esc(fname(e))}</b><small>${esc(famt(e))} · P ${r0(x.p)} · C ${r0(x.c)} · F ${r0(x.f)}</small></span><span class="fkc">${r0(x.kcal)}</span></button>`}).join('')||`<div class="note" style="margin:4px 0 0">Nothing yet</div>`}<button class="fmadd" data-fmadd="${m}">+ Add food</button></div>`}).join('')}`}
+      ${xs.map(e=>{const x=fmac(e);return `<button class="fitem" data-fe="${e.id}"><span><b>${esc(fname(e))}</b><small>${esc(famt(e))} · P ${r0(x.p)} · C ${r0(x.c)} · F ${r0(x.f)}</small></span><span class="fkc">${r0(x.kcal)}</span></button>`}).join('')||`<div class="note" style="margin:4px 0 0">Nothing yet</div>`}<button class="fmadd" data-fmadd="${m}">+ Add food</button></div>`}).join('')}${suppCard(d)}`}
 function mealMenu(m){FMEAL=m;const rec=[],seen=new Set();[...(S.food||[])].reverse().forEach(e=>{if(e.k&&!seen.has(e.k)&&S.foods&&S.foods[e.k]&&rec.length<8){seen.add(e.k);rec.push(e)}});
   const usual=[...new Set((S.food||[]).filter(e=>e.meal===m&&e.k&&S.foods&&S.foods[e.k]).map(e=>e.k).reverse())].slice(0,6);
   fopen(`${FHD('Add to '+m)}<div class="facts"><button data-fa="scan"><span>▦</span>Scan barcode</button><button data-fa="label"><span>🏷️</span>Label photo</button><button data-fa="search"><span>🔍</span>Search</button><button data-fa="quick"><span>✏️</span>Quick add</button></div>
@@ -1594,10 +1604,40 @@ function usdaSearch(q,flt){USYN.forEach(([r,v])=>q=q.toLowerCase().replace(r,v))
     for(const t of toks){const i=n.indexOf(t);if(i<0){ok=false;break}sc+=n[i-1]===' '?2:0.4}if(!ok)continue;
     if(n.startsWith(' '+toks[0]))sc+=2;if(UPOP.some(r=>r.test(n)))sc+=3.5;if(UPEN.test(n)&&!toks.some(t=>UPEN.test(' '+t+' ')))sc-=3;if(/ (dehydrated|powder|dried|dry mix|freeze dried) /.test(n)&&!toks.some(t=>/dri|dry|powder|dehyd/.test(t)))sc-=1;if(/ (cooked|roasted|grilled|boiled|baked|broiled) /.test(n))sc+=0.6;if(/ raw /.test(n)&&!toks.includes('raw'))sc-=0.3;sc-=n.length*0.012;res.push([sc,x])}
   return res.sort((a,b)=>b[0]-a[0]).slice(0,25).map(r=>r[1])}
-function usdaProd(x){return {code:null,name:x[0],brand:x[6]||'',per100:{kcal:x[1],p:x[2],c:x[3],f:x[4]},has:true,servs:(x[5]||[]).map(([g,l])=>({g,label:l})),serv:null,img:'',src:'usda',fast:x[7]?1:0}}
+function usdaProd(x){const mi={};(x[8]||[]).forEach((v,i)=>{if(v!=null)mi[MIU[i]]=v});return {code:null,name:x[0],brand:x[6]||'',per100:{kcal:x[1],p:x[2],c:x[3],f:x[4],mi},has:true,servs:(x[5]||[]).map(([g,l])=>({g,label:l})),serv:null,img:'',src:'usda',fast:x[7]?1:0}}
 let FFLT='all',FUS={};
 async function sharedGet(code){if(!fbDb)return null;try{const sn=await Promise.race([fbDb.collection('foods').doc(code).get(),new Promise((_,no)=>setTimeout(()=>no('t'),4000))]);return sn.exists?sn.data():null}catch(_){return null}}
 function sharedPut(code,p){if(!code||!TOK())return;fbDb.collection('foods').doc(code).set({name:p.name,brand:p.brand||'',per100:p.per100,serv:p.serv||null,by:ACCT_UID,at:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})}
+
+// micronutrients: key, label, unit, FDA Daily Value (adults), 1 = limit (stay under)
+const MIK=[['fib','Fiber','g',28,0],['sug','Sugar (total)','g',null,0],['sat','Saturated fat','g',20,1],['chol','Cholesterol','mg',300,1],['na','Sodium','mg',2300,1],['k','Potassium','mg',4700,0],['ca','Calcium','mg',1300,0],['fe','Iron','mg',18,0],['mg','Magnesium','mg',420,0],['zn','Zinc','mg',11,0],['vc','Vitamin C','mg',90,0],['vd','Vitamin D','mcg',20,0],['b12','Vitamin B12','mcg',2.4,0],['fol','Folate','mcg',400,0],['va','Vitamin A','mcg',900,0],['ve','Vitamin E','mg',15,0],['vk','Vitamin K','mcg',120,0]];
+const MIU=MIK.map(m=>m[0]);
+const MUL={vd:100,fe:45,zn:40,ca:2500,vc:2000};
+function fmic(e){if(e.sp){const sp=spOf(e);if(!sp||!sp.mi)return null;const o={};Object.entries(sp.mi).forEach(([a,v])=>{if(v!=null)o[a]=v*(e.amt||1)});return o}if(e.q)return null;const p=(S.foods||{})[e.k];if(!p||!p.per100.mi)return null;const k=fgrams(p,e.amt,e.unit)/100,o={};Object.entries(p.per100.mi).forEach(([a,v])=>{if(v!=null)o[a]=v*k});return o}
+function dayMic(d){const es=(S.food||[]).filter(e=>e.date===d),t={};let n=0;es.forEach(e=>{const m=fmic(e);if(!m)return;n++;Object.entries(m).forEach(([a,v])=>t[a]=(t[a]||0)+v)});return {t,n,all:es.length}}
+const mfmt=(v,u)=>v>=100?r0(v):v>=10?r1(v):(Math.round(v*100)/100).toString();
+let MICOPEN=ls.get('tt_micopen')||false;
+function micCard(d){const {t,n,all}=dayMic(d);if(!all)return '';
+  return `<details class="card fmic"${MICOPEN?' open':''}><summary><b>🧬 Micronutrients</b><span class="note" style="margin:0">${n}/${all} foods have data</span></summary>
+   ${(()=>{const ov=Object.entries(MUL).filter(([k,ul])=>(t[k]||0)>ul);return ov.length?`<div class="mwarn">⚠️ Above the safe upper limit: ${ov.map(([k,ul])=>{const m=MIK.find(x=>x[0]===k);return `${m[1]} (${mfmt(t[k])} ${m[2]}, limit ${ul} ${m[2]})`}).join(', ')}. Check your supplement doses.</div>`:''})()}
+   ${MIK.map(([k,l,u,dv,lim])=>{const v=t[k]||0,pc=dv?v/dv*100:0,ul=MUL[k]&&v>MUL[k];return `<div class="mrow${ul?' mul':''}"><span>${l}${ul?' ⚠️':''}</span><span class="mbg2"><i class="${lim?(pc>100?'lover':'lim'):(pc>=100?'full':'')}" style="width:${dv?Math.min(100,pc):0}%"></i></span><span class="mv">${mfmt(v,u)}${u}${dv?`<small>${Math.round(pc)}%</small>`:''}</span></div>`}).join('')}
+   <div class="note" style="margin:8px 0 0">% of FDA Daily Value for adults. Red bars (sodium, saturated fat, cholesterol) are limits: stay under 100%. ⚠️ means above the NIH safe upper limit. Quick adds and some packaged foods have no micronutrient data, so totals can read low.</div></details>`}
+/* supplements */
+const SPX=MIK.filter(m=>m[0]!=='sug');
+function suppCard(d){const sp=S.supps||[],es=(S.food||[]).filter(e=>e.date===d&&e.sp);const k=es.reduce((a,e)=>a+fmac(e).kcal,0);
+  return `<div class="card fmeal fsupp"><div class="lh"><b>💊 Supplements</b><span class="note" style="margin:0">${es.length?`${es.length} taken${k>=1?' · '+r0(k)+' kcal':''}`:''}</span></div>
+   ${sp.length?sp.map(x=>{const t=es.filter(e=>e.sp===x.id).reduce((a,e)=>a+(e.amt||1),0);return `<div class="sprow"><button class="spchk${t?' on':''}" data-sptake="${x.id}" aria-label="Take ${esc(x.name)}">${t?'✓':''}</button><button class="spname" data-spedit="${x.id}"><b>${esc(x.name)}</b><small>${esc(x.serv||'1 serving')}${t>1?` · ×${r1(t)}`:''}${x.kcal?` · ${r0(x.kcal)} kcal`:''}${x.brand?' · '+esc(x.brand):''}</small></button>${t?`<button class="mini" data-spmore="${x.id}">+1</button>`:''}</div>`}).join('')
+     +(sp.length>1?`<button class="ghost" data-spall="1" style="width:100%;margin-top:6px">✓ Take my whole stack</button>`:''):`<div class="note" style="margin:4px 0 0">Add what you take (creatine, multivitamin, vitamin D, fish oil, protein…). Tap to mark it taken each day.</div>`}
+   <button class="fmadd" data-spnew="1">+ Add supplement</button></div>`}
+function suppForm(id,pre,note){const x=id?(S.supps||[]).find(v=>v.id===id):(pre||{});const mi=x.mi||{};
+  fopen(`${FHD(id?'Edit supplement':'New supplement')}${note?`<p class="note">${esc(note)}</p>`:''}
+   ${id?'':`<label class="btn fbtn" style="margin-top:0">📷 Scan the Supplement Facts<input type="file" accept="image/*" capture="environment" id="splab" hidden></label><div class="status" id="fst"></div>`}
+   <label class="fsv">Name<input id="sp_n" value="${esc(x.name||'')}" placeholder="e.g. Vitamin D3, Creatine, Multivitamin"></label>
+   <label class="fsv">Brand<input id="sp_b" value="${esc(x.brand||'')}" placeholder="optional"></label>
+   <label class="fsv">One serving is<input id="sp_s" value="${esc(x.serv||'')}" placeholder="e.g. 1 capsule, 5 g scoop, 2 gummies"></label>
+   <div class="lbl">Per serving</div><div class="tform">${[['kcal','kcal'],['p','Protein g'],['c','Carbs g'],['f','Fat g']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" id="sp_${k}" value="${x[k]??''}"></label>`).join('')}</div>
+   <div class="lbl">Vitamins & minerals per serving (leave blank if not on the label)</div><div class="tform">${SPX.map(([k,l,u])=>`<label>${l}<input type="number" inputmode="decimal" id="spm_${k}" value="${mi[k]??''}"><small>${u}</small></label>`).join('')}</div>
+   <button class="btn red" id="spsave" data-id="${id||''}" style="width:100%;margin-top:12px">Save</button>${id?`<button class="ghost" data-spdel="${id}" style="width:100%">Delete supplement</button>`:''}`)}
 /* overlay */
 function fopen(h){$('fin').innerHTML=h;$('fov').classList.remove('hide');document.body.style.overflow='hidden'}
 function fclose(){stopScan();FMEAL=null;$('fov').classList.add('hide');$('fin').innerHTML='';document.body.style.overflow='';FCUR=null}
@@ -1621,7 +1661,9 @@ async function scanPhoto(f){const st=$('fst');st.textContent='Reading barcode…
 function offMap(p,code){const n=p.nutriments||{};let kcal=n['energy-kcal_100g'];if(kcal==null&&n.energy_100g!=null)kcal=n.energy_100g/4.184;
   const has=kcal!=null||n.proteins_100g!=null||n.carbohydrates_100g!=null,sq=parseFloat(p.serving_quantity);
   return {code:code||p.code,name:(p.product_name||p.product_name_en||p.product_name_ar||'Unnamed product').trim(),brand:(p.brands||'').split(',')[0].trim(),
-    per100:{kcal:+kcal||0,p:+n.proteins_100g||0,c:+n.carbohydrates_100g||0,f:+n.fat_100g||0},has,serv:sq>0?{g:sq,label:p.serving_size||sq+' g'}:null,img:p.image_front_small_url||'',src:'off'}}
+    per100:{kcal:+kcal||0,p:+n.proteins_100g||0,c:+n.carbohydrates_100g||0,f:+n.fat_100g||0,mi:(()=>{const m={},g=(key,mul)=>{const v=n[key+'_100g'];if(v!=null&&v!==''&&!isNaN(+v))return +v*mul;return null},
+      map=[['fib','fiber',1],['sug','sugars',1],['sat','saturated-fat',1],['chol','cholesterol',1000],['na','sodium',1000],['k','potassium',1000],['ca','calcium',1000],['fe','iron',1000],['mg','magnesium',1000],['zn','zinc',1000],['vc','vitamin-c',1000],['vd','vitamin-d',1e6],['b12','vitamin-b12',1e6],['va','vitamin-a',1e6],['ve','vitamin-e',1000],['vk','vitamin-k',1e6]];
+      map.forEach(([k,o,mul])=>{const v=g(o,mul);if(v!=null)m[k]=Math.round(v*100)/100});return Object.keys(m).length?m:undefined})()},has,serv:sq>0?{g:sq,label:p.serving_size||sq+' g'}:null,img:p.image_front_small_url||'',src:'off'}}
 const OFF='https://world.openfoodfacts.org';
 const OFFF='code,product_name,product_name_en,product_name_ar,brands,nutriments,serving_size,serving_quantity,image_front_small_url';
 async function lookup(code){code=String(code).replace(/\D/g,'');if(!code)return;
@@ -1655,7 +1697,8 @@ function p100Form(p){return `<div class="tform">${[['kcal','kcal'],['p','Protein
   <label class="fsv">Serving size (g, optional)<input type="number" inputmode="decimal" id="fp_sv" value="${p.serv?r1(p.serv.g):''}"></label>`}
 const fnum=v=>parseFloat(String(v).replace(',','.'));
 function fprev(){if(!FCUR)return;const p=S.foods[FCUR.k],amt=fnum($('famt').value)||0,g=fgrams(p,amt,FCUR.unit),k=g/100,x=p.per100;
-  $('fprev').innerHTML=`<b>${r0(x.kcal*k)} kcal</b><span>P ${r1(x.p*k)} g</span><span>C ${r1(x.c*k)} g</span><span>F ${r1(x.f*k)} g</span>${FCUR.unit!=='g'&&FCUR.unit!=='ml'?`<small>= ${r0(g)} g</small>`:''}`}
+  const mi=x.mi||{},mx=[['fib','Fiber','g'],['sug','Sugar','g'],['na','Sodium','mg']].filter(([a])=>mi[a]!=null);
+  $('fprev').innerHTML=`<b>${r0(x.kcal*k)} kcal</b><span>P ${r1(x.p*k)} g</span><span>C ${r1(x.c*k)} g</span><span>F ${r1(x.f*k)} g</span>${FCUR.unit!=='g'&&FCUR.unit!=='ml'?`<small>= ${r0(g)} g</small>`:''}${mx.length?`<small class="fmx">${mx.map(([a,l,u])=>`${l} ${mfmt(mi[a]*k)}${u}`).join(' · ')}</small>`:''}`}
 /* nutrition label OCR */
 function parseLabel(raw){const T=raw.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/(\d),(\d)/g,'$1.$2').replace(/[Oo](?=\d)|(?<=\d)[Oo]/g,'0');
   const N='(\\d+(?:\\.\\d+)?)',num=res=>{for(const re of res){const m=T.match(re);if(m)return parseFloat(m[1])}return null};
@@ -1665,7 +1708,14 @@ function parseLabel(raw){const T=raw.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩
   const f=num([new RegExp('(?:total\\s*fat|(?<!saturated |trans )\\bfat\\b|الدهون|دهون)[^\\d\\n]{0,20}'+N,'i')]);
   const sv=num([new RegExp('serving[^\\n]{0,40}?\\('+N+'\\s*(?:g|ml)','i'),new RegExp('(?:serving size|per serving|حجم الحصة|الحصة)[^\\d\\n]{0,30}'+N+'\\s*(?:g|ml|غ|جم|مل)','i')]);
   const per100=/per\s*100\s*(?:g|ml)|\b100\s*(?:g|ml)\b|لكل\s*100/i.test(T)&&!/per serving|amount per serving/i.test(T);
-  return {kcal,p,c,f,sv,per100}}
+  const ex=(lbl,unit)=>num([new RegExp('(?:'+lbl+')[^\\d\\n]{0,25}?'+N+'\\s*'+unit,'i')]);
+  const mi={fib:ex('dietary fib(?:er|re)|fib(?:er|re)|ألياف','(?:g|غ|جم)'),sug:ex('total sugars?|sugars?|سكريات|سكر','(?:g|غ|جم)'),sat:ex('saturated fat|sat\\.? fat|saturates|دهون مشبعة','(?:g|غ|جم)'),chol:ex('cholesterol|كوليسترول','(?:mg|ملغ|مجم)'),
+    na:ex('sodium|صوديوم','(?:mg|ملغ|مجم)'),k:ex('potassium|بوتاسيوم','(?:mg|ملغ|مجم)'),ca:ex('calcium|كالسيوم','(?:mg|ملغ|مجم)'),fe:ex('iron|حديد','(?:mg|ملغ|مجم)'),vd:ex('vitamin d\\d?|vit\\.? d\\d?|فيتامين د','(?:mcg|µg|μg|ug)'),
+    mg:ex('magnesium|مغنيسيوم','(?:mg|ملغ|مجم)'),zn:ex('zinc|زنك','(?:mg|ملغ|مجم)'),vc:ex('vitamin c|vit\\.? c|فيتامين سي','(?:mg|ملغ|مجم)'),b12:ex('vitamin b-?12|b-?12','(?:mcg|µg|μg|ug)'),
+    fol:ex('folate|folic acid','(?:mcg|µg|μg|ug)'),va:ex('vitamin a','(?:mcg|µg|μg|ug)'),ve:ex('vitamin e','(?:mg)'),vk:ex('vitamin k\\d?','(?:mcg|µg|μg|ug)')};
+  if(mi.vd==null){const iu=ex('vitamin d\\d?|vit\\.? d\\d?','IU');if(iu!=null)mi.vd=Math.round(iu/40*10)/10}
+  if(mi.na==null){const salt=ex('salt|ملح','(?:g|غ)');if(salt!=null)mi.na=Math.round(salt*400)}
+  return {kcal,p,c,f,sv,per100,mi}}
 function labelForm(code,name,v,note){const per=v.per100?'100':'serv';
   fopen(`${FHD('Check the numbers')}${note?`<p class="note">${esc(note)}</p>`:''}
    <label class="fsv">Name<input id="fl_n" value="${esc(name||'')}" placeholder="e.g. Greek yogurt"></label>
@@ -1674,8 +1724,14 @@ function labelForm(code,name,v,note){const per=v.per100?'100':'serv';
    <div class="lbl">These numbers are</div><div class="seg fper"><button data-fper="serv" class="${per==='serv'?'on':''}">Per serving</button><button data-fper="100" class="${per==='100'?'on':''}">Per 100 g</button></div>
    <label class="fsv">Serving size (g)<input id="fl_sv" type="number" inputmode="decimal" value="${v.sv??''}" placeholder="from the label"></label>
    <div class="tform">${[['kcal','kcal'],['p','Protein g'],['c','Carbs g'],['f','Fat g']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" id="fl_${k}" value="${v[k]??''}"></label>`).join('')}</div>
+   <details class="fedit"${v.mi&&Object.values(v.mi).some(x=>x!=null)?' open':''}><summary>More nutrients (optional)</summary><div class="tform" style="margin-top:6px">${[['fib','Fiber','g'],['sug','Sugar','g'],['sat','Sat. fat','g'],['chol','Cholesterol','mg'],['na','Sodium','mg'],['k','Potassium','mg'],['ca','Calcium','mg'],['fe','Iron','mg'],['vd','Vitamin D','mcg']].map(([k,l,u])=>`<label>${l}<input type="number" inputmode="decimal" id="flm_${k}" value="${v.mi&&v.mi[k]!=null?v.mi[k]:''}"><small>${u}</small></label>`).join('')}</div></details>
    <button class="btn red" id="flsave" data-code="${esc(code||'')}" style="width:100%;margin-top:12px">Save food</button><div class="status" id="fst"></div>`);
   $('fin').dataset.per=per}
+async function ocrText(f){await loadOCR();const img=await prepImg(f),base=new URL('ocr/',location.href).href;
+  const opt={workerPath:base+'worker.min.js',corePath:base,langPath:base.replace(/\/$/,''),gzip:true,logger:m=>{const s=$('fst');if(s&&m.status&&m.progress!=null)s.textContent=`${/recogn/.test(m.status)?'Reading label':'Loading'} ${Math.round(m.progress*100)}%`}};
+  const wk=await Tesseract.createWorker('eng',1,opt);let r=await wk.recognize(img),t=r.data.text;
+  if(/[؀-ۿ]{2}/.test(t)||r.data.confidence<60){await wk.reinitialize(['ara','eng']);t+='\n'+(await wk.recognize(img)).data.text}
+  await wk.terminate();return t}
 async function readLabel(f,code,name){const st=$('fst');if(st)st.textContent='Loading reader (first time ~10s)…';
   try{await loadOCR();const img=await prepImg(f),base=new URL('ocr/',location.href).href;
     const opt={workerPath:base+'worker.min.js',corePath:base,langPath:base.replace(/\/$/,''),gzip:true,logger:m=>{const s=$('fst');if(s&&m.status&&m.progress!=null)s.textContent=`${/recogn/.test(m.status)?'Reading label':'Loading'} ${Math.round(m.progress*100)}%`}};
@@ -1719,6 +1775,11 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.fa==='quick')return quickSheet();
   if(d.frec)return amountSheet(d.frec);
   if(d.fmadd)return mealMenu(d.fmadd);
+  if(d.spnew)return suppForm(null);
+  if(d.spedit)return suppForm(d.spedit);
+  if(d.sptake){S.food=S.food||[];const ex=S.food.filter(e=>e.date===fday()&&e.sp===d.sptake);if(ex.length)S.food=S.food.filter(e=>!ex.includes(e));else S.food.push({id:fid(),date:fday(),meal:'Supplements',sp:d.sptake,amt:1});persistS();renderFood();return}
+  if(d.spmore){S.food=S.food||[];S.food.push({id:fid(),date:fday(),meal:'Supplements',sp:d.spmore,amt:1});persistS();renderFood();return}
+  if(d.spall){S.food=S.food||[];(S.supps||[]).forEach(x=>{if(!S.food.some(e=>e.date===fday()&&e.sp===x.id))S.food.push({id:fid(),date:fday(),meal:'Supplements',sp:x.id,amt:1})});persistS();renderFood();toast('Stack taken','ok');return}
   if(d.fedit)return foodEdit(d.fedit);
   if(d.fe){const en=(S.food||[]).find(x=>x.id===d.fe);if(!en)return;if(en.q){if(confirm('Delete '+en.q.n+'?')){S.food=S.food.filter(x=>x!==en);persistS();renderFood()}return}amountSheet(en.k,en.id)}});
 $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -1745,13 +1806,19 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
   if(d.fper){$('fin').dataset.per=d.fper;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.id==='flsave'){const n=$('fl_n').value.trim(),per=$('fin').dataset.per,sv=fnum($('fl_sv').value),v={};['kcal','p','c','f'].forEach(k=>v[k]=fnum($('fl_'+k).value)||0);
     if(!n)return toast('Give it a name');if(!v.kcal&&!v.p&&!v.c&&!v.f)return toast('Enter the numbers');if(per==='serv'&&!(sv>0))return toast('Enter the serving size in grams');
-    const m=per==='serv'?100/sv:1,p={code:d.code||null,name:n,brand:($('fl_b').value||'').trim(),per100:{kcal:v.kcal*m,p:v.p*m,c:v.c*m,f:v.f*m},has:true,serv:sv>0?{g:sv,label:r1(sv)+' g'}:null,img:'',src:'me'};
+    const m=per==='serv'?100/sv:1,mi={};[['fib','Fiber','g'],['sug','Sugar','g'],['sat','Sat. fat','g'],['chol','Cholesterol','mg'],['na','Sodium','mg'],['k','Potassium','mg'],['ca','Calcium','mg'],['fe','Iron','mg'],['vd','Vitamin D','mcg']].forEach(([k])=>{const el=$('flm_'+k),x=el?fnum(el.value):NaN;if(x>=0)mi[k]=Math.round(x*m*100)/100});
+    const p={code:d.code||null,name:n,brand:($('fl_b').value||'').trim(),per100:{kcal:v.kcal*m,p:v.p*m,c:v.c*m,f:v.f*m,mi:Object.keys(mi).length?mi:undefined},has:true,serv:sv>0?{g:sv,label:r1(sv)+' g'}:null,img:'',src:'me'};
     const k=d.code||('c_'+fid());S.foods=S.foods||{};S.foods[k]=p;persistS();if(d.code)sharedPut(d.code,p);return amountSheet(k)}
   if(b.id==='fesave'){const p=S.foods[d.k];p.name=$('fe_n').value.trim()||p.name;['kcal','p','c','f'].forEach(k=>p.per100[k]=fnum($('fp_'+k).value)||0);const sv=fnum($('fp_sv').value);p.serv=sv>0?{g:sv,label:r1(sv)+' g'}:null;p.src='me';persistS();fclose();renderFood();toast('Saved','ok');return}
   if(b.id==='fedel'){if(!confirm('Delete this food? Past logs keep their numbers.'))return;(S.food||[]).forEach(e=>{if(e.k===d.k){const m=fmac(e);e.q={n:S.foods[d.k].name,kcal:Math.round(m.kcal),p:r1(m.p)*1,c:r1(m.c)*1,f:r1(m.f)*1};delete e.k}});delete S.foods[d.k];persistS();fclose();renderFood();return}
+  if(b.id==='spsave'){const n=$('sp_n').value.trim();if(!n)return toast('Name it');const x={id:d.id||fid(),name:n,brand:$('sp_b').value.trim(),serv:$('sp_s').value.trim()||'1 serving',mi:{}};
+    ['kcal','p','c','f'].forEach(k=>{const v=fnum($('sp_'+k).value);x[k]=v>=0?v:0});SPX.forEach(([k])=>{const v=fnum($('spm_'+k).value);if(v>=0)x.mi[k]=v});
+    S.supps=S.supps||[];const i=S.supps.findIndex(v=>v.id===x.id);if(i>=0)S.supps[i]=x;else S.supps.push(x);persistS();fclose();renderFood();toast('Saved '+n,'ok');return}
+  if(d.spdel){if(!confirm('Delete this supplement? Past days keep counting it.'))return;const sp=S.supps.find(v=>v.id===d.spdel);
+    (S.food||[]).forEach(e=>{if(e.sp===d.spdel){const m=fmac(e);e.q={n:sp.name,kcal:Math.round(m.kcal),p:m.p,c:m.c,f:m.f};delete e.sp}});S.supps=S.supps.filter(v=>v.id!==d.spdel);persistS();fclose();renderFood();return}
   if(b.id==='fqgo')return fLocal();
   if(d.fflt){FFLT=d.fflt;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return fLocal()}
-  if(d.fus){const x=FUS[d.fus];if(!x)return;const k='u:'+x[0];S.foods=S.foods||{};if(!S.foods[k]){S.foods[k]=usdaProd(x);persistS()}return amountSheet(k)}
+  if(d.fus){const x=FUS[d.fus];if(!x)return;const k='u:'+x[0];S.foods=S.foods||{};if(!S.foods[k]||(S.foods[k].src==='usda'&&!S.foods[k].per100.mi)){S.foods[k]=usdaProd(x);persistS()}return amountSheet(k)}
   if(b.id==='fonline')return fOnline();
   if(d.fpick){let k=d.fpick;if(k.startsWith('off:')){const p=FRES[k.slice(4)];k=p.code;S.foods=S.foods||{};S.foods[k]=S.foods[k]||p;persistS()}return amountSheet(k)}
   if(d.fqm){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
@@ -1759,9 +1826,13 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
     const m=$('fin').querySelector('[data-fqm].on');S.food=S.food||[];S.food.push({id:fid(),date:fday(),meal:m?m.dataset.fqm:mealNow(),q});persistS();fclose();renderFood();toast('Added','ok');return}
   if(b.id==='ftsave'){const t={};['kcal','p','c','f'].forEach(k=>t[k]=Math.max(0,Math.round(fnum($('ft_'+k).value)||0)));if(!t.kcal)return toast('Enter calories');S.macroT=t;persistS();fclose();renderFood();toast('Targets saved','ok');return}
   if(b.id==='ftsug'){const t=suggestT();['kcal','p','c','f'].forEach(k=>$('ft_'+k).value=t[k]);$('ftsplit').textContent=tSplit(t);return}});
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('fmic')){MICOPEN=e.target.open;ls.set('tt_micopen',MICOPEN)}},true);
 $('fov').addEventListener('input',e=>{if(e.target.id==='famt')fprev();if(e.target.id==='fq')fLocal()});
 $('fov').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='fq'){e.preventDefault();fLocal();e.target.blur()}if(e.target.id==='fcode'){e.preventDefault();lookup(e.target.value)}});
-$('fov').addEventListener('change',e=>{const t=e.target;if(!t.files||!t.files.length)return;if(t.id==='fbcimg')scanPhoto(t.files[0]);if(t.id==='flabimg')readLabel(t.files[0],t.dataset.code,t.dataset.name)});
+$('fov').addEventListener('change',async e=>{const t=e.target;if(!t.files||!t.files.length)return;
+  if(t.id==='splab'){const st=$('fst');st.textContent='Loading reader (first time ~10s)…';try{const v=parseLabel(await ocrText(t.files[0]));const got=Object.values(v.mi).filter(x=>x!=null).length+['kcal','p','c','f'].filter(k=>v[k]!=null).length;
+    const cur={name:$('sp_n').value,brand:$('sp_b').value,serv:$('sp_s').value,kcal:v.kcal,p:v.p,c:v.c,f:v.f,mi:Object.fromEntries(Object.entries(v.mi).filter(([,x])=>x!=null))};suppForm(null,cur,got?`Read ${got} value${got===1?'':'s'} from the label. Check them against the label before saving.`:'Couldn’t read the label. Type the values in.')}
+    catch(_){st.textContent='Couldn’t read the photo. Type the values in.'}return}if(t.id==='fbcimg')scanPhoto(t.files[0]);if(t.id==='flabimg')readLabel(t.files[0],t.dataset.code,t.dataset.name)});
 
 /* ---------- Clubs: friends see each other's data + competitions ---------- */
 let STAB=ls.get('tt_stab')||'clubs',CSEL=null,CMEM=null,CCACHE={};
