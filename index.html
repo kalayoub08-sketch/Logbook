@@ -367,7 +367,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v43</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v44</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><div class="me"><button class="ava" id="ava" aria-label="Profile photo">👤</button><input id="avaf" type="file" accept="image/*" hidden><div><h1>Gym Logging</h1><button class="who" id="who"></button></div></div><div class="seg" aria-label="Units"><button id="u-kg">kg</button><button id="u-lb">lb</button></div></div>
   <div class="secs" id="secs"><button data-sec="gym">🏋️ Gym</button><button data-sec="food">🍽️ Macros</button><button data-sec="team">👥 Social</button></div>
@@ -756,7 +756,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v43</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v44</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1045,7 +1045,7 @@ function metaEXI(ex){const m=(S.exmeta||{})[ex]||(()=>{const l=libByName(ex);ret
   const acts=[];grpOf(m.mu).forEach(g=>(GA[g]||[]).forEach(a=>{if(!acts.includes(a))acts.push(a)}));return [acts,m.mu,m.se||[],m.how||'']}
 // single arm / single leg / not applicable
 function sideKind(ex){const n=ex.toLowerCase();
-  if(/\b(barbell|smith|ez|e-z|trap bar|squat|deadlift|lunges?|split|step ?ups?|pull ?ups?|pullups?|chin ?ups?|chin-up|dips?|push ?ups?|pushups?|hip thrust|good morning|clean|snatch|jerk|thruster|swing|crunch|sit ?ups?|plank|leg raise|hyperextensions?|back extension|pullover|t ?bar|toes to bar|muscle ?up|burpee|wall ball|box jump|sled|carry|farmer'?s?|walk|rack pulls?|glute ham|military press|strict press|hip (adduction|abduction)|rows? \(barbell\)|barbell rows?)\b/.test(n))return null;
+  if(/\b(barbell|smith|ez|e-z|trap bar|squat|deadlift|lunges?|split|step ?ups?|pull ?ups?|pullups?|chin ?ups?|chin-up|dips?|push ?ups?|pushups?|hip thrust|good morning|clean|snatch|jerk|thruster|swing|crunch|sit ?ups?|plank|leg raise|hyperextensions?|back extension|pullover|t ?bar|toes to bar|muscle ?up|burpee|wall ball|box jump|sled|carry|farmer'?s?|walk|rack pulls?|glute ham|military press|strict press|rows? \(barbell\)|barbell rows?)\b/.test(n))return null;
   const d=exiS(S,ex),mu=d?[...d[1]].join(' '):'';
   if(/quads|hamstring|glute|gastrocnemius|soleus|adductor|abductor|calf/i.test(mu))return 'leg';
   if(!mu&&/leg (extension|curl|press)|calf|abduct|adduct/.test(n))return 'leg';
