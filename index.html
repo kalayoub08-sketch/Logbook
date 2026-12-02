@@ -310,6 +310,17 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 .sprow2 .spchk{display:inline-flex;align-items:center;justify-content:center}.sprow2.on .spchk{background:var(--up);border-color:var(--up)}.sprow2.on b{color:var(--mut);text-decoration:line-through}
 .spnm small{display:block;color:var(--mut);font-size:13px}.spall{width:100%;margin-top:8px}.spoff2{font-size:13px;color:var(--mut);margin-top:8px}
 .sptools{display:flex;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.spof{display:grid;grid-template-columns:repeat(3,1fr)}.spof button{padding:0 4px;font-size:14px}
+.xthumb{width:48px;height:48px;min-height:48px;padding:0;border-radius:10px;overflow:hidden;flex:none;margin-right:10px;background:#fff;border:1px solid var(--line)}.xthumb img{width:100%;height:100%;object-fit:cover}
+.lift>.lh{align-items:center}.lhn{flex:1;min-width:0}
+.xrow{display:flex;gap:6px;align-items:center;margin-bottom:6px}.xrow .xi{flex:1;justify-content:flex-start;margin:0}.xim{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:#fff}.xim.none{display:inline-flex;align-items:center;justify-content:center;background:var(--soft);font-size:20px}
+.xtx{display:flex;flex-direction:column;min-width:0}.xtx small{color:var(--mut);font-weight:400;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xinfo{min-width:40px;font-size:18px}
+.xflt{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;padding-bottom:8px;margin-bottom:6px}.xflt button{flex:none;white-space:nowrap;min-height:36px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-size:14px;padding:0 12px}.xflt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.howimgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.howimgs figure{margin:0}.howimgs img{width:100%;border-radius:12px;display:block;background:#fff}.howimgs figcaption{font-size:12px;color:var(--mut);text-align:center;margin-top:3px}
+.howtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.howtags span{font-size:12px;border:1px solid var(--line);border-radius:14px;padding:3px 9px;color:var(--mut)}.howtags .mg{color:var(--ink);font-weight:600}.howtags .top{color:#b8860b;border-color:#e6c25a}
+.howsteps{padding-left:20px;font-size:14px;line-height:1.45;margin:12px 0}.howsteps li{margin-bottom:6px}
+.xcg{display:flex;flex-wrap:wrap;gap:6px}.xcg button{min-height:36px;border-radius:18px;background:var(--soft);font-size:14px;padding:0 12px}.xcg button.on{background:var(--ink);color:var(--bg)}
+.xcpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.xcpics button{display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:0}.xcpics button.on{border-color:var(--red)}
+.xcpics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}.xcpics small{font-size:11px;line-height:1.2;color:var(--mut)}.xcpics .nop span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--soft);border-radius:6px}
 .skipped{color:var(--mut);font-size:14px;margin:4px 2px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .last{color:var(--mut);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
@@ -353,7 +364,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v41</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v42</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><div class="me"><button class="ava" id="ava" aria-label="Profile photo">👤</button><input id="avaf" type="file" accept="image/*" hidden><div><h1>Gym Logging</h1><button class="who" id="who"></button></div></div><div class="seg" aria-label="Units"><button id="u-kg">kg</button><button id="u-lb">lb</button></div></div>
   <div class="secs" id="secs"><button data-sec="gym">🏋️ Gym</button><button data-sec="food">🍽️ Macros</button><button data-sec="team">👥 Social</button></div>
@@ -724,7 +735,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v41</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v42</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -936,7 +947,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#prev')){PREVIEW=!PRE
 
 let PREVIEW=false;
 function preHTML(list,last){const past=sorted().filter(x=>x.day===D.day),durs=past.map(x=>x.dur).filter(Boolean).slice(-5),mins=durs.length?Math.round(avg(durs)/60000):list.length*8;
-  const gs=[];list.forEach(ex=>{const d=EXI[ex];if(!d)return;d[1].forEach(m=>GROUPS.forEach(([g,re])=>{if(re.test(m)&&!gs.includes(g))gs.push(g)}))});
+  const gs=[];list.forEach(ex=>{const d=exiS(S,ex);if(!d)return;d[1].forEach(m=>GROUPS.forEach(([g,re])=>{if(re.test(m)&&!gs.includes(g))gs.push(g)}))});
   const ago=last?Math.round((new Date(today()+'T12:00')-new Date(last.date+'T12:00'))/864e5):null;
   const h=new Date().getHours(),hi=h<12?'Morning':h<17?'Afternoon':'Evening',nm=(PROF[P]&&PROF[P].name||'').split(' ')[0];
   return `<div class="prehero"><div class="prehi">${hi}${nm?', '+esc(nm):''}</div><div class="preday">${esc(D.day)}</div>
@@ -949,10 +960,10 @@ function preHTML(list,last){const past=sorted().filter(x=>x.day===D.day),durs=pa
 function cardHTML(ex,i,list){
   const u=UX(ex),prev=lastFor(ex),mine=D.sets.map((t,j)=>[t,j]).filter(([t])=>t.ex===ex),st=exs(ex),n=mine.length;
   const ps=prev?prev.sets[Math.min(n,prev.sets.length-1)]:null,w=n?mine[n-1][0].kg:(ps?ps.kg:'');
-  const chips=[st.elbow==='flared'?'Elbows flared':st.elbow==='tucked'?'Elbows tucked':'',st.rom==='top'?'Top half':st.rom==='bottom'?'Bottom half':st.rom==='full'&&/pullover/i.test(ex)?'Full range':'',st.side==='single'?'Single arm':st.side==='both'?'Both arms':'',st.cuff?'Cuff':'',st.behind?'Behind back':'',st.seat?'Seat '+st.seat:''].filter(Boolean);
+  const chips=[st.elbow==='flared'?'Elbows flared':st.elbow==='tucked'?'Elbows tucked':'',st.rom==='top'?'Top half':st.rom==='bottom'?'Bottom half':st.rom==='full'&&/pullover/i.test(ex)?'Full range':'',(()=>{const k=sideKind(ex);return !k?'':st.side==='single'?'Single '+k:st.side==='both'?'Both '+k+'s':''})(),st.cuff?'Cuff':'',st.behind?'Behind back':'',st.seat?'Seat '+st.seat:''].filter(Boolean);
   const menu=D.menu===i?`<div class="menu"><button class="mini" data-swap>⇄ Swap</button><button class="mini" data-skip>Skip today</button><button class="mini" data-sett>⚙️ Settings</button></div>`:'';
   const setp=D.openSet===ex?`<div class="setp">
-     <div class="lbl">Arms</div><div class="seg2"><button data-side="single" class="${st.side==='single'?'on':''}">Single arm</button><button data-side="both" class="${st.side==='both'?'on':''}">Both together</button></div>
+     ${(()=>{const k=sideKind(ex);return k?`<div class="lbl">${k==='leg'?'Legs':'Arms'}</div><div class="seg2"><button data-side="single" class="${st.side==='single'?'on':''}">Single ${k}</button><button data-side="both" class="${st.side==='both'?'on':''}">Both ${k}s</button></div>`:''})()}
      ${cableable(ex)?`<label class="tg"><input type="checkbox" data-cuff ${st.cuff?'checked':''}> Using a cuff</label>`:''}
      ${/lateral raise \(cable\)/i.test(ex)?`<label class="tg"><input type="checkbox" data-behind ${st.behind?'checked':''}> Cable behind the back</label>`:''}
      ${/chest press|bench press|incline/i.test(ex)?`<div class="lbl">Elbows</div><div class="seg2"><button data-elb="tucked" class="${st.elbow==='tucked'?'on':''}">Tucked (upper chest)</button><button data-elb="flared" class="${st.elbow==='flared'?'on':''}">Flared (mid chest)</button></div>`:''}
@@ -962,8 +973,9 @@ function cardHTML(ex,i,list){
      <div class="lbl">Seat height (optional)</div><input data-seat value="${esc(st.seat||'')}" placeholder="e.g. 4">
      <div class="lbl">Units for this exercise</div><div class="seg2"><button data-eu="kg" class="${u==='kg'?'on':''}">kg</button><button data-eu="lb" class="${u==='lb'?'on':''}">lb</button></div>
      <button class="btn" data-closeset style="width:100%;margin-top:10px">Done</button></div>`:'';
+  const pid=photoId(ex);
   return `<div class="card lift${n?' done':''}" data-i="${i}">
-    <div class="lh"><div><b>${esc(ex)}</b>${chips.length?`<div class="xchips">${chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}${/pullover/i.test(ex)&&!st.rom?`<div class="askrom"><small>Top half or full range?</small><button class="mini" data-rom="top">Top half</button><button class="mini" data-rom="full">Full range</button></div>`:''}</div>
+    <div class="lh">${pid?`<button class="xthumb" data-howto aria-label="How to do ${esc(ex)}"><img src="${imgUrl(pid,0)}" alt="" loading="lazy"></button>`:''}<div class="lhn"><b>${esc(ex)}</b>${chips.length?`<div class="xchips">${chips.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:''}${/pullover/i.test(ex)&&!st.rom?`<div class="askrom"><small>Top half or full range?</small><button class="mini" data-rom="top">Top half</button><button class="mini" data-rom="full">Full range</button></div>`:''}</div>
       <span class="acts"><button class="mini ic" data-up ${i===0?'disabled':''} aria-label="Move up">↑</button><button class="mini ic" data-down ${i===list.length-1?'disabled':''} aria-label="Move down">↓</button><button class="mini ic" data-menu aria-label="More">⋯</button></span></div>
     ${menu}${setp}${openSwap===i?swapPanel(ex,i,list):''}
     ${(()=>{const t=(D.cxt&&D.cxt[ex]?{t:D.cxt[ex]}:null)||tmpl(D.day).find(x=>x.ex===ex);return t&&t.t?`<div class="target">🎯 ${esc(t.t)}</div>`:''})()}
@@ -998,9 +1010,61 @@ function addSet(i,list){const ex=list[i],u=UX(ex),w=parseNum($('w'+i).value),r=p
   toast(pr?pr.msg:`✓ Set ${D.sets.filter(t=>t.ex===ex).length} saved`,pr?'gold':'ok');try{navigator.vibrate&&navigator.vibrate(pr?[40,40,90]:25)}catch(_){}}
 let XP={};
 function allNames(){const m=logged(),lg=Object.keys(m).sort((a,b)=>m[a]<m[b]?1:-1);return [...new Set([...lg,...(S.custom||[]),...Object.keys(EXI)])]}
-function openPicker(mode,target){XP={mode,target};$('xq').value='';$('xp').classList.remove('hide');drawPicker();setTimeout(()=>$('xq').focus(),60)}
-function drawPicker(){const q=$('xq').value.trim(),ql=q.toLowerCase(),m=logged(),names=allNames().filter(n=>!ql||n.toLowerCase().includes(ql)).slice(0,60),exact=names.some(n=>n.toLowerCase()===ql);
-  $('xl').innerHTML=(q&&!exact?`<button class="xi new" data-xn="${esc(q)}">+ Create “${esc(q)}”</button>`:'')+(names.map(n=>`<button class="xi" data-xn="${esc(n)}"><span>${esc(n)}</span><small>${m[n]?'Last: '+esc(nice(m[n])):'Library'}</small></button>`).join('')||'<div class="empty">No matches. Tap Create.</div>')}
+/* ---------- Exercise library: 450 curated exercises with photos ---------- */
+let XLIB=null,XLIBP=null,XMAP={},XFLT={g:'',top:false},XCF={g:'',eq:'',pick:null};
+function loadLib(){if(XLIB)return Promise.resolve(XLIB);if(!XLIBP)XLIBP=Promise.all([fetch('exlib/lib.json').then(r=>r.json()),fetch('exlib/map.json').then(r=>r.json())]).then(([l,m])=>{XLIB=l;XMAP=m;XLIB.forEach(x=>{x._l=x.n.toLowerCase();x._g=grpOf(x.mu)});return XLIB}).catch(e=>{XLIBP=null;throw e});return XLIBP}
+const libById=id=>XLIB?XLIB.find(x=>x.id===id):null;
+const libByName=n=>XLIB?XLIB.find(x=>x.n===n):null;
+function grpOf(mus){const out=[];(mus||[]).forEach(m=>GROUPS.forEach(([g,re])=>{if(re.test(m)&&!out.includes(g))out.push(g)}));return out}
+function photoId(ex){const m=(S.exmeta||{})[ex];if(m&&m.lib!==undefined)return m.lib||null;if(XMAP[ex])return XMAP[ex];const l=libByName(ex);return l?l.id:null}
+const imgUrl=(id,i)=>`exlib/img/${id}_${i}.jpg`;
+const GA={'Chest':['Shoulder horizontal adduction'],'Lats':['Shoulder extension'],'Upper back':['Scapular retraction'],'Traps':['Scapular elevation'],'Front delts':['Shoulder flexion'],'Side delts':['Shoulder abduction'],'Rear delts':['Shoulder horizontal abduction'],'Biceps':['Elbow flexion'],'Triceps':['Elbow extension'],'Quads':['Knee extension'],'Hamstrings':['Knee flexion','Hip extension'],'Glutes':['Hip extension'],'Adductors':['Hip adduction'],'Calves':['Ankle plantarflexion'],'Abs':['Spinal flexion'],'Lower back':['Spinal extension']};
+const GMUS={'Chest':'Pec major (sternal)','Lats':'Lats','Upper back':'Mid traps','Traps':'Upper traps','Front delts':'Anterior delt','Side delts':'Lateral delt','Rear delts':'Posterior delt','Biceps':'Biceps','Triceps':'Triceps','Quads':'Quads','Hamstrings':'Hamstrings','Glutes':'Glutes','Adductors':'Adductors','Calves':'Gastrocnemius','Abs':'Rectus abdominis','Lower back':'Spinal erectors'};
+function metaEXI(ex){const m=(S.exmeta||{})[ex]||(()=>{const l=libByName(ex);return l?{mu:l.mu,se:l.se}:null})();if(!m||!m.mu||!m.mu.length)return null;
+  const acts=[];grpOf(m.mu).forEach(g=>(GA[g]||[]).forEach(a=>{if(!acts.includes(a))acts.push(a)}));return [acts,m.mu,m.se||[],m.how||'']}
+// single arm / single leg / not applicable
+function sideKind(ex){const n=ex.toLowerCase();
+  if(/\b(barbell|smith|ez|e-z|trap bar|squat|deadlift|lunges?|split|step ?ups?|pull ?ups?|pullups?|chin ?ups?|chin-up|dips?|push ?ups?|pushups?|hip thrust|good morning|clean|snatch|jerk|thruster|swing|crunch|sit ?ups?|plank|leg raise|hyperextensions?|back extension|pullover|t ?bar|toes to bar|muscle ?up|burpee|wall ball|box jump|sled|carry|farmer'?s?|walk|rack pulls?|glute ham|military press|strict press|hip (adduction|abduction)|rows? \(barbell\)|barbell rows?)\b/.test(n))return null;
+  const d=exiS(S,ex),mu=d?[...d[1]].join(' '):'';
+  if(/quads|hamstring|glute|gastrocnemius|soleus|adductor|abductor|calf/i.test(mu))return 'leg';
+  if(!mu&&/leg (extension|curl|press)|calf|abduct|adduct/.test(n))return 'leg';
+  if(/rectus abdominis|oblique|spinal|abs/i.test(mu))return null;
+  return 'arm'}
+function howTo(ex,lid,add){const x=lid?libById(lid):libById(photoId(ex));
+  if(!x){fopen(`${FHD(esc(ex))}<p class="note">No photo for this one yet.</p>`);return}
+  const d=exiS(S,ex)||[[],x.mu,x.se],gs=grpOf(d[1]),hs=grpOf(d[2]).filter(g=>!gs.includes(g));
+  fopen(`${FHD(esc(add?x.n:ex))}<div class="howimgs">${Array.from({length:x.im},(_,i)=>`<figure><img src="${imgUrl(x.id,i)}" alt="${esc(x.n)} ${i?'finish':'start'} position" loading="lazy"><figcaption>${i?'Finish':'Start'}</figcaption></figure>`).join('')}</div>
+   <div class="howtags">${x.top?'<span class="top">⭐ Top pick</span>':''}${gs.map(g=>`<span class="mg">${esc(g)}</span>`).join('')}${hs.map(g=>`<span>${esc(g)}</span>`).join('')}<span>${esc(x.eq)}</span></div>
+   ${add?'':(x.n!==ex?`<div class="note" style="margin:6px 0 0">Photo shows ${esc(x.n)}, the closest match.</div>`:'')}
+   <ol class="howsteps">${x.ins.slice(0,6).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+   ${add?`<button class="btn red" data-xadd="${esc(x.n)}" style="width:100%">Add to workout</button>`:''}`)}
+// smart photo suggestions for a custom exercise: same muscle group, matching equipment, shared words
+const EQM={Barbell:['barbell','e-z curl bar'],Dumbbell:['dumbbell'],Cable:['cable'],Machine:['machine'],Bodyweight:['body only'],Kettlebell:['kettlebells'],Other:['other','medicine ball']};
+function photoSuggest(name,g,eq){if(!XLIB||!g)return [];const w=name.toLowerCase().replace(/\(.*?\)/g,'').split(/[^a-z]+/).filter(t=>t.length>2&&!/with|the|and|machine|cable|dumbbell|barbell/.test(t));
+  return XLIB.filter(x=>x._g.includes(g)).map(x=>{let sc=0;w.forEach(t=>{if(x._l.includes(t))sc+=3});if(eq&&(EQM[eq]||[]).includes(x.eq))sc+=2;if(x.top)sc+=0.5;return [sc,x]}).filter(([sc])=>sc>=3).sort((a,b)=>b[0]-a[0]).slice(0,4).map(r=>(r[1]._sc=r[0],r[1]))}
+function createForm(q){XCF={g:'',eq:'',pick:null};
+  fopen(`${FHD('Create exercise')}<label class="fsv">Name<input id="xc_n" value="${esc(q||'')}" placeholder="e.g. Incline Cable Fly"></label>
+   <div class="lbl">Main muscle</div><div class="xcg">${Object.keys(GMUS).map(g=>`<button data-xcg="${esc(g)}">${esc(g)}</button>`).join('')}</div>
+   <div class="lbl">Equipment</div><div class="xcg">${Object.keys(EQM).map(e=>`<button data-xce="${e}">${e}</button>`).join('')}</div>
+   <div class="lbl">Photo</div><div id="xcph" class="note" style="margin:0">Pick a muscle and we’ll suggest matching photos.</div>
+   <button class="btn red" id="xcsave" style="width:100%;margin-top:12px">Create</button>`)}
+function drawSuggest(){const box=$('xcph');if(!box)return;const s=photoSuggest($('xc_n').value,XCF.g,XCF.eq);if(XCF.pick===null&&s.length&&s[0]._sc>=6)XCF.auto=s[0].id;else if(XCF.pick===null)XCF.auto=null;const sel=XCF.pick!==null?XCF.pick:XCF.auto;
+  box.innerHTML=s.length?`<div class="xcpics">${s.map(x=>`<button data-xcp="${x.id}" class="${sel===x.id?'on':''}"><img src="${imgUrl(x.id,0)}" alt=""><small>${esc(x.n)}</small></button>`).join('')}<button data-xcp="" class="${sel===''?'on':''} nop"><span>🚫</span><small>No photo</small></button></div>`:(XCF.g?'No close match in the library, so no photo. That beats a wrong one.':'Pick a muscle and we’ll suggest matching photos.')}
+function finishPick(n){$('xp').classList.add('hide');if(XP.mode==='swap')replaceEx(XP.target,n);else{D.extra.push(n);keepD();renderLog();toast('Added '+n)}}
+
+function openPicker(mode,target){XP={mode,target};loadLib().then(()=>{if(!$('xp').classList.contains('hide'))drawPicker()}).catch(()=>{});$('xq').value='';$('xp').classList.remove('hide');drawPicker();setTimeout(()=>$('xq').focus(),60)}
+function drawPicker(){const q=$('xq').value.trim(),ql=q.toLowerCase(),m=logged(),toks=ql.split(/\s+/).filter(Boolean);
+  const gOK=n=>!XFLT.g||grpOf((exiS(S,n)||[,[]])[1]).includes(XFLT.g);
+  const mine=allNames().filter(n=>(!ql||n.toLowerCase().includes(ql))&&gOK(n)&&!(XFLT.top&&!(libByName(n)||{}).top)).slice(0,ql?20:25),have=new Set(mine.map(n=>n.toLowerCase()));
+  const lib=(XLIB||[]).filter(x=>!have.has(x._l)&&(!XFLT.g||x._g.includes(XFLT.g))&&(!XFLT.top||x.top)&&toks.every(t=>x._l.includes(t))).sort((a,b)=>b.top-a.top||((/olympic|strongman|plyo/.test(a.cat)?1:0)-(/olympic|strongman|plyo/.test(b.cat)?1:0))||a.n.localeCompare(b.n)).slice(0,ql||XFLT.g||XFLT.top?60:30);
+  const exact=allNames().some(n=>n.toLowerCase()===ql)||(XLIB||[]).some(x=>x._l===ql);
+  const row=(n,sub,pid,lid)=>`<div class="xrow"><button class="xi" data-xn="${esc(n)}">${pid?`<img class="xim" src="${imgUrl(pid,0)}" alt="" loading="lazy">`:'<span class="xim none">🏋️</span>'}<span class="xtx"><span>${esc(n)}</span><small>${sub}</small></span></button>${pid?`<button class="mini xinfo" data-xinfo="${esc(lid||pid)}" data-xname="${esc(n)}" aria-label="How to">ⓘ</button>`:''}</div>`;
+  $('xl').innerHTML=`<div class="xflt"><button data-xtop class="${XFLT.top?'on':''}">⭐ Top picks</button>${Object.keys(GMUS).map(g=>`<button data-xg="${esc(g)}" class="${XFLT.g===g?'on':''}">${esc(g)}</button>`).join('')}</div>`
+   +(q&&!exact?`<button class="xi new" data-xcreate="${esc(q)}">+ Create “${esc(q)}”</button>`:'')
+   +(mine.length?`<div class="lbl">Yours</div>`+mine.map(n=>{const l=libByName(n);return row(n,m[n]?'Last: '+esc(nice(m[n])):(l&&l.top?'⭐ Top pick':'Saved'),photoId(n))}).join(''):'')
+   +(lib.length?`<div class="lbl">Library${XLIB?` · ${XLIB.length} exercises`:''}</div>`+lib.map(x=>row(x.n,`${x.top?'⭐ Top pick · ':''}${esc(x._g.join(', '))} · ${esc(x.eq)}`,x.id)).join(''):'')
+   +(!XLIB?'<div class="status">Loading library…</div>':'')+(!mine.length&&!lib.length&&XLIB?'<div class="empty">No matches. Tap Create.</div>':'')
+   +(!q?`<button class="xi new" data-xcreate="">+ Create your own exercise</button>`:'')}
 function swapPanel(ex,i,list){
   const a=alts(ex,list).slice(0,5),all=Object.keys(logged()).filter(e=>e!==ex&&!list.includes(e)&&!a.includes(e)).sort();
   return `<div class="alts"><div class="last">${a.length?'Same muscle:':'Pick any:'}</div>
@@ -1031,6 +1095,7 @@ $('days').addEventListener('click',e=>{const d=e.target.dataset.d;if(d&&d!==D.da
 $('lifts').addEventListener('click',e=>{if(CF())return;
   const list=JSON.parse($('lifts').dataset.list||'[]'),t=e.target.closest('button');if(!t)return;const ds=t.dataset;
   const card=t.closest('[data-i]'),ci=card?+card.dataset.i:-1,ex=list[ci];
+  if(ds.howto!==undefined)return howTo(ex);
   if(ds.add!==undefined)addSet(+ds.add,list);
   else if(ds.del!==undefined){D.sets.splice(+ds.del,1);keepD();renderLog();toast('Set deleted')}
   else if(ds.unit!==undefined){setExu(ex,UX(ex)==='kg'?'lb':'kg');renderLog()}
@@ -1059,9 +1124,14 @@ $('lifts').addEventListener('keydown',e=>{if(e.key==='Enter'&&/^r\d+$/.test(e.ta
 $('addbtn').addEventListener('click',()=>openPicker('add'));
 $('xq').addEventListener('input',drawPicker);
 $('xclose').addEventListener('click',()=>$('xp').classList.add('hide'));
-$('xl').addEventListener('click',e=>{const b=e.target.closest('[data-xn]');if(!b)return;const n=b.dataset.xn;
-  if(!allNames().includes(n)){S.custom=[...(S.custom||[]),n];persistS()}
-  $('xp').classList.add('hide');if(XP.mode==='swap')replaceEx(XP.target,n);else{D.extra.push(n);keepD();renderLog();toast('Added '+n)}});
+$('xl').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.xtop!==undefined){XFLT.top=!XFLT.top;return drawPicker()}
+  if(d.xg!==undefined){XFLT.g=XFLT.g===d.xg?'':d.xg;return drawPicker()}
+  if(d.xinfo!==undefined){const l=libById(d.xinfo);return howTo(d.xname,d.xinfo,l&&l.n===d.xname)}
+  if(d.xcreate!==undefined)return createForm(d.xcreate);
+  if(d.xn===undefined)return;const n=d.xn;
+  if(!allNames().includes(n)){S.custom=[...(S.custom||[]),n];const l=libByName(n);if(l&&!EXI[n]){S.exmeta=S.exmeta||{};S.exmeta[n]={lib:l.id,mu:l.mu,se:l.se,eq:l.eq}}persistS()}
+  finishPick(n)});
 let CQ={};
 const IDB=(()=>{let db;const mem={};const open=()=>db?Promise.resolve(db):new Promise((ok,no)=>{const r=indexedDB.open('gymlog',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>{db=r.result;ok(db)};r.onerror=()=>no(r.error)});
   const lget=k=>open().then(d=>new Promise(ok=>{const q=d.transaction('img').objectStore('img').get(k);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})).catch(()=>null);
@@ -1184,7 +1254,7 @@ function overallTip(){const fr=fuelStats(),st=sleepTip(fr),t=bestCombo(fr);if(!t
   return `<div class="tip big">\u26a1 Best days: ${esc(t.how.join(' \u00b7 ')||comboName(t.k))} \u2192 <b>${t.a>=0?'+':''}${t.a.toFixed(1)}%</b>/workout <small>(vs ${t.b>=0?'+':''}${t.b.toFixed(1)}%)</small></div>`+st}
 const GROUPS=[['Chest',/pec major/i],['Lats',/^lats|teres major/i],['Upper back',/mid traps|rhomboid|lower traps/i],['Traps',/upper traps/i],['Front delts',/anterior delt/i],['Side delts',/lateral delt/i],['Rear delts',/posterior delt/i],
  ['Biceps',/^biceps|brachialis|brachioradialis/i],['Triceps',/triceps/i],['Quads',/quads|rectus femoris/i],['Hamstrings',/hamstring/i],['Glutes',/glute/i],['Adductors',/adductor|gracilis|pectineus/i],['Calves',/gastrocnemius|soleus/i],['Abs',/rectus abdominis|obliques|^abs/i],['Lower back',/spinal erectors$/i]];
-function exiS(s,ex){const d=EXI[ex],xs=(s.exset&&s.exset[ex])||{},el=xs.elbow||null;
+function exiS(s,ex){const d=EXI[ex]||metaEXI(ex),xs=(s.exset&&s.exset[ex])||{},el=xs.elbow||null;
   if(d&&/pullover/i.test(ex))return xs.rom==='top'?[d[0],['Pec major (sternal)'],['Lats','Teres major','Triceps (long head)'],'Top half (forehead to over chest): mostly lower chest.']:[d[0],['Lats','Pec major (sternal)','Teres major'],['Triceps (long head)'],'Full range: lower chest plus the lats in the overhead stretch.'];
   if(!d||!el)return d;
   if(/chest press|bench press|incline/i.test(ex))return el==='tucked'?[d[0],['Pec major (clavicular)','Anterior delt'],['Triceps','Pec major (sternal)']]:[d[0],['Pec major (sternal)','Anterior delt'],['Triceps','Pec major (clavicular)']];
@@ -1854,6 +1924,14 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.fe){const en=(S.food||[]).find(x=>x.id===d.fe);if(!en)return;if(en.q){if(confirm('Delete '+en.q.n+'?')){S.food=S.food.filter(x=>x!==en);persistS();renderFood()}return}amountSheet(en.k,en.id)}});
 $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.fx!==undefined)return fclose();
+  if(d.xadd){const n=d.xadd;fclose();if(!allNames().includes(n)){S.custom=[...(S.custom||[]),n];const l=libByName(n);if(l&&!EXI[n]){S.exmeta=S.exmeta||{};S.exmeta[n]={lib:l.id,mu:l.mu,se:l.se,eq:l.eq}}persistS()}return finishPick(n)}
+  if(d.xcg){XCF.g=d.xcg;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));XCF.pick=null;drawSuggest();return}
+  if(d.xce){XCF.eq=XCF.eq===d.xce?'':d.xce;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b&&XCF.eq===d.xce));XCF.pick=null;drawSuggest();return}
+  if(d.xcp!==undefined){XCF.pick=d.xcp;drawSuggest();return}
+  if(b.id==='xcsave'){const n=$('xc_n').value.trim();if(!n)return toast('Name it');if(!XCF.g)return toast('Pick the main muscle');
+    if(allNames().some(x=>x.toLowerCase()===n.toLowerCase()))return toast('You already have that one');
+    const lib=XCF.pick!==null?XCF.pick:(XCF.auto||'');
+    S.custom=[...(S.custom||[]),n];S.exmeta=S.exmeta||{};S.exmeta[n]={mu:[GMUS[XCF.g]],se:[],eq:XCF.eq||'',lib};persistS();fclose();finishPick(n);toast('Created '+n,'ok');return}
   if(d.fa){const m=FMEAL;stopScan();if(d.fa==='scan')openScan();else if(d.fa==='label')notFound('','','Snap the nutrition facts on the pack.');else if(d.fa==='search')searchSheet('');else quickSheet();FMEAL=m;return}
   if(d.frec)return amountSheet(d.frec);
   if(d.fcopy){const m=FMEAL,xs=(S.food||[]).filter(e=>e.date===d.fcopy&&e.meal===m);xs.forEach(e=>S.food.push(Object.assign(JSON.parse(JSON.stringify(e)),{id:fid(),date:fday()})));persistS();fclose();renderFood();toast(`Copied ${xs.length} item${xs.length===1?'':'s'}`,'ok');return}
@@ -1903,7 +1981,7 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
   if(b.id==='ftsave'){const t={};['kcal','p','c','f'].forEach(k=>t[k]=Math.max(0,Math.round(fnum($('ft_'+k).value)||0)));if(!t.kcal)return toast('Enter calories');S.macroT=t;persistS();fclose();renderFood();toast('Targets saved','ok');return}
   if(b.id==='ftsug'){const t=suggestT();['kcal','p','c','f'].forEach(k=>$('ft_'+k).value=t[k]);$('ftsplit').textContent=tSplit(t);return}});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('fmic')){MICOPEN=e.target.open;ls.set('tt_micopen',MICOPEN)}if(e.target.classList&&e.target.classList.contains('pbox'))ls.set('tt_pbox',e.target.open)},true);
-$('fov').addEventListener('input',e=>{if(e.target.id==='famt')fprev();if(e.target.id==='fq')fLocal()});
+$('fov').addEventListener('input',e=>{if(e.target.id==='xc_n')drawSuggest();if(e.target.id==='famt')fprev();if(e.target.id==='fq')fLocal()});
 $('fov').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='fq'){e.preventDefault();fLocal();e.target.blur()}if(e.target.id==='fcode'){e.preventDefault();lookup(e.target.value)}});
 $('fov').addEventListener('change',async e=>{const t=e.target;if(!t.files||!t.files.length)return;
   if(t.id==='splab'){const st=$('fst');st.textContent='Loading reader (first time ~10s)…';try{const v=parseLabel(await ocrText(t.files[0]));const got=Object.values(v.mi).filter(x=>x!=null).length+['kcal','p','c','f'].filter(k=>v[k]!=null).length;
@@ -2192,6 +2270,7 @@ $('fov').addEventListener('click',async e=>{const b=e.target.closest('button');i
     catch(err){b.disabled=false;st.textContent=err.code==='permission-denied'?'Firebase blocked it. Publish the latest rules first.':'Couldn’t save: '+(err.message||err)}return}});
 $('fov').addEventListener('change',async e=>{if(e.target.id!=='pavin'||!e.target.files.length)return;try{const a=await resizeAvatar(e.target.files[0]);$('fin').dataset.av=a;const pk=$('fin').querySelector('.pavpick .pav');if(pk)pk.outerHTML=avatarHTML(a,'','big')}catch(_){toast('Couldn’t load that photo')}});
 
+loadLib().then(()=>{if(tab==='log')renderLog()}).catch(()=>{});
 /* ---------- shell ---------- */
 function render(){
   document.querySelectorAll('.ul').forEach(x=>x.textContent=U);
