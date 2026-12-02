@@ -34,7 +34,7 @@ h2{font-size:20px;margin-bottom:10px}
 button,select,input{font:inherit;font-size:16px;color:var(--ink)}
 button{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:none;cursor:pointer;font-weight:600}
 .tabs button{padding:0 4px;color:var(--mut)}
-.ftabs{grid-template-columns:repeat(3,1fr)}.stabs{grid-template-columns:1fr 1fr}
+.ftabs{grid-template-columns:repeat(3,1fr)}.stabs{grid-template-columns:repeat(4,1fr)}
 .secs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px}.secs button{min-height:50px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;padding:0 4px;color:var(--mut)}.secs button.on{background:var(--red);border-color:var(--red);color:#fff}
 .tabs button.on{background:var(--ink);color:var(--bg)}
 .seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
@@ -293,6 +293,23 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 .pbr{display:grid;grid-template-columns:1fr repeat(7,32px);gap:4px;align-items:center;margin-top:6px}.pbh{font-size:12px;color:var(--mut);text-align:center;margin-top:10px}.pbh .td{color:var(--red);font-weight:700}
 .pbn{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pbc{min-height:32px;height:32px;padding:0;border-radius:8px;background:var(--soft);font-size:14px;color:var(--mut)}
 .pbc.du{background:light-dark(#e8f0fb,#1b2838);color:#3a8ee2}.pbc.tk{background:var(--up);color:#fff}.pbc.ms{background:light-dark(#fdecec,#3a1717);color:var(--red)}.pbc.cur{outline:2px solid var(--ink)}.pbc:disabled{opacity:.6}
+.prehero{background:linear-gradient(150deg,#1d1d1f 0%,#3a1214 100%);color:#fff;border-radius:22px;padding:22px 18px 18px;margin:4px 0 12px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.prehi{font-size:15px;color:rgba(255,255,255,.75)}.preday{font-size:34px;font-weight:800;letter-spacing:-.5px;margin:2px 0 10px}.prechip{display:inline-block;background:rgba(255,255,255,.12);border-radius:20px;padding:5px 12px;font-size:13px;margin-bottom:10px}
+.prestats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.prestats div{background:rgba(255,255,255,.08);border-radius:14px;padding:10px}.prestats b{display:block;font-size:22px}.prestats small{color:rgba(255,255,255,.72);font-size:12px}
+.pregs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.pregs span{border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:4px 10px;font-size:13px}
+.prego{width:100%;min-height:58px;border-radius:16px;background:var(--red);color:#fff;font-size:19px;font-weight:800;letter-spacing:.3px;box-shadow:0 6px 18px rgba(214,40,40,.4)}
+.prelist div{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.prelist div:first-child{border-top:0}.prelist span{color:var(--mut);width:18px}
+.pav{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-weight:800;color:var(--mut);flex:none}.pav.big{width:84px;height:84px;font-size:32px;border:3px solid var(--red)}
+.pset{display:flex;justify-content:center}.pavpick{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;color:var(--red);font-size:14px;font-weight:600}
+.ptog{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.ptog small{display:block;color:var(--mut);font-size:13px;font-weight:400}.ptog input{width:22px;height:22px;accent-color:var(--red)}
+.phead{display:flex;align-items:center;gap:16px}.pcounts{flex:1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.pcounts b{display:block;font-size:20px}.pcounts small{color:var(--mut);font-size:12px}
+.pname{margin-top:10px}.pname small{display:block;color:var(--mut)}.pbio{margin-top:4px;font-size:15px}
+.fhead{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:4px 0 8px;font-weight:400}.fhead small{display:block;color:var(--mut);font-size:13px}
+.pregs.dark span{border-color:var(--line)}
+.sprow2{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:8px 0;border-top:1px solid var(--line);border-radius:0;font-weight:400}.sprow2:first-of-type{border-top:0}
+.sprow2 .spchk{display:inline-flex;align-items:center;justify-content:center}.sprow2.on .spchk{background:var(--up);border-color:var(--up)}.sprow2.on b{color:var(--mut);text-decoration:line-through}
+.spnm small{display:block;color:var(--mut);font-size:13px}.spall{width:100%;margin-top:8px}.spoff2{font-size:13px;color:var(--mut);margin-top:8px}
+.sptools{display:flex;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.spof{display:grid;grid-template-columns:repeat(3,1fr)}.spof button{padding:0 4px;font-size:14px}
 .skipped{color:var(--mut);font-size:14px;margin:4px 2px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .last{color:var(--mut);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
@@ -336,12 +353,12 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v40</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v41</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><div class="me"><button class="ava" id="ava" aria-label="Profile photo">👤</button><input id="avaf" type="file" accept="image/*" hidden><div><h1>Gym Logging</h1><button class="who" id="who"></button></div></div><div class="seg" aria-label="Units"><button id="u-kg">kg</button><button id="u-lb">lb</button></div></div>
   <div class="secs" id="secs"><button data-sec="gym">🏋️ Gym</button><button data-sec="food">🍽️ Macros</button><button data-sec="team">👥 Social</button></div>
   <nav class="tabs" id="gtabs"><button data-t="log">Workout</button><button data-t="prog">Progress</button><button data-t="body">Weight</button><button data-t="hist">History</button></nav>
-  <nav class="tabs stabs hide" id="stabs"><button data-st="clubs">Clubs</button><button data-st="coach">Coach</button></nav>
+  <nav class="tabs stabs hide" id="stabs"><button data-st="feed">Feed</button><button data-st="clubs">Clubs</button><button data-st="coach">Coach</button><button data-st="me">Me</button></nav>
   <nav class="tabs ftabs hide" id="ftabs"><button data-ft="today">Today</button><button data-ft="trend">Trends</button><button data-ft="foods">My foods</button></nav>
 
   <section id="v-log">
@@ -517,7 +534,7 @@ let stT;const status=t=>{$('status').textContent=t;clearTimeout(stT);if(t)stT=se
 const keepD=()=>{if(!TEST)ls.set('tt_d2_'+P,D)};
 
 let cT=null;
-function cloudSave(){if(!ACCT||!fbDb||!synced)return;clearTimeout(cT);cT=setTimeout(()=>{fbDb.collection('users').doc(ACCT_UID).set({data:JSON.stringify(S),name:PROF[P].name,dev:DEV,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});clubSync()},600)}
+function cloudSave(){if(!ACCT||!fbDb||!synced)return;clearTimeout(cT);cT=setTimeout(()=>{fbDb.collection('users').doc(ACCT_UID).set({data:JSON.stringify(S),name:PROF[P].name,dev:DEV,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});clubSync();profileSync()},600)}
 function save(msg){
   if(TEST){status('Test mode: nothing is saved.');render();return}
   cloudSave();
@@ -707,7 +724,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v40</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v41</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -915,7 +932,20 @@ const fmtDur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m
 function renderTimer(){const el=$('timer');clearInterval(tInt);
   el.innerHTML=D.t0?`<div class="timer on"><span>⏱</span><b id="tclock">${fmtDur(Date.now()-D.t0)}</b><button class="mini" id="tend">End workout</button></div>`:`<button class="timer" id="tstart"><span>⏱</span><b>Start workout</b></button>`;
   if(D.t0)tInt=setInterval(()=>{const c=$('tclock');if(c)c.textContent=fmtDur(Date.now()-D.t0)},1000)}
-document.addEventListener('click',e=>{if(e.target.closest('#tstart')){D.t0=Date.now();keepD();renderTimer()}if(e.target.closest('#tend'))$('finish').click()});
+document.addEventListener('click',e=>{if(e.target.closest('#prev')){PREVIEW=!PREVIEW;renderLog();return}if(e.target.closest('#tstart')){D.t0=Date.now();keepD();renderLog();window.scrollTo(0,0);navigator.vibrate&&navigator.vibrate(30)}if(e.target.closest('#tend'))$('finish').click()});
+
+let PREVIEW=false;
+function preHTML(list,last){const past=sorted().filter(x=>x.day===D.day),durs=past.map(x=>x.dur).filter(Boolean).slice(-5),mins=durs.length?Math.round(avg(durs)/60000):list.length*8;
+  const gs=[];list.forEach(ex=>{const d=EXI[ex];if(!d)return;d[1].forEach(m=>GROUPS.forEach(([g,re])=>{if(re.test(m)&&!gs.includes(g))gs.push(g)}))});
+  const ago=last?Math.round((new Date(today()+'T12:00')-new Date(last.date+'T12:00'))/864e5):null;
+  const h=new Date().getHours(),hi=h<12?'Morning':h<17?'Afternoon':'Evening',nm=(PROF[P]&&PROF[P].name||'').split(' ')[0];
+  return `<div class="prehero"><div class="prehi">${hi}${nm?', '+esc(nm):''}</div><div class="preday">${esc(D.day)}</div>
+   ${D.wtitle?`<div class="prechip">📣 From coach: ${esc(D.wtitle)}</div>`:''}
+   <div class="prestats"><div><b>${list.length}</b><small>exercises</small></div><div><b>~${mins}</b><small>minutes</small></div><div><b>${ago==null?'—':ago===0?'Today':ago+'d'}</b><small>${ago==null?'first time':'since last'}</small></div></div>
+   ${gs.length?`<div class="pregs">${gs.slice(0,6).map(g=>`<span>${esc(g)}</span>`).join('')}</div>`:''}
+   <button class="prego" id="tstart">Start workout</button></div>
+   ${overallTip()}
+   ${list.length?`<button class="ghost" id="prev" style="width:100%">${PREVIEW?'Hide':'Preview'} exercises</button>${PREVIEW?`<div class="card prelist">${list.map((ex,i)=>`<div><span>${i+1}</span>${esc(ex)}</div>`).join('')}</div>`:''}`:''}`}
 function cardHTML(ex,i,list){
   const u=UX(ex),prev=lastFor(ex),mine=D.sets.map((t,j)=>[t,j]).filter(([t])=>t.ex===ex),st=exs(ex),n=mine.length;
   const ps=prev?prev.sets[Math.min(n,prev.sets.length-1)]:null,w=n?mine[n-1][0].kg:(ps?ps.kg:'');
@@ -983,8 +1013,10 @@ function renderLog(){
   if(!cf&&!dayNames().includes(D.day))D.day=dayNames()[0];
   $('days').innerHTML=cf?'':dayNames().map(d=>`<button data-d="${d}" class="${D.day===d?'on':''}">${d}</button>`).join('');
   $('days').classList.toggle('hide',cf);
-  $('coach').innerHTML='';$('addcard').classList.toggle('hide',cf);$('fbar').classList.toggle('hide',cf&&!D.started);
   const {list,last}=plan();
+  const pre=!cf&&!D.t0&&!D.sets.length;
+  $('coach').innerHTML='';$('addcard').classList.toggle('hide',cf||pre);$('fbar').classList.toggle('hide',(cf&&!D.started)||pre);
+  if(pre){clearInterval(tInt);$('timer').innerHTML='';$('lognote').textContent='';$('ltip').innerHTML='';$('lifts').dataset.list=JSON.stringify(list);$('lifts').innerHTML=preHTML(list,last);return}
   $('ltip').innerHTML=overallTip();
   if(cf&&!D.started){$('lognote').textContent='';$('lifts').innerHTML='';$('timer').innerHTML='';clearInterval(tInt);renderCoach();return}
   renderTimer();
@@ -1640,33 +1672,39 @@ function pillBox(d){const sp=S.supps||[];if(!sp.length)return '';const m=new Dat
   const td=today();let due=0,done=0;
   const rows=sp.map(x=>`<div class="pbr"><span class="pbn">${esc(x.name)}</span>${days.map(k=>{const du=isDue(x,k),tk=takenOn(x,k);if(du&&k<=td){due++;if(tk)done++}
     const c=tk?'tk':du?(k<td?'ms':'du'):'';return `<button class="pbc ${c}${k===d?' cur':''}" data-pbx="${x.id}|${k}" ${k>td?'disabled':''} aria-label="${esc(x.name)} ${k}">${tk?'✓':du?(k<td?'✕':'●'):''}</button>`}).join('')}</div>`).join('');
-  return `<details class="card pbox"${ls.get('tt_pbox')?' open':''}><summary><b>🗓️ Pill box</b><span class="note" style="margin:0">${due?`${done}/${due} doses this week`:''}</span></summary>
+  return `<div class="card pbox"><div class="lh"><b>🗓️ This week</b><span class="note" style="margin:0">${due?`${done}/${due} doses`:''}</span></div>
    <div class="pbr pbh"><span></span>${days.map(k=>`<span class="${k===td?'td':''}">${WD[dIdx(k)][0]}</span>`).join('')}</div>${rows}
-   <div class="note" style="margin:6px 0 0">● due · ✓ taken · ✕ missed. Tap a day to tick it.</div></details>`}
+   <div class="note" style="margin:6px 0 0">● due · ✓ taken · ✕ missed. Tap a past day to tick it.</div></div>`}
 
 /* supplements */
 const SPX=MIK.filter(m=>m[0]!=='sug');
-function suppCard(d){const sp=S.supps||[],es=(S.food||[]).filter(e=>e.date===d&&e.sp);const k=es.reduce((a,e)=>a+fmac(e).kcal,0);
+function suppCard(d){const sp=S.supps||[];
   const due=sp.filter(x=>isDue(x,d)||takenOn(x,d)),off=sp.filter(x=>!isDue(x,d)&&!takenOn(x,d)),left=due.filter(x=>!takenOn(x,d));
-  const row=x=>{const t=takenOn(x,d);return `<div class="sprow"><button class="spchk${t?' on':''}" data-sptake="${x.id}" aria-label="Take ${esc(x.name)}">${t?'✓':''}</button><button class="spname" data-spedit="${x.id}"><b>${esc(x.name)}</b><small>${esc((x.dose&&x.dose!==1?x.dose+' × ':'')+(x.serv||'1 serving'))}${t>(x.dose||1)?` · ×${r1(t)}`:''} · ${schedTxt(x)}${x.kcal?` · ${r0(x.kcal*(x.dose||1))} kcal`:''}</small></button>${t?`<button class="mini" data-spmore="${x.id}">+1</button>`:''}</div>`};
-  return `<div class="card fmeal fsupp"><div class="lh"><b>💊 Supplements</b><span class="note" style="margin:0">${due.length?`${due.length-left.length}/${due.length} taken${k>=1?' · '+r0(k)+' kcal':''}`:''}</span></div>
-   ${sp.length?(due.length?due.map(row).join(''):'<div class="note" style="margin:4px 0 0">Nothing due today.</div>')
-     +(left.length>1&&d<=today()?`<button class="ghost" data-spall="1" style="width:100%;margin-top:6px">✓ Took today's pills (${left.length})</button>`:'')
-     +(off.length?`<div class="spoff">Not today: ${off.map(x=>`<button class="spname2" data-spedit="${x.id}">${esc(x.name)} <small>next ${nextDue(x,d)}</small></button>`).join('')}</div>`:''):`<div class="note" style="margin:4px 0 0">Add what you take (creatine, multivitamin, vitamin D, zinc, fish oil…) with how often. It shows up on the right days automatically.</div>`}
-   <button class="fmadd" data-spnew="1">+ Add supplement</button></div>${pillBox(d)}`}
-function suppForm(id,pre,note){const x=id?(S.supps||[]).find(v=>v.id===id):(pre||{});const mi=x.mi||{};
-  fopen(`${FHD(id?'Edit supplement':'New supplement')}${note?`<p class="note">${esc(note)}</p>`:''}
-   ${id?'':`<label class="btn fbtn" style="margin-top:0">📷 Scan the Supplement Facts<input type="file" accept="image/*" capture="environment" id="splab" hidden></label><div class="status" id="fst"></div>`}
-   <label class="fsv">Name<input id="sp_n" value="${esc(x.name||'')}" placeholder="e.g. Vitamin D3, Creatine, Multivitamin"></label>
-   <label class="fsv">Brand<input id="sp_b" value="${esc(x.brand||'')}" placeholder="optional"></label>
-   <label class="fsv">One serving is<input id="sp_s" value="${esc(x.serv||'')}" placeholder="e.g. 1 capsule, 5 g scoop, 2 gummies"></label>
-   <div class="lbl">How often</div><div class="seg fper"><button data-spst="daily" class="${(x.sched||{t:'daily'}).t==='daily'?'on':''}">Every day</button><button data-spst="days" class="${(x.sched||{}).t==='days'?'on':''}">Certain days</button><button data-spst="every" class="${(x.sched||{}).t==='every'?'on':''}">Every few days</button></div>
-   <div id="spdays" class="spdays${(x.sched||{}).t==='days'?'':' hide'}">${WD.map((w,i)=>`<button data-spd="${i}" class="${((x.sched||{}).d||[]).includes(i)?'on':''}">${w}</button>`).join('')}</div>
-   <div id="spevery" class="frow${(x.sched||{}).t==='every'?'':' hide'}" style="margin-top:8px"><span class="note" style="margin:0">Every</span><input id="sp_n2" type="number" inputmode="numeric" value="${(x.sched||{}).n||2}" style="max-width:70px"><span class="note" style="margin:0">days, starting</span><input id="sp_st" type="date" value="${(x.sched||{}).start||fday()}"></div>
-   <label class="fsv">Servings each time<input id="sp_dose" type="number" inputmode="decimal" value="${x.dose||1}"></label>
-   <div class="lbl">Per serving</div><div class="tform">${[['kcal','kcal'],['p','Protein g'],['c','Carbs g'],['f','Fat g']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" id="sp_${k}" value="${x[k]??''}"></label>`).join('')}</div>
-   <div class="lbl">Vitamins & minerals per serving (leave blank if not on the label)</div><div class="tform">${SPX.map(([k,l,u])=>`<label>${l}<input type="number" inputmode="decimal" id="spm_${k}" value="${mi[k]??''}"><small>${u}</small></label>`).join('')}</div>
-   <button class="btn red" id="spsave" data-id="${id||''}" style="width:100%;margin-top:12px">Save</button>${id?`<button class="ghost" data-spdel="${id}" style="width:100%">Delete supplement</button>`:''}`)}
+  const row=x=>{const t=takenOn(x,d),sub=[x.dose&&x.dose!==1?x.dose+'×':'',(x.sched||{t:'daily'}).t==='daily'?'':schedTxt(x)].filter(Boolean).join(' · ');
+    return `<button class="sprow2${t?' on':''}" data-sptake="${x.id}"><span class="spchk">${t?'✓':''}</span><span class="spnm"><b>${esc(x.name)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span></button>`};
+  return `<div class="card fmeal fsupp"><div class="lh"><b>💊 Supplements</b>${due.length?`<span class="note" style="margin:0">${due.length-left.length}/${due.length}</span>`:''}</div>
+   ${sp.length?(due.length?due.map(row).join(''):'<div class="note" style="margin:4px 0 0">Nothing due today 👌</div>')
+     +(left.length>1&&d<=today()?`<button class="btn sm spall" data-spall="1">Take all (${left.length})</button>`:'')
+     +(off.length?`<div class="spoff2">Not today: ${off.map(x=>`${esc(x.name)} (${nextDue(x,d)})`).join(', ')}</div>`:''):'<div class="note" style="margin:4px 0 0">Save your stack once. It shows up on the right days.</div>'}
+   <div class="sptools"><button class="mini" data-spnew="1">+ Add</button>${sp.length?`<button class="mini" data-spmanage="1">Edit stack</button><button class="mini" data-spweek="1">Week view</button>`:''}</div></div>
+   ${ls.get('tt_pbox')&&sp.length?pillBox(d):''}`}
+function suppManage(){const sp=S.supps||[];fopen(`${FHD('Your stack')}${sp.map(x=>`<button class="fitem" data-spedit="${x.id}"><span><b>${esc(x.name)}</b><small>${schedTxt(x)}${x.kcal?' · '+r0(x.kcal)+' kcal':''}</small></span><span>›</span></button>`).join('')}<button class="fmadd" data-spnew="1">+ Add supplement</button>`)}
+function suppForm(id,pre,note){const x=id?(S.supps||[]).find(v=>v.id===id):(pre||{});const mi=x.mi||{},sc=x.sched||{t:'daily'};
+  const mode=sc.t==='every'&&sc.n===2?'other':sc.t;
+  const hasNut=x.kcal||x.p||Object.keys(mi).length;
+  fopen(`${FHD(id?'Edit':'Add supplement')}${note?`<p class="note">${esc(note)}</p>`:''}
+   <label class="fsv">What is it?<input id="sp_n" value="${esc(x.name||'')}" placeholder="e.g. Zinc, Creatine, Vitamin D3"></label>
+   <div class="lbl">How often?</div>
+   <div class="seg spof"><button data-spst="daily" class="${mode==='daily'?'on':''}">Every day</button><button data-spst="other" class="${mode==='other'?'on':''}">Every other day</button><button data-spst="days" class="${mode==='days'?'on':''}">Pick days</button></div>
+   <div id="spdays" class="spdays${mode==='days'?'':' hide'}">${WD.map((w,i)=>`<button data-spd="${i}" class="${(sc.d||[]).includes(i)?'on':''}">${w}</button>`).join('')}</div>
+   <details class="fedit"${hasNut||note?' open':''}><summary>Nutrition facts (optional, for exact micronutrients)</summary>
+    ${id?'':`<label class="ghost fbtn">📷 Scan the label<input type="file" accept="image/*" capture="environment" id="splab" hidden></label><div class="status" id="fst"></div>`}
+    <label class="fsv">One serving is<input id="sp_s" value="${esc(x.serv||'')}" placeholder="e.g. 1 capsule, 5 g scoop"></label>
+    <label class="fsv">Servings each time<input id="sp_dose" type="number" inputmode="decimal" value="${x.dose||1}"></label>
+    <div class="tform">${[['kcal','kcal'],['p','Protein g'],['c','Carbs g'],['f','Fat g']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" id="sp_${k}" value="${x[k]??''}"></label>`).join('')}</div>
+    <div class="tform" style="margin-top:6px">${SPX.map(([k,l,u])=>`<label>${l}<input type="number" inputmode="decimal" id="spm_${k}" value="${mi[k]??''}"><small>${u}</small></label>`).join('')}</div>
+    <label class="fsv">Brand<input id="sp_b" value="${esc(x.brand||'')}" placeholder="optional"></label></details>
+   <button class="btn red" id="spsave" data-id="${id||''}" style="width:100%;margin-top:12px">Save</button>${id?`<button class="ghost" data-spdel="${id}" style="width:100%">Delete</button>`:''}`)}
 /* overlay */
 function fopen(h){$('fin').innerHTML=h;$('fov').classList.remove('hide');document.body.style.overflow='hidden'}
 function fclose(){stopScan();FMEAL=null;$('fov').classList.add('hide');$('fin').innerHTML='';document.body.style.overflow='';FCUR=null}
@@ -1806,6 +1844,8 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.fmadd)return mealMenu(d.fmadd);
   if(d.spnew)return suppForm(null);
   if(d.spedit)return suppForm(d.spedit);
+  if(d.spmanage)return suppManage();
+  if(d.spweek){ls.set('tt_pbox',!ls.get('tt_pbox'));renderFood();return}
   if(d.sptake){S.food=S.food||[];const ex=S.food.filter(e=>e.date===fday()&&e.sp===d.sptake);if(ex.length)S.food=S.food.filter(e=>!ex.includes(e));else S.food.push({id:fid(),date:fday(),meal:'Supplements',sp:d.sptake,amt:((S.supps||[]).find(v=>v.id===d.sptake)||{}).dose||1});persistS();renderFood();return}
   if(d.spmore){S.food=S.food||[];S.food.push({id:fid(),date:fday(),meal:'Supplements',sp:d.spmore,amt:1});persistS();renderFood();return}
   if(d.spall){S.food=S.food||[];(S.supps||[]).forEach(x=>{if(isDue(x,fday())&&!takenOn(x,fday()))S.food.push({id:fid(),date:fday(),meal:'Supplements',sp:x.id,amt:x.dose||1})});persistS();renderFood();toast('Today’s pills taken','ok');return}
@@ -1841,11 +1881,13 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
     const k=d.code||('c_'+fid());S.foods=S.foods||{};S.foods[k]=p;persistS();if(d.code)sharedPut(d.code,p);return amountSheet(k)}
   if(b.id==='fesave'){const p=S.foods[d.k];p.name=$('fe_n').value.trim()||p.name;['kcal','p','c','f'].forEach(k=>p.per100[k]=fnum($('fp_'+k).value)||0);const sv=fnum($('fp_sv').value);p.serv=sv>0?{g:sv,label:r1(sv)+' g'}:null;p.src='me';persistS();fclose();renderFood();toast('Saved','ok');return}
   if(b.id==='fedel'){if(!confirm('Delete this food? Past logs keep their numbers.'))return;(S.food||[]).forEach(e=>{if(e.k===d.k){const m=fmac(e);e.q={n:S.foods[d.k].name,kcal:Math.round(m.kcal),p:r1(m.p)*1,c:r1(m.c)*1,f:r1(m.f)*1};delete e.k}});delete S.foods[d.k];persistS();fclose();renderFood();return}
-  if(d.spst){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('spdays').classList.toggle('hide',d.spst!=='days');$('spevery').classList.toggle('hide',d.spst!=='every');return}
+  if(d.spst){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('spdays').classList.toggle('hide',d.spst!=='days');return}
+  if(d.spedit)return suppForm(d.spedit);
+  if(d.spnew)return suppForm(null);
   if(d.spd){b.classList.toggle('on');return}
-  if(b.id==='spsave'){const n=$('sp_n').value.trim();if(!n)return toast('Name it');const st=($('fin').querySelector('[data-spst].on')||{dataset:{spst:'daily'}}).dataset.spst,sched=st==='days'?{t:'days',d:[...$('fin').querySelectorAll('[data-spd].on')].map(b=>+b.dataset.spd)}:st==='every'?{t:'every',n:Math.max(2,Math.round(fnum($('sp_n2').value)||2)),start:$('sp_st').value||fday()}:{t:'daily'};
+  if(b.id==='spsave'){const n=$('sp_n').value.trim();if(!n)return toast('Name it');const st=($('fin').querySelector('[data-spst].on')||{dataset:{spst:'daily'}}).dataset.spst,old=(S.supps||[]).find(v=>v.id===d.id),sched=st==='days'?{t:'days',d:[...$('fin').querySelectorAll('[data-spd].on')].map(b=>+b.dataset.spd)}:st==='other'?{t:'every',n:2,start:old&&old.sched&&old.sched.t==='every'?old.sched.start:fday()}:{t:'daily'};
     if(st==='days'&&!sched.d.length)return toast('Pick at least one day');
-    const prev=(S.supps||[]).find(v=>v.id===d.id);const x={id:d.id||fid(),created:prev?prev.created:(sched.t==='every'&&sched.start<today()?sched.start:today()),name:n,brand:$('sp_b').value.trim(),serv:$('sp_s').value.trim()||'1 serving',dose:fnum($('sp_dose').value)>0?fnum($('sp_dose').value):1,sched,mi:{}};
+    const x={id:d.id||fid(),created:old?old.created:(sched.t==='every'&&sched.start<today()?sched.start:today()),name:n,brand:$('sp_b').value.trim(),serv:$('sp_s').value.trim()||'1 serving',dose:fnum($('sp_dose').value)>0?fnum($('sp_dose').value):1,sched,mi:{}};
     ['kcal','p','c','f'].forEach(k=>{const v=fnum($('sp_'+k).value);x[k]=v>=0?v:0});SPX.forEach(([k])=>{const v=fnum($('spm_'+k).value);if(v>=0)x.mi[k]=v});
     S.supps=S.supps||[];const i=S.supps.findIndex(v=>v.id===x.id);if(i>=0)S.supps[i]=x;else S.supps.push(x);persistS();fclose();renderFood();toast('Saved '+n,'ok');return}
   if(d.spdel){if(!confirm('Delete this supplement? Past days keep counting it.'))return;const sp=S.supps.find(v=>v.id===d.spdel);
@@ -1869,7 +1911,7 @@ $('fov').addEventListener('change',async e=>{const t=e.target;if(!t.files||!t.fi
     catch(_){st.textContent='Couldn’t read the photo. Type the values in.'}return}if(t.id==='fbcimg')scanPhoto(t.files[0]);if(t.id==='flabimg')readLabel(t.files[0],t.dataset.code,t.dataset.name)});
 
 /* ---------- Clubs: friends see each other's data + competitions ---------- */
-let STAB=ls.get('tt_stab')||'clubs',CSEL=null,CMEM=null,CCACHE={};
+let STAB=ls.get('tt_stab')||'feed',CSEL=null,CMEM=null,CCACHE={};
 const CMET={workouts:['Workouts','🏋️',''],steps:['Steps','👟',''],sets:['Hard sets','🔥',''],volume:['Volume','📦','kg'],prs:['PRs','🏆',''],protein:['Protein days','🥩','']};
 function dkey(off){const x=new Date();x.setDate(x.getDate()-off);return x.toLocaleDateString('en-CA')}
 function myDays(){const out={},from=dkey(34);
@@ -1884,7 +1926,7 @@ function clubSync(now){if(!(S.clubs&&S.clubs.length)||!TOK())return;clearTimeout
   S.clubs.forEach(c=>fbDb.collection('clubs').doc(c.id).collection('members').doc(ACCT_UID).set(doc,{merge:false}).catch(()=>{}));CCACHE={}},now?0:2500)}
 const sumDays=(days,m,a,b)=>Object.entries(days||{}).reduce((s,[d,v])=>d>=a&&d<=b?s+(v[m]||0):s,0);
 const fmtM=(m,v)=>m==='volume'?r0(cv(v))+' '+U:r0(v);
-function renderSocial(){document.querySelectorAll('#stabs button').forEach(b=>b.classList.toggle('on',b.dataset.st===STAB));if(STAB==='coach')return renderTeam();renderClubs()}
+function renderSocial(){document.querySelectorAll('#stabs button').forEach(b=>b.classList.toggle('on',b.dataset.st===STAB));if(STAB==='coach')return renderTeam();if(STAB==='feed')return renderFeed();if(STAB==='me')return renderMe();renderClubs()}
 async function cload(id,force){if(CCACHE[id]&&!force&&Date.now()-CCACHE[id].t<20000)return CCACHE[id];const d=fbDb.collection('clubs').doc(id);
   const [c,m,k]=await Promise.all([d.get(),d.collection('members').get(),d.collection('comps').get()]);
   return CCACHE[id]={t:Date.now(),club:c.exists?c.data():null,mem:m.docs.map(x=>Object.assign({uid:x.id},x.data())),comps:k.docs.map(x=>Object.assign({id:x.id},x.data())).sort((a,b)=>a.end<b.end?1:-1)}}
@@ -1927,7 +1969,7 @@ function renderMember(C,uid){const x=C.mem.find(m=>m.uid===uid);if(!x){CMEM=null
   const ws=wkStart(),td=today(),f=(m,a)=>sumDays(x.days,m,a,td);
   const days=[];for(let i=6;i>=0;i--){const d=dkey(i),v=(x.days||{})[d]||{};days.push({d,v})}
   $('team').innerHTML=`<button class="mini" id="cmback" style="margin-bottom:10px">‹ ${esc(C.club.name)}</button>
-   <div class="card"><h2 style="margin:0">${esc(x.name||'Member')}</h2><div class="tavg" style="margin-top:10px"><div><small>Workouts</small><b>${f('workouts',ws)}</b><small>this week</small></div><div><small>Hard sets</small><b>${f('sets',ws)}</b><small>this week</small></div><div><small>Steps</small><b>${r0(f('steps',ws))}</b><small>this week</small></div><div><small>PRs</small><b>${f('prs',dkey(29))}</b><small>30 days</small></div></div>
+   <div class="card"><div class="lh"><h2 style="margin:0">${esc(x.name||'Member')}</h2>${uid!==ACCT_UID?`<button class="mini" data-pview="${esc(uid)}">Profile</button>`:''}</div><div class="tavg" style="margin-top:10px"><div><small>Workouts</small><b>${f('workouts',ws)}</b><small>this week</small></div><div><small>Hard sets</small><b>${f('sets',ws)}</b><small>this week</small></div><div><small>Steps</small><b>${r0(f('steps',ws))}</b><small>this week</small></div><div><small>PRs</small><b>${f('prs',dkey(29))}</b><small>30 days</small></div></div>
     <div class="cweek">${days.map(({d,v})=>`<div class="${v.workouts?'on':''}"><small>${new Date(d+'T12:00').toLocaleDateString('en',{weekday:'narrow'})}</small><i>${v.workouts?'🏋️':''}</i><small>${v.steps?r0(v.steps/1000)+'k':''}</small></div>`).join('')}</div></div>
    ${(x.recent||[]).map(r=>`<div class="card"><div class="lh"><b>${esc(r.day||'Workout')}</b><span class="note" style="margin:0">${nice(r.date)}</span></div><div class="note" style="margin:2px 0 6px">${r.sets} sets${r.prs?` · 🏆 ${r.prs} PR${r.prs>1?'s':''}`:''}</div>${(r.top||[]).map(t=>`<div class="tlx"><b>${esc(t.ex)}</b><small>${r1(cv(t.kg))} ${U} × ${t.reps}</small></div>`).join('')}</div>`).join('')||'<div class="card note">No workouts shared yet.</div>'}`}
 let CMSEL='workouts',CLEN='week';
@@ -1959,7 +2001,7 @@ $('team').addEventListener('click',async e=>{const b=e.target.closest('button');
     catch(err){b.disabled=false;toast('Couldn’t start: '+(err.code||err.message))}return}
   if(d.kdel){if(!confirm('End and delete this competition?'))return;await fbDb.collection('clubs').doc(CSEL).collection('comps').doc(d.kdel).delete().catch(()=>{});delete CCACHE[CSEL];renderSocial();return}
   if(d.cleave){if(!confirm('Leave this club?'))return;await fbDb.collection('clubs').doc(d.cleave).collection('members').doc(ACCT_UID).delete().catch(()=>{});S.clubs=(S.clubs||[]).filter(x=>x.id!==d.cleave);CSEL=null;persistS();renderSocial();return}});
-$('stabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;STAB=b.dataset.st;ls.set('tt_stab',STAB);renderSocial();window.scrollTo(0,0)});
+$('stabs').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;STAB=b.dataset.st;PVIEW=null;ls.set('tt_stab',STAB);renderSocial();window.scrollTo(0,0)});
 try{const q=new URLSearchParams(location.search),cc=q.get('club'),stp=q.get('steps');
   if(cc){ls.set('lb_cjoin',cc.toUpperCase().slice(0,6));tab='team';STAB='clubs'}
   if(stp&&+stp>0){S.steps=S.steps||{};S.steps[q.get('d')||today()]=Math.round(+stp);persistS();setTimeout(()=>{clubSync(true);toast(`👟 ${Math.round(+stp).toLocaleString()} steps saved`,'ok')},1500)}
@@ -2055,6 +2097,100 @@ $('team').addEventListener('click',async e=>{const b=e.target.closest('button');
     if(S.team.role==='athlete')await tdb().collection('members').doc(ACCT_UID).delete().catch(()=>{});S.team=null;TSEL=null;TCACHE={};persistS();renderSocial();return}});
 $('team').addEventListener('change',e=>{if(e.target.id==='tshareme'){S.team.share=e.target.checked;persistS();toast(e.target.checked?'Sharing on':'Sharing off')}});
 try{const jc=new URLSearchParams(location.search).get('join');if(jc){ls.set('lb_join',jc.toUpperCase().slice(0,6));tab='team';STAB='coach';history.replaceState(null,'',location.pathname)}}catch(_){}
+
+/* ---------- Profiles: Instagram-style, privacy first ---------- */
+const PSHOW=[['workouts','🏋️','Workouts','Your recent workouts and best sets'],['prs','🏆','PRs','Your top lifts and personal records'],['steps','👟','Steps','Your weekly steps'],['clubs','🤝','Clubs','Which clubs you are in'],['macros','🍽️','Macros','Your 7-day calorie and protein averages'],['body','⚖️','Body weight','Your current weight and trend']];
+const PDEF={workouts:true,prs:true,steps:true,clubs:true,macros:false,body:false};
+let PVIEW=null,PCACHE={};
+function myProfile(){return S.prof||null}
+function profDoc(){const pr=S.prof,sh=Object.assign({},PDEF,pr.show||{}),ss=sorted(),d30=dkey(29),doc={uid:ACCT_UID,name:pr.name||myName(),handle:pr.handle,bio:pr.bio||'',avatar:pr.avatar||'',show:sh,updated:firebase.firestore.FieldValue.serverTimestamp()};
+  const wk=new Set(ss.map(x=>wkOf(x.date)));let streak=0;for(let i=0;i<52;i++){const x=new Date();x.setDate(x.getDate()-7*i);if(wk.has(wkOf(x.toLocaleDateString('en-CA'))))streak++;else if(i>0)break}
+  doc.stats={total:ss.length,w30:ss.filter(x=>x.date>=d30).length,streak};
+  if(sh.workouts)doc.recent=myRecent();
+  if(sh.prs){const best={};ss.forEach(x=>x.sets.forEach(t=>{if(t.kg<=0)return;const e=e1(t.kg,t.reps);if(!best[t.ex]||e>best[t.ex].e)best[t.ex]={e,kg:t.kg,reps:t.reps,date:x.date}}));
+    doc.prs=Object.entries(best).sort((a,b)=>b[1].e-a[1].e).slice(0,8).map(([ex,v])=>({ex,kg:v.kg,reps:v.reps,e:Math.round(v.e),date:v.date}));doc.stats.prs30=ss.filter(x=>x.date>=d30).reduce((a,x)=>a+x.sets.filter(t=>t.pr).length,0)}
+  if(sh.steps){let t=0,n=0;for(let i=0;i<7;i++){const v=(S.steps||{})[dkey(i)];if(v){t+=v;n++}}doc.steps={avg7:n?Math.round(t/n):0}}
+  if(sh.clubs)doc.clubs=(S.clubs||[]).map(c=>c.name);
+  if(sh.macros){let k=0,p=0,n=0;for(let i=0;i<7;i++){const d=dkey(i);if((S.food||[]).some(e=>e.date===d)){const t=dayTot(d);k+=t.kcal;p+=t.p;n++}}doc.macros=n?{kcal:Math.round(k/n),p:Math.round(p/n),days:n}:null}
+  if(sh.body){const bw=[...S.body].sort((a,b)=>a.date<b.date?-1:1);if(bw.length){const l=bw[bw.length-1],o=bw.find(x=>x.date>=dkey(29))||bw[0];doc.body={kg:l.kg,ch30:Math.round((l.kg-o.kg)*10)/10}}}
+  return doc}
+let psT=null;
+function profileSync(now){if(!S.prof||!TOK())return;clearTimeout(psT);psT=setTimeout(()=>{const ref=fbDb.collection('profiles').doc(ACCT_UID);
+  if(S.prof.vis==='private')ref.delete().catch(()=>{});else ref.set(profDoc()).catch(()=>{});PCACHE={}},now?0:3000)}
+function avatarHTML(a,name,cls){return a?`<img class="pav ${cls||''}" src="${esc(a)}" alt="">`:`<span class="pav ${cls||''}">${esc((name||'?').trim()[0]||'?').toUpperCase()}</span>`}
+function profSetup(){const pr=S.prof||{},sh=Object.assign({},PDEF,pr.show||{});const vis=pr.vis||'public';
+  fopen(`${FHD(S.prof?'Edit profile':'Set up your profile')}
+   <div class="pset"><label class="pavpick">${avatarHTML(pr.avatar,pr.name||myName(),'big')}<span>Change photo</span><input type="file" accept="image/*" id="pavin" hidden></label></div>
+   <label class="fsv">Name<input id="pf_n" value="${esc(pr.name||myName())}"></label>
+   <label class="fsv">Username<input id="pf_h" value="${esc(pr.handle||'')}" placeholder="e.g. khaled.lifts" autocapitalize="none" autocomplete="off"></label>
+   <label class="fsv">Bio<input id="pf_b" value="${esc(pr.bio||'')}" maxlength="120" placeholder="e.g. Natty. Chasing a 140 kg bench."></label>
+   <div class="lbl">Who can see your profile?</div>
+   <div class="seg fper"><button data-pvis="public" class="${vis==='public'?'on':''}">🌍 Public</button><button data-pvis="private" class="${vis==='private'?'on':''}">🔒 Private</button></div>
+   <div class="note" id="pvisnote" style="margin:6px 0 0">${vis==='private'?'Nobody can find or view your profile. Clubs and your coach still see what you share there.':'Anyone with the app can find you by username and see what you turn on below.'}</div>
+   <div id="pshow" class="${vis==='private'?'hide':''}"><div class="lbl">What do you want to share?</div>
+    ${PSHOW.map(([k,ic,l,d])=>`<label class="ptog"><span><b>${ic} ${l}</b><small>${d}</small></span><input type="checkbox" id="ps_${k}" ${sh[k]?'checked':''}></label>`).join('')}
+    <div class="note" style="margin:6px 0 0">Progress photos are never shared.</div></div>
+   <button class="btn red" id="pfsave" style="width:100%;margin-top:12px">Save</button><div class="status" id="fst"></div>`);$('fin').dataset.pvis=vis}
+async function resizeAvatar(f){const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=URL.createObjectURL(f)});
+  const c=document.createElement('canvas'),z=160;c.width=c.height=z;const g=c.getContext('2d'),m=Math.min(img.width,img.height);g.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);return c.toDataURL('image/jpeg',0.8)}
+async function loadProf(uid,force){if(PCACHE[uid]&&!force&&Date.now()-PCACHE[uid].t<30000)return PCACHE[uid];const ref=fbDb.collection('profiles').doc(uid);
+  const [d,f]=await Promise.all([ref.get(),ref.collection('followers').get()]);return PCACHE[uid]={t:Date.now(),p:d.exists?d.data():null,followers:f.docs.length,iFollow:f.docs.some(x=>x.id===ACCT_UID)}}
+function profPage(P_,uid,fol,iF){const me=uid===ACCT_UID,sh=P_.show||{};
+  return `<div class="card pcard"><div class="phead">${avatarHTML(P_.avatar,P_.name,'big')}<div class="pcounts"><div><b>${P_.stats?P_.stats.total:0}</b><small>workouts</small></div><div><b>${fol}</b><small>followers</small></div><div><b>${me?(S.following||[]).length:'—'}</b><small>following</small></div></div></div>
+   <div class="pname"><b>${esc(P_.name)}</b><small>@${esc(P_.handle||'')}</small></div>${P_.bio?`<div class="pbio">${esc(P_.bio)}</div>`:''}
+   ${me?`<button class="ghost" id="pfedit" style="width:100%;margin-top:10px">Edit profile & privacy</button>`:`<button class="btn ${iF?'':'red'} sm" data-pfol="${esc(uid)}" style="width:100%;margin-top:10px">${iF?'Following ✓':'Follow'}</button>`}</div>
+   <div class="tavg" style="margin-bottom:12px"><div><small>Last 30 days</small><b>${P_.stats?P_.stats.w30:0}</b><small>workouts</small></div><div><small>Streak</small><b>${P_.stats?P_.stats.streak:0}</b><small>weeks</small></div>${sh.prs?`<div><small>PRs</small><b>${P_.stats.prs30||0}</b><small>30 days</small></div>`:''}${sh.steps&&P_.steps?`<div><small>Steps</small><b>${r0(P_.steps.avg7/1000)}k</b><small>daily avg</small></div>`:''}</div>
+   ${sh.macros&&P_.macros?`<div class="card"><b>🍽️ Macros · 7-day average</b><div class="note" style="margin:4px 0 0">${r0(P_.macros.kcal)} kcal · ${r0(P_.macros.p)} g protein · ${P_.macros.days} days logged</div></div>`:''}
+   ${sh.body&&P_.body?`<div class="card"><b>⚖️ Body weight</b><div class="note" style="margin:4px 0 0">${r1(cv(P_.body.kg))} ${U} · ${P_.body.ch30>0?'+':''}${r1(cv(P_.body.ch30))} ${U} in 30 days</div></div>`:''}
+   ${sh.prs&&P_.prs&&P_.prs.length?`<div class="card"><b>🏆 Top lifts</b>${P_.prs.map(t=>`<div class="tlx"><b>${esc(t.ex)}</b><small>${r1(cv(t.kg))} ${U} × ${t.reps} · est. 1RM ${r0(cv(t.e))} ${U}</small></div>`).join('')}</div>`:''}
+   ${sh.clubs&&P_.clubs&&P_.clubs.length?`<div class="card"><b>🤝 Clubs</b><div class="pregs dark" style="margin:8px 0 0">${P_.clubs.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`:''}
+   ${sh.workouts&&P_.recent&&P_.recent.length?`<h2 style="margin:14px 0 8px">Recent workouts</h2>${P_.recent.map(r=>feedCard(P_,r,uid,true)).join('')}`:''}
+   ${!sh.workouts&&!sh.prs&&!me?'<div class="card note">This profile keeps workouts private.</div>':''}`}
+function feedCard(P_,r,uid,noHead){return `<div class="card fcard">${noHead?'':`<button class="fhead" data-pview="${esc(uid)}">${avatarHTML(P_.avatar,P_.name)}<span><b>${esc(P_.name)}</b><small>${nice(r.date)}</small></span></button>`}
+  <div class="lh"><b>${esc(r.day||'Workout')}</b><span class="note" style="margin:0">${noHead?nice(r.date)+' · ':''}${r.sets} sets${r.prs?` · 🏆 ${r.prs} PR${r.prs>1?'s':''}`:''}</span></div>
+  ${(r.top||[]).map(t=>`<div class="tlx"><b>${esc(t.ex)}</b><small>${r1(cv(t.kg))} ${U} × ${t.reps}</small></div>`).join('')}</div>`}
+async function renderFeed(){const el=$('team');
+  if(!ACCT){el.innerHTML=`<div class="card thero"><div class="tic">📸</div><h2>Feed</h2><p class="note">Follow friends, see their workouts and PRs, show off yours. Needs an account.</p><button class="btn red" id="tsignin" style="width:100%">Make an account / sign in</button></div>`;return}
+  if(!TOK()){el.innerHTML=`<div class="card"><div class="status">Connecting…</div></div>`;setTimeout(()=>{if(tab==='team')renderSocial()},1200);return}
+  if(!S.prof){el.innerHTML=`<div class="card thero"><div class="tic">📸</div><h2>Make your profile</h2><p class="note">Pick a username and choose exactly what you share. You can keep everything private.</p><button class="btn red" id="pfstart" style="width:100%">Set up profile</button></div>`;return}
+  if(PVIEW)return renderProfView(PVIEW);
+  el.innerHTML=`<div class="frow" style="margin-bottom:10px"><input id="pq" placeholder="🔍 Find people by username" autocapitalize="none" autocomplete="off"><button class="btn sm" id="pqgo">Find</button></div><div id="pres"></div><div id="pfeed"><div class="status">Loading feed…</div></div>`;
+  const fl=S.following||[];if(!fl.length){$('pfeed').innerHTML=`<div class="card note">Follow people to see their workouts here. Search by username, or open someone from your clubs.</div>`;return}
+  try{const ps=await Promise.all(fl.map(u=>loadProf(u).then(x=>[u,x.p]).catch(()=>[u,null])));const items=[];ps.forEach(([u,p])=>{if(p&&p.recent)p.recent.forEach(r=>items.push([u,p,r]))});
+    items.sort((a,b)=>a[2].date<b[2].date?1:-1);const f=$('pfeed');if(f)f.innerHTML=items.length?items.slice(0,30).map(([u,p,r])=>feedCard(p,r,u)).join(''):'<div class="card note">No workouts shared yet by people you follow.</div>'}
+  catch(e){const f=$('pfeed');if(f)f.innerHTML=terr(e)}}
+async function renderProfView(uid){const el=$('team');el.innerHTML=`<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button><div class="card"><div class="status">Loading…</div></div>`;
+  try{const x=await loadProf(uid);if(!x.p){el.innerHTML=`<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button><div class="card"><p>🔒 This profile is private.</p></div>`;return}
+    el.innerHTML=`${uid===ACCT_UID&&STAB==='me'?'':'<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button>'}${profPage(x.p,uid,x.followers,x.iFollow)}`}
+  catch(e){el.innerHTML=`<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button>`+terr(e)}}
+async function renderMe(){const el=$('team');
+  if(!ACCT||!TOK()||!S.prof)return renderFeed();
+  if(S.prof.vis==='private'){el.innerHTML=`<div class="card thero">${avatarHTML(S.prof.avatar,S.prof.name,'big')}<h2>${esc(S.prof.name)}</h2><p class="note">@${esc(S.prof.handle)} · 🔒 Private. Nobody can see your profile.</p><button class="ghost" id="pfedit" style="width:100%">Edit profile & privacy</button></div>`;return}
+  profileSync(true);el.innerHTML=`<div class="card"><div class="status">Loading…</div></div>`;setTimeout(async()=>{delete PCACHE[ACCT_UID];if(STAB!=='me'||tab!=='team')return;
+    try{const x=await loadProf(ACCT_UID,true);el.innerHTML=x.p?profPage(x.p,ACCT_UID,x.followers,false):`<div class="card"><p>Saving your profile…</p><button class="mini" id="pfedit">Edit</button></div>`}catch(e){el.innerHTML=terr(e)}},400)}
+$('team').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(b.id==='pfstart'||b.id==='pfedit')return profSetup();
+  if(b.id==='pqgo'){const q=$('pq').value.trim().toLowerCase().replace(/^@/,'');if(!q)return;const box=$('pres');box.innerHTML='<div class="status">Searching…</div>';
+    try{const r=await fbDb.collection('profiles').where('handle','>=',q).where('handle','<=',q+'').limit(10).get();
+      box.innerHTML=r.docs.length?`<div class="card">${r.docs.map(x=>{const p=x.data();return `<button class="fhead" data-pview="${esc(x.id)}">${avatarHTML(p.avatar,p.name)}<span><b>${esc(p.name)}</b><small>@${esc(p.handle)}</small></span></button>`}).join('')}</div>`:'<div class="card note">Nobody found. Private profiles don’t show up.</div>'}
+    catch(err){box.innerHTML=terr(err)}return}
+  if(d.pview){PVIEW=d.pview;if(STAB!=='feed'){STAB='feed';ls.set('tt_stab','feed')}renderSocial();window.scrollTo(0,0);return}
+  if(b.id==='pback'){PVIEW=null;renderSocial();return}
+  if(d.pfol){const uid=d.pfol,ref=fbDb.collection('profiles').doc(uid).collection('followers').doc(ACCT_UID),on=(S.following||[]).includes(uid);
+    try{if(on){await ref.delete();S.following=S.following.filter(x=>x!==uid)}else{await ref.set({at:firebase.firestore.FieldValue.serverTimestamp()});S.following=[...(S.following||[]),uid]}persistS();delete PCACHE[uid];renderSocial()}
+    catch(err){toast('Couldn’t update: '+(err.code||err.message))}return}});
+$('team').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pq'){e.preventDefault();$('pqgo').click()}});
+// profile setup overlay handlers
+$('fov').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.pvis){$('fin').dataset.pvis=d.pvis;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('pshow').classList.toggle('hide',d.pvis==='private');
+    $('pvisnote').textContent=d.pvis==='private'?'Nobody can find or view your profile. Clubs and your coach still see what you share there.':'Anyone with the app can find you by username and see what you turn on below.';return}
+  if(b.id==='pfsave'){const st=$('fst'),h=$('pf_h').value.trim().toLowerCase().replace(/^@/,'');if(!/^[a-z0-9._]{3,20}$/.test(h)){st.textContent='Username: 3–20 letters, numbers, dots or underscores.';return}
+    const show={};PSHOW.forEach(([k])=>show[k]=$('ps_'+k).checked);const old=S.prof||{};b.disabled=true;
+    try{if(h!==old.handle){const hd=await fbDb.collection('handles').doc(h).get();if(hd.exists&&hd.data().uid!==ACCT_UID){b.disabled=false;st.textContent='That username is taken.';return}
+        await fbDb.collection('handles').doc(h).set({uid:ACCT_UID});if(old.handle)fbDb.collection('handles').doc(old.handle).delete().catch(()=>{})}
+      S.prof={name:$('pf_n').value.trim()||myName(),handle:h,bio:$('pf_b').value.trim(),avatar:$('fin').dataset.av||old.avatar||'',vis:$('fin').dataset.pvis,show};persistS();profileSync(true);fclose();PVIEW=null;STAB='me';ls.set('tt_stab','me');setTimeout(renderSocial,500);toast('Profile saved','ok')}
+    catch(err){b.disabled=false;st.textContent=err.code==='permission-denied'?'Firebase blocked it. Publish the latest rules first.':'Couldn’t save: '+(err.message||err)}return}});
+$('fov').addEventListener('change',async e=>{if(e.target.id!=='pavin'||!e.target.files.length)return;try{const a=await resizeAvatar(e.target.files[0]);$('fin').dataset.av=a;const pk=$('fin').querySelector('.pavpick .pav');if(pk)pk.outerHTML=avatarHTML(a,'','big')}catch(_){toast('Couldn’t load that photo')}});
 
 /* ---------- shell ---------- */
 function render(){

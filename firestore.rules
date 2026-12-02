@@ -26,6 +26,21 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.by == me() && request.resource.data.by == me();
     }
 
+    // Public profiles (private profiles are deleted, not stored)
+    match /profiles/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && me() == uid;
+      match /followers/{f} {
+        allow read: if signedIn();
+        allow create, delete: if signedIn() && me() == f;
+      }
+    }
+    match /handles/{h} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == me();
+      allow delete: if signedIn() && resource.data.uid == me();
+    }
+
     // Coach teams
     match /teams/{t} {
       function isCoach() { return get(/databases/$(database)/documents/teams/$(t)).data.coach == me(); }
