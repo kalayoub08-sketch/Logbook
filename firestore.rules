@@ -1,0 +1,70 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+
+    // Each person can only read and write their own data
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+      match /{rest=**} {
+        allow read, write: if signedIn() && me() == uid;
+      }
+    }
+
+    // Invite codes: anyone signed in can look one up, only the creator can make it
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.coach == me();
+      allow delete: if signedIn() && resource.data.coach == me();
+    }
+
+    // Shared food database: anyone can read, signed-in users add products by barcode
+    match /foods/{code} {
+      allow read: if true;
+      allow create: if signedIn() && request.resource.data.by == me() && request.resource.data.per100.kcal is number;
+      allow update: if signedIn() && resource.data.by == me() && request.resource.data.by == me();
+    }
+
+    // Coach teams
+    match /teams/{t} {
+      function isCoach() { return get(/databases/$(database)/documents/teams/$(t)).data.coach == me(); }
+      function isMember() { return exists(/databases/$(database)/documents/teams/$(t)/members/$(me())); }
+      allow read: if signedIn() && (resource.data.coach == me() || isMember());
+      allow create: if signedIn() && request.resource.data.coach == me();
+      allow update, delete: if signedIn() && resource.data.coach == me();
+      match /members/{u} {
+        allow read: if signedIn() && (isCoach() || isMember());
+        allow create, update: if signedIn() && me() == u;
+        allow delete: if signedIn() && (me() == u || isCoach());
+      }
+      match /workouts/{w} {
+        allow read: if signedIn() && (isCoach() || isMember());
+        allow write: if signedIn() && isCoach();
+      }
+      match /logs/{l} {
+        allow read: if signedIn() && (isCoach() || resource.data.uid == me());
+        allow create, update: if signedIn() && isMember() && request.resource.data.uid == me();
+        allow delete: if signedIn() && (isCoach() || resource.data.uid == me());
+      }
+    }
+
+    // Clubs: members see each other
+    match /clubs/{c} {
+      function inClub() { return exists(/databases/$(database)/documents/clubs/$(c)/members/$(me())); }
+      function isOwner() { return get(/databases/$(database)/documents/clubs/$(c)).data.owner == me(); }
+      allow read: if signedIn() && (resource.data.owner == me() || inClub());
+      allow create: if signedIn() && request.resource.data.owner == me();
+      allow update, delete: if signedIn() && resource.data.owner == me();
+      match /members/{u} {
+        allow read: if signedIn() && inClub();
+        allow create, update: if signedIn() && me() == u;
+        allow delete: if signedIn() && (me() == u || isOwner());
+      }
+      match /comps/{k} {
+        allow read, create: if signedIn() && inClub();
+        allow delete: if signedIn() && (resource.data.by == me() || isOwner());
+      }
+    }
+  }
+}
