@@ -321,6 +321,9 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 .xcg{display:flex;flex-wrap:wrap;gap:6px}.xcg button{min-height:36px;border-radius:18px;background:var(--soft);font-size:14px;padding:0 12px}.xcg button.on{background:var(--ink);color:var(--bg)}
 .xcpics{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}.xcpics button{display:flex;flex-direction:column;gap:4px;padding:4px;border-radius:10px;border:2px solid var(--line);background:var(--card);min-height:0}.xcpics button.on{border-color:var(--red)}
 .xcpics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}.xcpics small{font-size:11px;line-height:1.2;color:var(--mut)}.xcpics .nop span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--soft);border-radius:6px}
+.gymchip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border-radius:20px;padding:0 14px;min-height:36px;font-size:14px;font-weight:600;margin:-4px 0 12px}.gymchip span{opacity:.7}
+.gymrow{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.gympick{flex:1;display:flex;align-items:center;gap:10px;text-align:left;padding:0;font-weight:400;min-height:48px}.gympick small{display:block;color:var(--mut);font-size:12px}.gympick.on .spchk{background:var(--up);border-color:var(--up);color:#fff}
+.gympick .spchk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none}
 .skipped{color:var(--mut);font-size:14px;margin:4px 2px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .last{color:var(--mut);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
@@ -364,7 +367,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v42</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v43</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><div class="me"><button class="ava" id="ava" aria-label="Profile photo">👤</button><input id="avaf" type="file" accept="image/*" hidden><div><h1>Gym Logging</h1><button class="who" id="who"></button></div></div><div class="seg" aria-label="Units"><button id="u-kg">kg</button><button id="u-lb">lb</button></div></div>
   <div class="secs" id="secs"><button data-sec="gym">🏋️ Gym</button><button data-sec="food">🍽️ Macros</button><button data-sec="team">👥 Social</button></div>
@@ -559,7 +562,25 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)ret
   catch(err){$('bks').textContent='That file isn\u2019t a Logbook backup.'}});
 
 /* ---------- workout ---------- */
-function lastFor(ex){const ss=sorted();for(let i=ss.length-1;i>=0;i--){const t=ss[i].sets.filter(x=>x.ex===ex);if(t.length)return {date:ss[i].date,sets:t}}return null}
+/* ---------- Gyms: machine weights are per gym ---------- */
+const gymName=id=>((S.gyms||[]).find(g=>g.id===id)||{}).name||'';
+// machines, cables, plate-loaded and selectorized stations differ gym to gym; barbells, dumbbells and bodyweight don't
+function gymDep(ex){const m=(S.exmeta||{})[ex];if(m&&/machine|cable/.test(m.eq||''))return true;
+  return /\(machine|machine\)|machine|cable|smith|leverage|hack squat|pendulum|leg press|pec deck|butterfly|calf press|pulldown|seated row|dip machine|hip (adduction|abduction)|leg extension|leg curl|chest press|shoulder press \(machine|iso-lateral|t bar|v-bar|high row|low row|reverse fly|rear delt|crossover|pushdown|kelso|recline curl|hammer strength|thigh (adductor|abductor)|back extension \(machine/i.test(ex)}
+function gymSessions(ex){const ss=sorted();if(!S.gym||!gymDep(ex))return ss;return ss.filter(x=>x.gym===S.gym)}
+function lastAny(ex){const ss=sorted();for(let i=ss.length-1;i>=0;i--){const t=ss[i].sets.filter(x=>x.ex===ex);if(t.length)return {date:ss[i].date,sets:t,gym:ss[i].gym}}return null}
+function gymSheet(){const gs=S.gyms||[];
+  fopen(`${FHD('Which gym?')}<p class="note">Machines and cables are set up differently at every gym, so their weights are tracked per gym. Barbells, dumbbells and bodyweight count everywhere.</p>
+   ${gs.map(g=>`<div class="gymrow"><button class="gympick${S.gym===g.id?' on':''}" data-gpick="${g.id}"><span class="spchk">${S.gym===g.id?'✓':''}</span><span><b>${esc(g.name)}</b><small>${g.loc?'📍 Auto-picks when you’re there':'No location saved'}</small></span></button><button class="mini" data-gloc="${g.id}">${g.loc?'Update spot':'📍 Save spot'}</button><button class="mini" data-gdel="${g.id}" aria-label="Remove ${esc(g.name)}">✕</button></div>`).join('')}
+   <div class="frow" style="margin-top:10px"><input id="gnew" placeholder="Add a gym, e.g. Equinox, Oxygen"><button class="btn sm" id="gadd">Add</button></div>
+   ${gs.length?`<button class="ghost" data-gpick="" style="width:100%;margin-top:8px">${S.gym?'Not at any of these':'✓ No gym selected'}</button>`:''}
+   <div class="note" style="margin:8px 0 0">“Save spot” stores where the gym is so the app picks it automatically when you open it there. Only the gym’s spot is saved (with your data, never shown to anyone), not where you go.</div><div class="status" id="gst"></div>`)}
+let gymAutoDone=false;
+function gymAuto(){if(gymAutoDone||!navigator.geolocation)return;const gs=(S.gyms||[]).filter(g=>g.loc);if(!gs.length||!S.gymAuto)return;gymAutoDone=true;
+  navigator.geolocation.getCurrentPosition(p=>{const {latitude:a,longitude:o}=p.coords,dist=g=>{const R=6371e3,t=x=>x*Math.PI/180,dl=t(g.loc[0]-a),dn=t(g.loc[1]-o),h=Math.sin(dl/2)**2+Math.cos(t(a))*Math.cos(t(g.loc[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+    const best=gs.map(g=>[dist(g),g]).sort((x,y)=>x[0]-y[0])[0];if(best&&best[0]<400&&S.gym!==best[1].id){S.gym=best[1].id;persistS();if(tab==='log')renderLog();toast('📍 At '+best[1].name,'ok')}},()=>{},{enableHighAccuracy:false,timeout:8000,maximumAge:300000})}
+
+function lastFor(ex){const ss=gymSessions(ex);for(let i=ss.length-1;i>=0;i--){const t=ss[i].sets.filter(x=>x.ex===ex);if(t.length)return {date:ss[i].date,sets:t}}return null}
 const G={chest:['Push Up','Ring Dip','Chest Press (Machine)','Incline Chest Press (Machine)','Low Cable Fly Crossovers','Butterfly (Pec Deck)','Bench Press (Barbell)','Seated Chest Flys (Cable)','Incline Bench Press (Dumbbell)','Incline Bench Press (Smith Machine)','Chest Dip (Weighted)'],
  sidedelt:['Lateral Raise (Cable)','Seated Lateral Raise (Dumbbell)','Lateral Raise (Machine)'],
  press:['Push Press','Push Jerk','Strict Press','Handstand Push Up','Wall Walk','Shoulder Press (Machine Plates)','Seated Shoulder Press (Machine)','Shoulder Press (Dumbbell)','Front Raise (Cable)'],
@@ -735,7 +756,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v42</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v43</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -929,7 +950,7 @@ function tipHTML(ex){const t=tipFor(ex);if(!t)return '';const [sm,h,rom]=t;const
   return `<details class="tipx"><summary>${sm?'🧲 Stretch focus':'🤏 Squeeze focus'} · ${HARD[h].split(' (')[0]}</summary>
    <div>${cue?`<b>Cue:</b> ${cue}<br>`:''}${sm?'<b>Stretch-mediated:</b> growth comes mostly from the stretched part. Go slow at the bottom, feel the stretch, pause 1 sec.':'<b>Not stretch-focused:</b> hold the squeezed position for a second.'}<br>
    <b>This version:</b> ${HARD[h]}.<br><b>Best profile:</b> ${sm?'descending (hardest at the stretch, e.g. cables or machines that load the bottom)':'ascending or even (hardest at the squeeze)'}${/lateral raise \(cable\)/i.test(ex)?'<br><b>Tip:</b> cable behind your back puts the side delt under stretch at the bottom.':''}${rom==='top'?`<br><b>Top-half partials:</b> you skip the stretched part, which is where research shows the most growth for most muscles.${(TIP[ex]||[])[0]?' This exercise is normally stretch-focused, so the bottom half (lengthened partials) is likely the better choice.':''}${/pullover/i.test(ex)?' For pullovers the top half (forehead to over your chest) mostly hits the lower chest: sternal pec pulling the arm down (shoulder extension). The lats only really get loaded in the overhead stretch, so go full range if you want lats.':''}`:rom==='bottom'?'<br><b>Lengthened partials:</b> staying in the stretched half has matched or beaten full range for growth in several studies.':''}</div></details>`}
-function prFor(ex,kg,reps){const hist=S.sessions.flatMap(s=>s.sets.filter(t=>t.ex===ex)).concat(D.sets.filter(t=>t.ex===ex));if(!hist.length)return null;
+function prFor(ex,kg,reps){const hist=gymSessions(ex).flatMap(s=>s.sets.filter(t=>t.ex===ex)).concat(D.sets.filter(t=>t.ex===ex));if(!hist.length)return null;
   const u=UX(ex),bestW=Math.max(...hist.map(t=>t.kg)),bestE=Math.max(...hist.map(t=>e1(t.kg,t.reps))),atW=hist.filter(t=>t.kg>=kg-0.01).map(t=>t.reps),repsAt=atW.length?Math.max(...atW):0;
   if(kg>0&&kg>bestW+0.01)return {type:'w',msg:`🔥 Weight PR! ${labx(kg,u)} ${u} on ${ex} (+${r1((u==='kg'?1:LB)*(kg-bestW))} ${u})`};
   if(kg>0&&repsAt&&reps>repsAt)return {type:'r',msg:`💪 Rep PR! ${reps} reps at ${labx(kg,u)} ${u}, ${reps-repsAt} more than ever`};
@@ -941,16 +962,16 @@ let toT;function toast(m,cls){const t=$('toast');t.textContent=m;t.className='to
 let tInt=null;
 const fmtDur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 function renderTimer(){const el=$('timer');clearInterval(tInt);
-  el.innerHTML=D.t0?`<div class="timer on"><span>⏱</span><b id="tclock">${fmtDur(Date.now()-D.t0)}</b><button class="mini" id="tend">End workout</button></div>`:`<button class="timer" id="tstart"><span>⏱</span><b>Start workout</b></button>`;
+  el.innerHTML=D.t0?`<div class="timer on"><span>⏱</span><b id="tclock">${fmtDur(Date.now()-D.t0)}</b>${(S.gyms||[]).length?`<button class="mini" data-gym>📍 ${S.gym?esc(gymName(S.gym)):'Gym'}</button>`:''}<button class="mini" id="tend">End workout</button></div>`:`<button class="timer" id="tstart"><span>⏱</span><b>Start workout</b></button>`;
   if(D.t0)tInt=setInterval(()=>{const c=$('tclock');if(c)c.textContent=fmtDur(Date.now()-D.t0)},1000)}
-document.addEventListener('click',e=>{if(e.target.closest('#prev')){PREVIEW=!PREVIEW;renderLog();return}if(e.target.closest('#tstart')){D.t0=Date.now();keepD();renderLog();window.scrollTo(0,0);navigator.vibrate&&navigator.vibrate(30)}if(e.target.closest('#tend'))$('finish').click()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-gym]')){gymSheet();return}if(e.target.closest('#prev')){PREVIEW=!PREVIEW;renderLog();return}if(e.target.closest('#tstart')){D.t0=Date.now();keepD();renderLog();window.scrollTo(0,0);navigator.vibrate&&navigator.vibrate(30)}if(e.target.closest('#tend'))$('finish').click()});
 
 let PREVIEW=false;
-function preHTML(list,last){const past=sorted().filter(x=>x.day===D.day),durs=past.map(x=>x.dur).filter(Boolean).slice(-5),mins=durs.length?Math.round(avg(durs)/60000):list.length*8;
+function preHTML(list,last){gymAuto();const past=sorted().filter(x=>x.day===D.day),durs=past.map(x=>x.dur).filter(Boolean).slice(-5),mins=durs.length?Math.round(avg(durs)/60000):list.length*8;
   const gs=[];list.forEach(ex=>{const d=exiS(S,ex);if(!d)return;d[1].forEach(m=>GROUPS.forEach(([g,re])=>{if(re.test(m)&&!gs.includes(g))gs.push(g)}))});
   const ago=last?Math.round((new Date(today()+'T12:00')-new Date(last.date+'T12:00'))/864e5):null;
   const h=new Date().getHours(),hi=h<12?'Morning':h<17?'Afternoon':'Evening',nm=(PROF[P]&&PROF[P].name||'').split(' ')[0];
-  return `<div class="prehero"><div class="prehi">${hi}${nm?', '+esc(nm):''}</div><div class="preday">${esc(D.day)}</div>
+  return `<div class="prehero"><div class="prehi">${hi}${nm?', '+esc(nm):''}</div><div class="preday">${esc(D.day)}</div><button class="gymchip" data-gym>📍 ${S.gym?esc(gymName(S.gym)):(S.gyms||[]).length?'Pick your gym':'Add your gym'} <span>▾</span></button>
    ${D.wtitle?`<div class="prechip">📣 From coach: ${esc(D.wtitle)}</div>`:''}
    <div class="prestats"><div><b>${list.length}</b><small>exercises</small></div><div><b>~${mins}</b><small>minutes</small></div><div><b>${ago==null?'—':ago===0?'Today':ago+'d'}</b><small>${ago==null?'first time':'since last'}</small></div></div>
    ${gs.length?`<div class="pregs">${gs.slice(0,6).map(g=>`<span>${esc(g)}</span>`).join('')}</div>`:''}
@@ -980,7 +1001,7 @@ function cardHTML(ex,i,list){
     ${menu}${setp}${openSwap===i?swapPanel(ex,i,list):''}
     ${(()=>{const t=(D.cxt&&D.cxt[ex]?{t:D.cxt[ex]}:null)||tmpl(D.day).find(x=>x.ex===ex);return t&&t.t?`<div class="target">🎯 ${esc(t.t)}</div>`:''})()}
     ${tipHTML(ex)}
-    <div class="last">${prev?`Last: ${esc(prev.sets.map(t=>`${labx(t.kg,u)}×${t.reps}`).join(', '))}`:'New exercise'}</div>
+    <div class="last">${prev?`Last${S.gym&&gymDep(ex)?' at '+esc(gymName(S.gym)):''}: ${esc(prev.sets.map(t=>`${labx(t.kg,u)}×${t.reps}`).join(', '))}`:(()=>{const a=S.gym&&gymDep(ex)?lastAny(ex):null;return a?`First time here on this machine. ${a.gym?'At '+esc(gymName(a.gym)||'another gym'):'Before'}: ${esc(a.sets.map(t=>`${labx(t.kg,u)}×${t.reps}`).join(', '))}. Machines differ, so start light.`:'New exercise'})()}</div>
     ${(()=>{const r=redundLive(ex);return r?`<div class="ovw ${r.lvl}">${r.lvl==='r'?'🛑':'⚠️'} ${esc(r.msg)}</div>`:''})()}
     ${n?'':liftTip(ex)}
     ${sugHTML(ex,i,n)}
@@ -1161,7 +1182,7 @@ $('csave').addEventListener('click',()=>{$('cq').classList.add('hide');
   const id=Date.now(),photo=CQ.photo;if(PH)S.phase=PH;
   const exset={};D.sets.forEach(t=>{if(S.exset&&S.exset[t.ex])exset[t.ex]=S.exset[t.ex]});
   if(photo)IDB.set(P+'_w_'+id,photo);
-  S.sessions.push({id,date:today(),day:D.day,whoop:null,phase:PH,dur:D.t0?Date.now()-D.t0:null,photo:!!photo,exset,pre:CQ.pre??null,preT:CQ.preT??null,intra:CQ.intra??null,caf:CQ.caf??null,cafT:CQ.cafT??null,plan:D.plan,scores:D.scores,kind:D.kind,msg:D.msg,notes:D.res?Object.fromEntries(Object.entries(D.res).filter(([,v])=>v.notes).map(([k,v])=>[k,v.notes])):undefined,sleep:CQ.sleep??null,rec:CQ.rec??null,wid:D.wid||undefined,wtitle:D.wtitle||undefined,sets:D.sets});
+  S.sessions.push({id,date:today(),day:D.day,gym:S.gym||undefined,whoop:null,phase:PH,dur:D.t0?Date.now()-D.t0:null,photo:!!photo,exset,pre:CQ.pre??null,preT:CQ.preT??null,intra:CQ.intra??null,caf:CQ.caf??null,cafT:CQ.cafT??null,plan:D.plan,scores:D.scores,kind:D.kind,msg:D.msg,notes:D.res?Object.fromEntries(Object.entries(D.res).filter(([,v])=>v.notes).map(([k,v])=>[k,v.notes])):undefined,sleep:CQ.sleep??null,rec:CQ.rec??null,wid:D.wid||undefined,wtitle:D.wtitle||undefined,sets:D.sets});
   try{shareSession(S.sessions[S.sessions.length-1]);clubSync()}catch(_){}
   D=resetD(CF()?'Functional Fitness':nextDay(D.day));openSwap=-1;keepD();sumId=String(id);tab='sum';save('Workout saved.')});
 const fuelTxt0=s=>[['pre','Pre carbs','g','preT'],['intra','Intra carbs','g'],['caf','Caffeine','mg','cafT']].filter(([k])=>s[k]!=null).map(([k,l,u,t])=>`${l} ${+s[k]} ${u}${t&&s[t]!=null&&s[k]>0?` (${s[t]} min before)`:''}`).join(' \u00b7 ');
@@ -1924,6 +1945,15 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.fe){const en=(S.food||[]).find(x=>x.id===d.fe);if(!en)return;if(en.q){if(confirm('Delete '+en.q.n+'?')){S.food=S.food.filter(x=>x!==en);persistS();renderFood()}return}amountSheet(en.k,en.id)}});
 $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.fx!==undefined)return fclose();
+  if(b.id==='gadd'){const n=$('gnew').value.trim();if(!n)return toast('Type the gym name');S.gyms=S.gyms||[];if(S.gyms.some(g=>g.name.toLowerCase()===n.toLowerCase()))return toast('Already added');
+    const first=!S.gyms.length,g={id:fid(),name:n};S.gyms.push(g);S.gym=g.id;
+    if(first&&S.sessions.length&&confirm(`Were your past workouts at ${n}? Tap OK to file them under ${n}, Cancel to keep them unassigned.`))S.sessions.forEach(x=>{if(!x.gym)x.gym=g.id});
+    persistS();gymSheet();if(tab==='log')renderLog();return}
+  if(d.gpick!==undefined){S.gym=d.gpick||null;persistS();fclose();renderLog();if(S.gym)toast('📍 '+gymName(S.gym),'ok');return}
+  if(d.gdel){const g=S.gyms.find(x=>x.id===d.gdel);if(!confirm(`Remove ${g.name}? Past workouts keep their weights.`))return;S.gyms=S.gyms.filter(x=>x.id!==d.gdel);if(S.gym===d.gdel)S.gym=null;persistS();gymSheet();renderLog();return}
+  if(d.gloc){const st=$('gst');if(!navigator.geolocation){st.textContent='Location isn’t available on this device.';return}st.textContent='Getting your location…';
+    navigator.geolocation.getCurrentPosition(p=>{const g=S.gyms.find(x=>x.id===d.gloc);g.loc=[Math.round(p.coords.latitude*1e5)/1e5,Math.round(p.coords.longitude*1e5)/1e5];S.gymAuto=true;S.gym=g.id;persistS();gymSheet();renderLog();toast('📍 Saved '+g.name+' spot','ok')},
+      err=>{st.textContent=err.code===1?'Location blocked. Allow location for this site in your browser settings to use auto-pick.':'Couldn’t get your location. Try again inside the gym.'},{enableHighAccuracy:true,timeout:12000});return}
   if(d.xadd){const n=d.xadd;fclose();if(!allNames().includes(n)){S.custom=[...(S.custom||[]),n];const l=libByName(n);if(l&&!EXI[n]){S.exmeta=S.exmeta||{};S.exmeta[n]={lib:l.id,mu:l.mu,se:l.se,eq:l.eq}}persistS()}return finishPick(n)}
   if(d.xcg){XCF.g=d.xcg;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));XCF.pick=null;drawSuggest();return}
   if(d.xce){XCF.eq=XCF.eq===d.xce?'':d.xce;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b&&XCF.eq===d.xce));XCF.pick=null;drawSuggest();return}
