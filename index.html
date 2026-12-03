@@ -368,7 +368,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 .chq{display:grid;grid-template-columns:repeat(4,40px);gap:3px;flex:none}.chq button{min-height:34px;padding:0;font-size:13px;background:var(--card)}.chq button.on{background:var(--ink);color:var(--bg)}
 .chsum{position:sticky;top:-1px;z-index:2;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}.chsum b{font-size:20px}.chsum small{color:var(--mut);width:100%}
 select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;font-size:15px}
-.fchip{width:100%;margin-top:8px}
+.fchip{width:100%;margin-top:8px}.fbld{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.fbld button{margin:0;font-size:14px;padding:0 6px}
 .top{margin-bottom:12px}.hb{width:44px;height:44px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:12px;flex:none}.hb i{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink)}
 .ttl{flex:1;min-width:0;text-align:center}.ttl h1{font-size:20px;margin:0;line-height:1.1}.ttl small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .secs{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--card);border-top:1px solid var(--line);padding:4px max(4vw,14px) calc(4px + env(safe-area-inset-bottom))}
@@ -389,7 +389,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v49</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v50</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile">👤</button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span>🏋️</span>Gym</button><button data-sec="food"><span>🍽️</span>Macros</button><button data-sec="team"><span>👥</span>Social</button></nav>
@@ -782,7 +782,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v49</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v50</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1704,7 +1704,7 @@ function renderToday(){const d=fday(),T=S.macroT,tot=dayTot(d),es=(S.food||[]).f
       ${xs.map(e=>{const x=fmac(e);return `<button class="fitem" data-fe="${e.id}"><span><b>${esc(fname(e))}</b><small>${esc(famt(e))} · P ${r0(x.p)} · C ${r0(x.c)} · F ${r0(x.f)}</small></span><span class="fkc">${r0(x.kcal)}</span></button>`}).join('')||`<div class="note" style="margin:4px 0 0">Nothing yet</div>`}<button class="fmadd" data-fmadd="${m}">+ Add food</button></div>`}).join('')}${suppCard(d)}`}
 function mealMenu(m){FMEAL=m;const rec=[],seen=new Set();[...(S.food||[])].reverse().forEach(e=>{if(e.k&&!seen.has(e.k)&&S.foods&&S.foods[e.k]&&rec.length<8){seen.add(e.k);rec.push(e)}});
   const usual=[...new Set((S.food||[]).filter(e=>e.meal===m&&e.k&&S.foods&&S.foods[e.k]).map(e=>e.k).reverse())].slice(0,6);
-  fopen(`${FHD('Add to '+m)}<div class="facts"><button data-fa="scan"><span>▦</span>Scan barcode</button><button data-fa="label"><span>🏷️</span>Label photo</button><button data-fa="search"><span>🔍</span>Search</button><button data-fa="quick"><span>✏️</span>Quick add</button></div><button class="ghost fchip" data-fa="chip">🌯 Build a Chipotle order</button>
+  fopen(`${FHD('Add to '+m)}<div class="facts"><button data-fa="scan"><span>▦</span>Scan barcode</button><button data-fa="label"><span>🏷️</span>Label photo</button><button data-fa="search"><span>🔍</span>Search</button><button data-fa="quick"><span>✏️</span>Quick add</button></div><div class="fbld"><button class="ghost" data-fa="chip">🌯 Chipotle builder</button><button class="ghost" data-fa="cava">🥙 CAVA builder</button></div>
    ${usual.length?`<div class="lbl">Your usual ${m.toLowerCase()}</div><div class="frec">${usual.map(k=>`<button data-frec="${esc(k)}">${esc(S.foods[k].name)}</button>`).join('')}</div>`:''}
    ${rec.length?`<div class="lbl">Recent</div><div class="frec">${rec.map(e=>`<button data-frec="${esc(e.k)}">${esc(fname(e))}</button>`).join('')}</div>`:''}
    ${(()=>{const y=new Date(fday()+'T12:00');y.setDate(y.getDate()-1);const yd=y.toLocaleDateString('en-CA'),n=(S.food||[]).filter(e=>e.date===yd&&e.meal===m).length;return n?`<button class="ghost" data-fcopy="${yd}" style="width:100%">↺ Copy yesterday's ${m.toLowerCase()} (${n} item${n===1?'':'s'})</button>`:''})()}`)}
@@ -1741,7 +1741,7 @@ function copyDaySheet(src){const opts=[];for(let i=-1;i<14;i++){const x=new Date
    <button class="btn red" id="cpgo" data-src="${src}" style="width:100%;margin-top:8px">Copy</button>
    <button class="ghost" data-fclearday="${src}" style="width:100%">Clear this day</button>`)}
 
-function srcTag(p){const t={usda:p.fast?['🍔','USDA lab data (2015). Menus change, check the chain’s nutrition page if it matters.']:['🧪','USDA lab data'],off:['🌍','Open Food Facts (community database)'],shared:['👥','Added by a Gym Logging user'+(p.brand?' · '+esc(p.brand):'')],me:['✏️','Your numbers'],rest:p.brand==='Panera'?['🥖','Panera official nutrition guide (Nov 2026)']:['🌯','Chipotle official nutrition facts'+(p.est?'. Caffeine is an estimate (Chipotle doesn’t publish it)':'')]}[p.src]||null;return t?`<small class="fsrc">${t[0]} ${t[1]}</small>`:''}
+function srcTag(p){const t={usda:p.fast?['🍔','USDA lab data (2015). Menus change, check the chain’s nutrition page if it matters.']:['🧪','USDA lab data'],off:['🌍','Open Food Facts (community database)'],shared:['👥','Added by a Gym Logging user'+(p.brand?' · '+esc(p.brand):'')],me:['✏️','Your numbers'],rest:p.brand==='Panera'?['🥖','Panera official nutrition guide (Nov 2026)']:p.brand==='CAVA'?['🥙','CAVA official menu calories + nutrition guide']:['🌯','Chipotle official nutrition facts'+(p.est?'. Caffeine is an estimate (Chipotle doesn’t publish it)':'')]}[p.src]||null;return t?`<small class="fsrc">${t[0]} ${t[1]}</small>`:''}
 let USDA=null,USDAP=null;
 function loadUSDA(){if(USDA)return Promise.resolve(USDA);if(!USDAP)USDAP=fetch('foods/usda.json').then(r=>r.json()).then(a=>{a.forEach(x=>x._l=' '+x[0].toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ');return USDA=a}).catch(e=>{USDAP=null;throw e});return USDAP}
 const UPOP=[/^ chicken broilers or fryers breast meat only cooked (roasted|grilled) /,/^ chicken broilers or fryers thigh meat only cooked roasted /,/^ chicken broilers or fryers breast meat only raw /,
@@ -1777,34 +1777,53 @@ function cafToday(d){return dayMic(d).t.caf||0}
 function cafCard(d){const v=cafToday(d);if(!v)return '';const pc=v/400*100;
   return `<div class="card cafc"><div class="lh"><b>☕ Caffeine</b><span class="${pc>100?'neg':''}"><b>${r0(v)}</b> / 400 mg</span></div><div class="mbg"><i style="width:${Math.min(100,pc)}%;background:${pc>100?'var(--red)':'#8b5a2b'}"></i></div>
    <div class="note" style="margin:6px 0 0">${pc>100?'Over the FDA’s 400 mg/day guidance for healthy adults.':`${r0(400-v)} mg left under the FDA’s 400 mg/day guidance.`}${new Date().getHours()>=14&&d===today()?' Caffeine after 2 PM can hurt sleep.':''}</div></div>`}
-// Chipotle builder: official US nutrition facts per regular portion [kcal,fat,sat,chol,sodium,carbs,fiber,sugar,protein]
-const CHIPD={'Flour Tortilla (burrito)':[320,9,0.5,0,600,50,3,0,8],'3 Soft Flour Tortillas':[240,7.5,0,0,480,39,1.5,0,6],'3 Crispy Corn Tortillas':[210,9,0,0,0,30,3,0,3],'Supergreens Salad Mix':[15,0,0,0,15,3,2,1,1],
+// Order builders. Values per regular portion: [kcal,fat,sat,chol,sodium,carbs,fiber,sugar,protein]; null = not published
+const N_=null,cvb=(k,p,c,f,na,fi,su)=>[k,f,N_,N_,na??N_,c,fi??N_,su??N_,p];
+const BLD={
+ chipotle:{nm:'Chipotle',ic:'🌯',types:['Bowl','Burrito','Salad','Tacos'],shells:[['soft','Soft flour'],['crispy','Crispy corn']],
+  base:t=>t.type==='Burrito'?['Flour Tortilla (burrito)']:t.type==='Tacos'?[t.shell==='soft'?'3 Soft Flour Tortillas':'3 Crispy Corn Tortillas']:t.type==='Salad'?['Supergreens Salad Mix']:[],
+  D:{'Flour Tortilla (burrito)':[320,9,0.5,0,600,50,3,0,8],'3 Soft Flour Tortillas':[240,7.5,0,0,480,39,1.5,0,6],'3 Crispy Corn Tortillas':[210,9,0,0,0,30,3,0,3],'Supergreens Salad Mix':[15,0,0,0,15,3,2,1,1],
   'Chicken':[180,7,3,125,310,0,0,0,32],'Steak':[150,6,2.5,80,330,1,1,0,21],'Barbacoa':[170,7,2.5,65,530,2,1,0,24],'Carnitas':[210,12,7,65,450,0,0,0,23],'Sofritas':[150,10,1.5,0,560,9,3,5,8],
   'White Rice':[210,4,0.5,0,350,40,1,0,4],'Brown Rice':[210,6,1,0,190,36,2,0,4],'Black Beans':[130,1.5,0,0,210,22,7,2,8],'Pinto Beans':[130,1.5,0,0,210,21,8,1,8],
   'Fajita Veggies':[20,0,0,0,150,5,1,2,1],'Fresh Tomato Salsa':[25,0,0,0,550,4,1,1,0],'Roasted Chili-Corn Salsa':[80,1.5,0,0,330,16,3,4,3],'Tomatillo-Green Chili Salsa':[15,0,0,0,260,4,0,2,0],'Tomatillo-Red Chili Salsa':[30,0,0,0,500,4,1,0,0],
   'Sour Cream':[110,9,7,40,30,2,0,2,2],'Cheese':[110,8,5,30,190,1,0,0,6],'Guacamole':[230,22,3.5,0,370,8,6,1,2],'Queso Blanco':[120,9,6,30,250,4,0,1,5],'Romaine Lettuce':[5,0,0,0,0,1,1,0,0],
-  'Chipotle-Honey Vinaigrette':[220,16,2.5,0,850,18,1,12,1],'Chips':[540,25,3.5,0,390,73,7,1,7],'Large Chips':[810,38,5,0,590,110,11,2,11],'Side of Guacamole':[230,22,3.5,0,370,8,6,1,2],'Side of Queso Blanco':[240,18,12,60,490,7,0,2,10]};
-const CHIPSZ={'Chicken':'4 oz','Steak':'4 oz','Barbacoa':'4 oz','Carnitas':'4 oz','Sofritas':'4 oz','White Rice':'4 oz','Brown Rice':'4 oz','Black Beans':'4 oz','Pinto Beans':'4 oz','Fajita Veggies':'2 oz','Fresh Tomato Salsa':'4 oz','Roasted Chili-Corn Salsa':'4 oz','Tomatillo-Green Chili Salsa':'2 fl oz','Tomatillo-Red Chili Salsa':'2 fl oz','Sour Cream':'2 oz','Cheese':'1 oz','Guacamole':'4 oz','Queso Blanco':'2 oz','Romaine Lettuce':'1 oz','Chipotle-Honey Vinaigrette':'2 fl oz','Chips':'4 oz','Large Chips':'6 oz','Side of Guacamole':'4 oz','Side of Queso Blanco':'4 oz'};
-const CHIPSEC=[['Protein',['Chicken','Steak','Barbacoa','Carnitas','Sofritas']],['Rice',['White Rice','Brown Rice']],['Beans',['Black Beans','Pinto Beans']],['Toppings',['Fajita Veggies','Fresh Tomato Salsa','Roasted Chili-Corn Salsa','Tomatillo-Green Chili Salsa','Tomatillo-Red Chili Salsa','Sour Cream','Cheese','Guacamole','Queso Blanco','Romaine Lettuce','Chipotle-Honey Vinaigrette']],['Sides',['Chips','Large Chips','Side of Guacamole','Side of Queso Blanco']]];
-let CB={type:'Bowl',shell:'soft',q:{},drink:''};
-function chipBase(){return CB.type==='Burrito'?['Flour Tortilla (burrito)']:CB.type==='Tacos'?[CB.shell==='soft'?'3 Soft Flour Tortillas':'3 Crispy Corn Tortillas']:CB.type==='Salad'?['Supergreens Salad Mix']:[]}
-function chipTotal(){const t={kcal:0,f:0,sat:0,chol:0,na:0,c:0,fib:0,sug:0,p:0,caf:0},add=(v,m)=>{const [k,f,s,ch,na,c,fi,su,p]=v;t.kcal+=k*m;t.f+=f*m;t.sat+=s*m;t.chol+=ch*m;t.na+=na*m;t.c+=c*m;t.fib+=fi*m;t.sug+=su*m;t.p+=p*m};
-  chipBase().forEach(n=>add(CHIPD[n],1));Object.entries(CB.q).forEach(([n,m])=>{if(m&&CHIPD[n])add(CHIPD[n],m)});
-  if(CB.drink){const x=(REST||[]).find(r=>r.n===CB.drink);if(x){t.kcal+=x.k;t.c+=x.c;t.sug+=x.mi.sug||0;t.na+=x.mi.na||0;t.caf+=x.mi.caf||0}}return t}
-function chipName(){const parts=Object.entries(CB.q).filter(([,m])=>m).map(([n,m])=>n+(m===2?' ×2':m===0.5?' (light)':''));const d=CB.drink?' + '+CB.drink.replace(/^Chipotle /,''):'';
-  return `Chipotle ${CB.type==='Tacos'?(CB.shell==='soft'?'Soft':'Crispy')+' Tacos':CB.type}${parts.length?': '+parts.join(', '):''}${d}`}
-function chipDraw(){const t=chipTotal(),el=$('chipsum');if(el)el.innerHTML=`<b>${r0(t.kcal)} kcal</b><span>P ${r0(t.p)}</span><span>C ${r0(t.c)}</span><span>F ${r0(t.f)}</span>${t.caf?`<span>☕ ${r0(t.caf)} mg</span>`:''}<small>${r0(t.na)} mg sodium · ${r0(t.fib)} g fiber</small>`}
-function chipSheet(){CB={type:'Bowl',shell:'soft',q:{},drink:''};loadRest().then(()=>{if($('chipdr'))chipDrinks()}).catch(()=>{});
-  const row=n=>`<div class="chrow"><span><b>${esc(n)}</b><small>${CHIPD[n][0]} kcal · ${CHIPSZ[n]||''}</small></span><div class="chq" data-chn="${esc(n)}">${[[0,'–'],[0.5,'½'],[1,'1×'],[2,'2×']].map(([m,l])=>`<button data-chm="${m}" class="${m===0?'on':''}">${l}</button>`).join('')}</div></div>`;
-  fopen(`${FHD('🌯 Build your Chipotle order')}<div class="chsum" id="chipsum"></div>
-   <div class="seg4" id="chtype">${['Bowl','Burrito','Salad','Tacos'].map(x=>`<button data-cht="${x}" class="${x==='Bowl'?'on':''}">${x}</button>`).join('')}</div>
-   <div class="seg fper hide" id="chshell" style="margin-top:6px"><button data-chs="soft" class="on">Soft flour</button><button data-chs="crispy">Crispy corn</button></div>
-   ${CHIPSEC.map(([s,ns])=>`<div class="lbl">${s}${s==='Protein'?' · 2× = double meat':''}</div>${ns.map(row).join('')}`).join('')}
+  'Chipotle-Honey Vinaigrette':[220,16,2.5,0,850,18,1,12,1],'Chips':[540,25,3.5,0,390,73,7,1,7],'Large Chips':[810,38,5,0,590,110,11,2,11],'Side of Guacamole':[230,22,3.5,0,370,8,6,1,2],'Side of Queso Blanco':[240,18,12,60,490,7,0,2,10]},
+  SZ:{'Chicken':'4 oz','Steak':'4 oz','Barbacoa':'4 oz','Carnitas':'4 oz','Sofritas':'4 oz','White Rice':'4 oz','Brown Rice':'4 oz','Black Beans':'4 oz','Pinto Beans':'4 oz','Fajita Veggies':'2 oz','Fresh Tomato Salsa':'4 oz','Roasted Chili-Corn Salsa':'4 oz','Tomatillo-Green Chili Salsa':'2 fl oz','Tomatillo-Red Chili Salsa':'2 fl oz','Sour Cream':'2 oz','Cheese':'1 oz','Guacamole':'4 oz','Queso Blanco':'2 oz','Romaine Lettuce':'1 oz','Chipotle-Honey Vinaigrette':'2 fl oz','Chips':'4 oz','Large Chips':'6 oz','Side of Guacamole':'4 oz','Side of Queso Blanco':'4 oz'},
+  SEC:[['Protein · 2× = double meat',['Chicken','Steak','Barbacoa','Carnitas','Sofritas']],['Rice',['White Rice','Brown Rice']],['Beans',['Black Beans','Pinto Beans']],['Toppings',['Fajita Veggies','Fresh Tomato Salsa','Roasted Chili-Corn Salsa','Tomatillo-Green Chili Salsa','Tomatillo-Red Chili Salsa','Sour Cream','Cheese','Guacamole','Queso Blanco','Romaine Lettuce','Chipotle-Honey Vinaigrette']],['Sides',['Chips','Large Chips','Side of Guacamole','Side of Queso Blanco']]],
+  drinks:()=>(REST||[]).filter(x=>x.b==='Chipotle'&&x.cat==='Drinks').map(x=>({n:x.n,l:x.n.replace(/^Chipotle /,''),k:x.k,c:x.c,sug:x.mi.sug,na:x.mi.na,caf:x.mi.caf,est:x.est})),
+  note:'Chipotle’s official US nutrition facts per regular scoop. ½ = light, 2× = double (two full portions). Real scoops vary a bit by restaurant.'},
+ cava:{nm:'CAVA',ic:'🥙',types:['Bowl','Pita'],
+  base:t=>t.type==='Pita'?['Pita (wrap)']:[],
+  D:{'Pita (wrap)':cvb(320,13,54,6),'Super Greens':cvb(35,3,6,0.5),'Arugula':cvb(20,2,3,0.5),'Baby Spinach':cvb(20,3,3,0),'Romaine':cvb(20,1,4,0),
+  'Saffron Basmati Rice':cvb(290,5,54,7),'Brown Rice':cvb(310,7,48,10),'Black Lentils':cvb(270,18,37,7),
+  'Grilled Chicken':cvb(250,28,3,13,670,1,0),'Harissa Honey Chicken':cvb(260,26,7,14,670,2,3),'Grilled Steak':cvb(170,23,1,9,280,0,0),'Braised Lamb':cvb(210,24,2,12,450,1,0),'Spicy Lamb Meatballs':cvb(300,24,3,21,680,1,1),'Glazed Salmon':cvb(320,23,5,23,630,0,5),'Falafel':cvb(350,6,24,26,810,5,3),'Roasted Vegetables':cvb(100,3,14,4.5,600,5,5),
+  'Hummus':cvb(50,2,4,2.5),'Tzatziki':cvb(35,2.3,1.2,2.9),'Crazy Feta':cvb(70,4,1,6),'Harissa':cvb(70,1,5,6),'Red Pepper Hummus':cvb(30,1.5,3.8,1.1),'Roasted Eggplant Dip':cvb(50,0,2,5),
+  'Fiery Broccoli':cvb(35,1,2,2.5),'Fire Roasted Corn':cvb(45,1,5,2.5),'Avocado':cvb(160,1.5,8.7,14.5),'Pickled Onions':cvb(20,0,5,0),'Salt-Brined Pickles':cvb(5,0,0,0),'Tomato + Onion':cvb(20,0,2,1.5),'Tomato + Cucumber':cvb(10,0,2,0),'Cabbage Slaw':cvb(35,1.2,3.5,1.75),'Kalamata Olives':cvb(50,0,2.9,4.3),'Persian Cucumber':cvb(15,0,1,1),'Shredded Romaine':cvb(5,0,1,0),'Crumbled Feta':cvb(35,3,0,2.5),
+  'Balsamic Date Vinaigrette':cvb(60,0,7,4),'Yogurt Dill':cvb(30,2,1,2),'Lemon Herb Tahini':cvb(70,2,4,6),'Greek Vinaigrette':cvb(130,0,1,14),'Garlic Dressing':cvb(180,0,0,20),'Skhug':cvb(80,0,1,9),'Hot Harissa Vinaigrette':cvb(70,0,1,7),
+  'Pita Chips':cvb(280,10,41,8),'Side Pita':cvb(320,13,54,6),'Free Side Pita':cvb(80,3,14,1.5)},
+  SZ:{},
+  SEC:[['Greens · Greens + Grains bowl = ½ + ½',['Super Greens','Arugula','Baby Spinach','Romaine']],['Grains',['Saffron Basmati Rice','Brown Rice','Black Lentils']],['Mains · 2× = extra',['Grilled Chicken','Harissa Honey Chicken','Grilled Steak','Braised Lamb','Spicy Lamb Meatballs','Glazed Salmon','Falafel','Roasted Vegetables']],['Dips + spreads',['Hummus','Tzatziki','Crazy Feta','Harissa','Red Pepper Hummus','Roasted Eggplant Dip']],['Toppings',['Fiery Broccoli','Fire Roasted Corn','Avocado','Pickled Onions','Salt-Brined Pickles','Tomato + Onion','Tomato + Cucumber','Cabbage Slaw','Kalamata Olives','Persian Cucumber','Shredded Romaine','Crumbled Feta']],['Dressing',['Balsamic Date Vinaigrette','Yogurt Dill','Lemon Herb Tahini','Greek Vinaigrette','Garlic Dressing','Skhug','Hot Harissa Vinaigrette']],['Sides',['Pita Chips','Side Pita','Free Side Pita']]],
+  drinks:()=>[['Classic Lemonade',[[12,200,52],[16,260,69],[22,360,95]]],['Sweet Tea',[[12,110,28],[16,150,37],[22,200,51]]],['Black Tea Unsweetened',[[12,0,0],[16,0,0],[22,0,0]]],['Jasmine Green Tea',[[12,0,0],[16,0,0],[22,0,0]]],['Strawberry Ginger',[[12,110,29],[16,150,38],[22,210,53]]],['Cucumber Mint Lime',[[12,130,33],[16,180,44],[22,240,61]]],['Blueberry Lavender',[[12,110,27],[16,140,36],[22,190,50]]],['Maine Root Soda',[[12,145,35],[16,190,50],[22,270,60]]],['Maine Root Diet Soda',[[12,0,0],[16,0,0],[22,0,0]]]].flatMap(([n,ss])=>ss.map(([o,k,c])=>({n:`CAVA ${n} - ${o} fl oz`,l:`${n} - ${o} fl oz`,k,c,sug:N_}))).concat([{n:'CAVA Spindrift Raspberry Lime',l:'Spindrift Raspberry Lime',k:5,c:1},{n:'CAVA Spindrift Grapefruit',l:'Spindrift Grapefruit',k:17,c:4}]),
+  note:'Calories from CAVA’s official build-your-own page. Protein, carbs and fat from CAVA’s nutrition guide, scaled where the page’s calories were newer. Teas have caffeine but CAVA doesn’t publish it.'}};
+let CB={r:'chipotle',type:'Bowl',shell:'soft',q:{},drink:''};
+const bD=()=>BLD[CB.r];
+function chipTotal(){const B=bD(),t={kcal:0,f:0,sat:0,chol:0,na:0,c:0,fib:0,sug:0,p:0,caf:0},miss=new Set(),add=(v,m)=>{const ks=['kcal','f','sat','chol','na','c','fib','sug','p'];ks.forEach((k,i)=>{if(v[i]==null)miss.add(k);else t[k]+=v[i]*m})};
+  B.base(CB).forEach(n=>add(B.D[n],1));Object.entries(CB.q).forEach(([n,m])=>{if(m&&B.D[n])add(B.D[n],m)});
+  if(CB.drink){const x=B.drinks().find(r=>r.n===CB.drink);if(x){t.kcal+=x.k;t.c+=x.c;if(x.sug!=null)t.sug+=x.sug;else miss.add('sug');if(x.na!=null)t.na+=x.na;else miss.add('na');t.caf+=x.caf||0;t.est=x.est}}t.miss=miss;return t}
+function chipName(){const B=bD(),parts=Object.entries(CB.q).filter(([,m])=>m).map(([n,m])=>n+(m===2?' ×2':m===0.5?' (light)':''));const d=CB.drink?' + '+CB.drink.replace(/^(Chipotle|CAVA) /,''):'';
+  return `${B.nm} ${CB.type==='Tacos'?(CB.shell==='soft'?'Soft':'Crispy')+' Tacos':CB.type}${parts.length?': '+parts.join(', '):''}${d}`}
+function chipDraw(){const t=chipTotal(),el=$('chipsum');if(el)el.innerHTML=`<b>${r0(t.kcal)} kcal</b><span>P ${r0(t.p)}</span><span>C ${r0(t.c)}</span><span>F ${r0(t.f)}</span>${t.caf?`<span>☕ ${r0(t.caf)} mg</span>`:''}<small>${t.miss.has('na')?'':r0(t.na)+' mg sodium · '}${t.miss.has('fib')?'':r0(t.fib)+' g fiber'}</small>`}
+function chipSheet(r){r=r||'chipotle';CB={r,type:BLD[r].types[0],shell:'soft',q:{},drink:''};const B=BLD[r];if(r==='chipotle')loadRest().then(()=>chipDrinks()).catch(()=>{});
+  const row=n=>`<div class="chrow"><span><b>${esc(n)}</b><small>${B.D[n][0]} kcal${B.SZ[n]?' · '+B.SZ[n]:''}</small></span><div class="chq" data-chn="${esc(n)}">${[[0,'–'],[0.5,'½'],[1,'1×'],[2,'2×']].map(([m,l])=>`<button data-chm="${m}" class="${m===0?'on':''}">${l}</button>`).join('')}</div></div>`;
+  fopen(`${FHD(`${B.ic} Build your ${B.nm} order`)}<div class="chsum" id="chipsum"></div>
+   <div class="seg4" id="chtype" style="grid-template-columns:repeat(${B.types.length},1fr)">${B.types.map((x,i)=>`<button data-cht="${x}" class="${i?'':'on'}">${x}</button>`).join('')}</div>
+   ${B.shells?`<div class="seg fper hide" id="chshell" style="margin-top:6px">${B.shells.map(([v,l],i)=>`<button data-chs="${v}" class="${i?'':'on'}">${l}</button>`).join('')}</div>`:''}
+   ${B.SEC.map(([s,ns])=>`<div class="lbl">${s}</div>${ns.map(row).join('')}`).join('')}
    <div class="lbl">Drink</div><select id="chipdr" class="tin"><option value="">No drink</option></select>
    <div class="lbl">Meal</div><div class="seg4">${FMEALS.map(m=>`<button data-chmeal="${m}" class="${m===(FMEAL||mealNow())?'on':''}">${m}</button>`).join('')}</div>
    <button class="btn red" id="chipadd" style="width:100%;margin-top:12px">Log it</button>
-   <div class="note" style="margin:8px 0 0">Chipotle’s official US nutrition facts per regular scoop. ½ = light (half), 2× = double (two full portions). Real scoops vary a bit by restaurant.</div>`);chipDraw();chipDrinks()}
-function chipDrinks(){const s=$('chipdr');if(!s||!REST)return;const ds=REST.filter(x=>x.b==='Chipotle'&&x.cat==='Drinks');s.innerHTML='<option value="">No drink</option>'+ds.map(x=>`<option value="${esc(x.n)}"${CB.drink===x.n?' selected':''}>${esc(x.n.replace(/^Chipotle /,''))} · ${x.k} kcal${x.mi.caf?` · ☕ ${x.mi.caf} mg${x.est?'*':''}`:''}</option>`).join('')}
+   <div class="note" style="margin:8px 0 0">${B.note}</div>`);chipDraw();chipDrinks()}
+function chipDrinks(){const s=$('chipdr');if(!s)return;const ds=bD().drinks();s.innerHTML='<option value="">No drink</option>'+ds.map(x=>`<option value="${esc(x.n)}"${CB.drink===x.n?' selected':''}>${esc(x.l)} · ${x.k} kcal${x.caf?` · ☕ ${x.caf} mg${x.est?'*':''}`:''}</option>`).join('')}
 
 const MIK=[['fib','Fiber','g',28,0],['sug','Sugar (total)','g',null,0],['sat','Saturated fat','g',20,1],['chol','Cholesterol','mg',300,1],['na','Sodium','mg',2300,1],['k','Potassium','mg',4700,0],['ca','Calcium','mg',1300,0],['fe','Iron','mg',18,0],['mg','Magnesium','mg',420,0],['zn','Zinc','mg',11,0],['vc','Vitamin C','mg',90,0],['vd','Vitamin D','mcg',20,0],['b12','Vitamin B12','mcg',2.4,0],['fol','Folate','mcg',400,0],['va','Vitamin A','mcg',900,0],['ve','Vitamin E','mg',15,0],['vk','Vitamin K','mcg',120,0]];
 const MIU=MIK.map(m=>m[0]);
@@ -1977,7 +1996,7 @@ async function readLabel(f,code,name){const st=$('fst');if(st)st.textContent='Lo
     labelForm(code,name,v,got===4?'Read from your photo. Double-check before saving.':got?'Got some of it. Fill in the blanks.':'Couldn’t read the label. Type the numbers in.')}
   catch(_){labelForm(code,name,{},'Couldn’t read the photo. Type the numbers in.')}}
 async function searchSheet(q){fopen(`${FHD('Search food')}<div class="frow"><input id="fq" placeholder="e.g. chicken breast, rice, Big Mac" value="${esc(q||'')}" autocomplete="off"><button class="btn sm" id="fqgo">Search</button></div>
-  <div class="seg fper" style="margin-top:8px"><button data-fflt="all" class="${FFLT==='all'?'on':''}">All</button><button data-fflt="whole" class="${FFLT==='whole'?'on':''}">Whole foods</button><button data-fflt="fast" class="${FFLT==='fast'?'on':''}">Fast food</button><button data-fflt="rest" class="${FFLT==='rest'?'on':''}">Panera / Chipotle</button></div><button class="ghost fchip" data-fa="chip">🌯 Build a Chipotle bowl, burrito or tacos</button><div id="fres"></div>`);fLocal();loadUSDA().then(()=>{if($('fq'))fLocal()}).catch(()=>{});loadRest().then(()=>{if($('fq'))fLocal()}).catch(()=>{})}
+  <div class="seg fper" style="margin-top:8px"><button data-fflt="all" class="${FFLT==='all'?'on':''}">All</button><button data-fflt="whole" class="${FFLT==='whole'?'on':''}">Whole foods</button><button data-fflt="fast" class="${FFLT==='fast'?'on':''}">Fast food</button><button data-fflt="rest" class="${FFLT==='rest'?'on':''}">Panera / Chipotle</button></div><div class="fbld"><button class="ghost" data-fa="chip">🌯 Chipotle builder</button><button class="ghost" data-fa="cava">🥙 CAVA builder</button></div><div id="fres"></div>`);fLocal();loadUSDA().then(()=>{if($('fq'))fLocal()}).catch(()=>{});loadRest().then(()=>{if($('fq'))fLocal()}).catch(()=>{})}
 function fLocal(){const q=($('fq').value||'').toLowerCase().trim(),all=Object.entries(S.foods||{});
   const hits=all.filter(([,p])=>(FFLT==='all'||(FFLT==='rest'?p.src==='rest':(FFLT==='fast')===!!p.fast))&&(!q||(p.name+' '+p.brand).toLowerCase().includes(q))).slice(0,q?6:12);
   const us=q&&FFLT!=='rest'?usdaSearch(q,FFLT):[];FUS={};us.forEach((x,i)=>FUS['u'+i]=x);const rs=FFLT==='whole'?[]:FFLT==='rest'&&!q&&REST?REST.filter(x=>/Chipotle/.test(x.b)).slice(0,0):restSearch(q).slice(0,FFLT==='rest'?30:8);FRS={};rs.forEach((x,i)=>FRS['r'+i]=x);
@@ -2010,7 +2029,8 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.fa==='label')return notFound('','','Snap the nutrition facts on the pack.');
   if(d.fa==='search')return searchSheet('');
   if(d.fa==='quick')return quickSheet();
-  if(d.fa==='chip')return chipSheet();
+  if(d.fa==='chip')return chipSheet('chipotle');
+  if(d.fa==='cava')return chipSheet('cava');
   if(d.frec)return amountSheet(d.frec);
   if(d.fmadd)return mealMenu(d.fmadd);
   if(d.spnew)return suppForm(null);
@@ -2044,7 +2064,7 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
     if(allNames().some(x=>x.toLowerCase()===n.toLowerCase()))return toast('You already have that one');
     const lib=XCF.pick!==null?XCF.pick:(XCF.auto||'');
     S.custom=[...(S.custom||[]),n];S.exmeta=S.exmeta||{};S.exmeta[n]={mu:[GMUS[XCF.g]],se:[],eq:XCF.eq||'',lib};persistS();fclose();finishPick(n);toast('Created '+n,'ok');return}
-  if(d.fa){const m=FMEAL;stopScan();if(d.fa==='chip'){FMEAL=m;return chipSheet()}if(d.fa==='scan')openScan();else if(d.fa==='label')notFound('','','Snap the nutrition facts on the pack.');else if(d.fa==='search')searchSheet('');else quickSheet();FMEAL=m;return}
+  if(d.fa){const m=FMEAL;stopScan();if(d.fa==='chip'||d.fa==='cava'){FMEAL=m;return chipSheet(d.fa==='cava'?'cava':'chipotle')}if(d.fa==='scan')openScan();else if(d.fa==='label')notFound('','','Snap the nutrition facts on the pack.');else if(d.fa==='search')searchSheet('');else quickSheet();FMEAL=m;return}
   if(d.frec)return amountSheet(d.frec);
   if(d.fcopy){const m=FMEAL,xs=(S.food||[]).filter(e=>e.date===d.fcopy&&e.meal===m);xs.forEach(e=>S.food.push(Object.assign(JSON.parse(JSON.stringify(e)),{id:fid(),date:fday()})));persistS();fclose();renderFood();toast(`Copied ${xs.length} item${xs.length===1?'':'s'}`,'ok');return}
   if(b.id==='fcodego')return lookup($('fcode').value);
@@ -2085,12 +2105,13 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
   if(b.id==='fqgo')return fLocal();
   if(d.fflt){FFLT=d.fflt;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return fLocal()}
   if(d.frs){const x=FRS[d.frs];if(!x)return;const k='r:'+x.n;S.foods=S.foods||{};S.foods[k]=Object.assign(restProd(x),{fast:true});persistS();return amountSheet(k)}
-  if(d.cht){CB.type=d.cht;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('chshell').classList.toggle('hide',d.cht!=='Tacos');return chipDraw()}
+  if(d.cht){CB.type=d.cht;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if($('chshell'))$('chshell').classList.toggle('hide',d.cht!=='Tacos');return chipDraw()}
   if(d.chs){CB.shell=d.chs;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return chipDraw()}
   if(d.chm!=null&&b.parentNode.dataset.chn){const n=b.parentNode.dataset.chn,m=+d.chm;CB.q[n]=m;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return chipDraw()}
   if(d.chmeal){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
-  if(b.id==='chipadd'){const t=chipTotal();if(!t.kcal)return toast('Pick something first');const n=chipName(),k='c:'+n,mb=$('fin').querySelector('[data-chmeal].on'),meal=mb?mb.dataset.chmeal:mealNow(),r=v=>Math.round(v*10)/10;
-    S.foods=S.foods||{};S.foods[k]={code:null,name:n,brand:'Chipotle',per100:{kcal:r(t.kcal),p:r(t.p),c:r(t.c),f:r(t.f),mi:Object.assign({sat:r(t.sat),chol:r(t.chol),na:r(t.na),fib:r(t.fib),sug:r(t.sug)},t.caf?{caf:r(t.caf)}:{})},has:true,servs:[{g:100,label:'1 order'}],servOnly:true,img:'',src:'rest',fast:true,est:CB.drink&&/caf/.test((REST.find(x=>x.n===CB.drink)||{}).est||'')?'caf':undefined};
+  if(b.id==='chipadd'){const t=chipTotal();if(!t.kcal)return toast('Pick something first');const n=chipName(),k='c:'+n,mb=$('fin').querySelector('[data-chmeal].on'),meal=mb?mb.dataset.chmeal:mealNow(),r=v=>Math.round(v*10)/10,mi={};
+    ['sat','chol','na','fib','sug'].forEach(x=>{if(!t.miss.has(x))mi[x]=r(t[x])});if(t.caf)mi.caf=r(t.caf);
+    S.foods=S.foods||{};S.foods[k]={code:null,name:n,brand:bD().nm,per100:{kcal:r(t.kcal),p:r(t.p),c:r(t.c),f:r(t.f),mi},has:true,servs:[{g:100,label:'1 order'}],servOnly:true,img:'',src:'rest',fast:true,est:t.est||undefined};
     S.food=S.food||[];S.food.push({id:fid(),date:fday(),meal,k,amt:1,unit:'s0'});persistS();fclose();renderFood();toast(`Logged ${r0(t.kcal)} kcal`,'ok');return}
   if(d.fus){const x=FUS[d.fus];if(!x)return;const k='u:'+x[0];S.foods=S.foods||{};if(!S.foods[k]||(S.foods[k].src==='usda'&&!S.foods[k].per100.mi)){S.foods[k]=usdaProd(x);persistS()}return amountSheet(k)}
   if(b.id==='fonline')return fOnline();
@@ -2421,7 +2442,7 @@ function drawDrawer(){const pr=S.prof||{},nm=pr.name||PROF[P].name,on=(t,st)=>(t
   const it=(go,ic,l,o='')=>`<button class="ditem${o}" data-go="${go}"><span>${ic}</span>${l}</button>`,sec=(t,o,body)=>`<details class="dsec"${o?' open':''}><summary>${t}</summary>${body}</details>`;
   $('drin').innerHTML=`<div class="dhd">${$('ava').outerHTML.replace('id="ava"','data-go="me"')}<div><b>${esc(nm)}</b><small>${pr.handle?'@'+esc(pr.handle):ACCT?'Signed in':TEST?'Test mode':'Not signed in'}</small></div></div>
    ${sec('🏋️ Gym',tab!=='food'&&tab!=='team',it('log','▶️','Workout',on('log'))+it('lib','📖','Exercise library')+it('gyms','📍','My gyms & machine weights')+it('prog','📈','Progress',on('prog'))+it('body','⚖️','Weight & photos',on('body'))+it('hist','🗓️','Workout history',on('hist'))+it('redo','🧭','Change my training plan'))}
-   ${sec('🍽️ Macros',tab==='food',it('ftoday','📅','Food log')+it('chip','🌯','Build a Chipotle order')+it('supps','💊','Supplements')+it('targets','🎯','Daily targets')+it('ftrend','📊','Trends')+it('ffoods','🥫','My saved foods'))}
+   ${sec('🍽️ Macros',tab==='food',it('ftoday','📅','Food log')+it('chip','🌯','Build a Chipotle order')+it('cava','🥙','Build a CAVA order')+it('supps','💊','Supplements')+it('targets','🎯','Daily targets')+it('ftrend','📊','Trends')+it('ffoods','🥫','My saved foods'))}
    ${sec('👥 Social',tab==='team',it('me','🙂','My profile',on('team','me'))+it('feed','📰','Feed',on('team','feed'))+it('clubs','🏆','Clubs & competitions',on('team','clubs'))+it('coach','📋','Coach team',on('team','coach')))}
    ${sec('⚙️ Settings',tab==='set',it('set','⚙️','Settings, backup & PIN',on('set'))+(ACCT?'':it('switch','🔁','Switch profile'))+it('tour','❓','How the app works'))}
    <div class="dver">Gym Logging ${esc(($('ver')||{}).textContent||'')}</div>`}
@@ -2435,7 +2456,7 @@ $('drw').addEventListener('click',e=>{if(e.target===$('drw'))return closeDrawer(
   if(g==='gyms')return gymSheet();
   if(g==='redo')return openOB();
   if(g==='ftoday'||g==='ftrend'||g==='ffoods')return goTo('food',()=>{FTAB=g.slice(1);ls.set('tt_ftab',FTAB)});
-  if(g==='chip'){goTo('food',()=>{FTAB='today'});return chipSheet()}
+  if(g==='chip'||g==='cava'){goTo('food',()=>{FTAB='today'});return chipSheet(g==='cava'?'cava':'chipotle')}
   if(g==='supps'){goTo('food',()=>{FTAB='today'});return (S.supps||[]).length?suppManage():suppForm(null)}
   if(g==='targets'){goTo('food',()=>{FTAB='today'});return fopen(`${FHD('Daily targets')}${tForm(S.macroT||suggestT())}<button class="ghost" id="ftsug" style="width:100%">Suggest from my weight & phase</button>`)}
   if(['me','feed','clubs','coach'].includes(g))return goTo('team',()=>{STAB=g;PVIEW=null;ls.set('tt_stab',g);if(g!=='me')clubSync(true)});
