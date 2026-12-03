@@ -389,7 +389,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v50</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v51</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile">👤</button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span>🏋️</span>Gym</button><button data-sec="food"><span>🍽️</span>Macros</button><button data-sec="team"><span>👥</span>Social</button></nav>
@@ -782,7 +782,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v50</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v51</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -2488,7 +2488,14 @@ $('augo').addEventListener('click',async()=>{if(!fbAuth){$('aust').textContent='
   $('aust').textContent=AT==='up'?'Creating account…':'Signing in…';
   try{const c=AT==='up'?await fbAuth.createUserWithEmailAndPassword(em,pw):await fbAuth.signInWithEmailAndPassword(em,pw);
     if(AT==='up')try{await c.user.updateProfile({displayName:$('auname').value.trim()})}catch(_){}afterSignIn(c.user)}catch(e){aerr(e)}});
-$('augoogle').addEventListener('click',async()=>{if(!fbAuth)return;$('aust').textContent='Opening Google…';try{const c=await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());afterSignIn(c.user)}catch(e){aerr(e)}});
+const STANDALONE=(()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(_){return false}})();
+$('augoogle').addEventListener('click',async()=>{if(!fbAuth)return;const gp=new firebase.auth.GoogleAuthProvider();gp.setCustomParameters({prompt:'select_account'});
+  if(STANDALONE){$('aust').textContent='Going to Google…';try{ls.set('lb_gredir',1);await fbAuth.signInWithRedirect(gp)}catch(e){ls.set('lb_gredir',null);gerr(e)}return}
+  $('aust').textContent='Opening Google…';try{const c=await fbAuth.signInWithPopup(gp);afterSignIn(c.user)}
+  catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)){try{ls.set('lb_gredir',1);await fbAuth.signInWithRedirect(gp);return}catch(e2){ls.set('lb_gredir',null);return gerr(e2)}}gerr(e)}});
+function gerr(e){const c=e&&e.code;const m={'auth/popup-closed-by-user':'Google window closed before finishing. Try again.','auth/unauthorized-domain':'Google sign-in isn’t switched on for this web address yet (Firebase authorized domains).','auth/operation-not-allowed':'Google sign-in is turned off in Firebase. Turn it on under Authentication → Sign-in method.','auth/web-storage-unsupported':'Your browser is blocking sign-in storage. Use email and password, or open the app in Safari.','auth/network-request-failed':'No connection to Google. Check your internet.','auth/account-exists-with-different-credential':'This email already has a password account. Sign in with email and password.'}[c];
+  $('aust').textContent=m||('Google sign-in failed: '+(c||e)+'. Email and password always works.')}
+if(fbAuth&&ls.get('lb_gredir')){ls.set('lb_gredir',null);$('aust').textContent='Finishing Google sign-in…';fbAuth.getRedirectResult().then(c=>{if(c&&c.user){$('auth').classList.remove('hide');afterSignIn(c.user)}else $('aust').textContent=STANDALONE?'Google didn’t finish. On iPhone home-screen apps this can fail. Use email and password for now.':''}).catch(e=>{$('auth').classList.remove('hide');gerr(e)})}
 $('auforgot').addEventListener('click',async()=>{const em=$('auemail').value.trim();if(!em){$('aust').textContent='Type your email first, then tap Forgot password.';return}try{await fbAuth.sendPasswordResetEmail(em);$('aust').textContent='Reset link sent. Check your email.'}catch(e){aerr(e)}});
 $('autest').addEventListener('click',()=>{ls.set('lb_profile','test');location.reload()});
 $('aulater').addEventListener('click',()=>{try{sessionStorage.setItem('lb_later','1')}catch(_){}$('auth').classList.add('hide');if(!ls.get('lb_profile'))$('pick').classList.remove('hide')});
