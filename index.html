@@ -390,7 +390,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v52</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v53</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile">👤</button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span>🏋️</span>Gym</button><button data-sec="food"><span>🍽️</span>Macros</button><button data-sec="team"><span>👥</span>Social</button></nav>
@@ -783,7 +783,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v52</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v53</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1940,7 +1940,8 @@ function amountSheet(k,eid){const p=S.foods[k],e=eid?(S.food||[]).find(x=>x.id==
    <details class="fedit"><summary>Numbers look wrong? Fix them</summary>${p100Form(p)}<button class="mini" id="fp100save" data-k="${esc(k)}" style="margin-top:6px">Save fixed numbers</button></details>`);
   fprev()}
 function p100Form(p){return `<div class="tform">${[['kcal','kcal'],['p','Protein g'],['c','Carbs g'],['f','Fat g']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" id="fp_${k}" value="${r1(p.per100[k])}"><small>/100g</small></label>`).join('')}</div>
-  <label class="fsv">Serving size (g, optional)<input type="number" inputmode="decimal" id="fp_sv" value="${p.serv?r1(p.serv.g):''}"></label>`}
+  <label class="fsv">Serving size (g, optional)<input type="number" inputmode="decimal" id="fp_sv" value="${p.serv?r1(p.serv.g):''}"></label>
+  <label class="fsv">Barcode number (optional, links it to scanning)<input id="fp_code" inputmode="numeric" value="${esc(p.code||'')}" placeholder="the digits under the barcode"></label>`}
 const fnum=v=>parseFloat(String(v).replace(',','.'));
 function fprev(){if(!FCUR)return;const p=S.foods[FCUR.k],amt=fnum($('famt').value)||0,g=fgrams(p,amt,FCUR.unit),k=g/100,x=p.per100;
   const mi=x.mi||{},mx=[['caf','☕ Caffeine','mg'],['fib','Fiber','g'],['sug','Sugar','g'],['na','Sodium','mg']].filter(([a])=>mi[a]!=null);
@@ -1977,6 +1978,7 @@ function labelForm(code,name,v,note){const per=v.per100?'100':'serv';
   fopen(`${FHD('Check the numbers')}${note?`<p class="note">${esc(note)}</p>`:''}
    <label class="fsv">Name<input id="fl_n" value="${esc(name||'')}" placeholder="e.g. Greek yogurt"></label>
    <label class="fsv">Company / brand<input id="fl_b" placeholder="e.g. Almarai, Kudu, Chipotle"></label>
+   <label class="fsv">Barcode number ${code?'':'(optional, so scanning finds it next time)'}<input id="fl_code" inputmode="numeric" value="${esc(code||'')}" placeholder="the digits under the barcode"></label>
    ${code?`<div class="note" style="margin:0 0 6px">👥 ${ACCT?'Saved to the shared database too, so the next person who scans this gets it instantly.':'Sign in with an account to also share it with everyone who scans this.'}</div>`:''}
    <div class="lbl">These numbers are</div><div class="seg fper"><button data-fper="serv" class="${per==='serv'?'on':''}">Per serving</button><button data-fper="100" class="${per==='100'?'on':''}">Per 100 g</button></div>
    <label class="fsv">Serving size (g)<input id="fl_sv" type="number" inputmode="decimal" value="${v.sv??''}" placeholder="from the label"></label>
@@ -2083,14 +2085,15 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
     const xs=(S.food||[]).filter(e=>e.date===src);tg.forEach(k=>xs.forEach(e=>S.food.push(Object.assign(JSON.parse(JSON.stringify(e)),{id:fid(),date:k}))));persistS();fclose();renderFood();toast(`Copied to ${tg.length} day${tg.length===1?'':'s'}`,'ok');return}
   if(d.fclearday){if(!confirm('Remove everything logged on this day?'))return;S.food=(S.food||[]).filter(e=>e.date!==d.fclearday);persistS();fclose();renderFood();return}
   if(d.fdel){S.food=(S.food||[]).filter(x=>x.id!==d.fdel);persistS();fclose();renderFood();return}
-  if(b.id==='fp100save'){const p=S.foods[d.k];['kcal','p','c','f'].forEach(k=>p.per100[k]=fnum($('fp_'+k).value)||0);const sv=fnum($('fp_sv').value);p.serv=sv>0?{g:sv,label:r1(sv)+' g'}:null;const wasSh=p.src==='shared'&&p.by===ACCT_UID;p.src=wasSh?'shared':'me';persistS();if(p.code&&(wasSh||!p.by))sharedPut(p.code,p);amountSheet(d.k,FCUR&&FCUR.eid);toast('Numbers fixed','ok');return}
+  if(b.id==='fp100save'){const p=S.foods[d.k];const nbc=(($('fp_code')||{}).value||'').replace(/\D/g,'');if(nbc&&nbc!==p.code){p.code=nbc;S.foods[nbc]=p}['kcal','p','c','f'].forEach(k=>p.per100[k]=fnum($('fp_'+k).value)||0);const sv=fnum($('fp_sv').value);p.serv=sv>0?{g:sv,label:r1(sv)+' g'}:null;const wasSh=p.src==='shared'&&p.by===ACCT_UID;p.src=wasSh?'shared':'me';persistS();if(p.code&&(wasSh||!p.by))sharedPut(p.code,p);amountSheet(d.k,FCUR&&FCUR.eid);toast('Numbers fixed','ok');return}
   if(d.fmanual!==undefined)return labelForm(d.fmanual,d.name,{},'');
   if(d.fper){$('fin').dataset.per=d.fper;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.id==='flsave'){const n=$('fl_n').value.trim(),per=$('fin').dataset.per,sv=fnum($('fl_sv').value),v={};['kcal','p','c','f'].forEach(k=>v[k]=fnum($('fl_'+k).value)||0);
     if(!n)return toast('Give it a name');if(!v.kcal&&!v.p&&!v.c&&!v.f)return toast('Enter the numbers');
     const servOnly=per==='serv'&&!(sv>0),m=per==='serv'?(sv>0?100/sv:1):1,mi={};[['fib','Fiber','g'],['sug','Sugar','g'],['sat','Sat. fat','g'],['chol','Cholesterol','mg'],['na','Sodium','mg'],['k','Potassium','mg'],['ca','Calcium','mg'],['fe','Iron','mg'],['vd','Vitamin D','mcg']].forEach(([k])=>{const el=$('flm_'+k),x=el?fnum(el.value):NaN;if(x>=0)mi[k]=Math.round(x*m*100)/100});
-    const p={code:d.code||null,name:n,brand:($('fl_b').value||'').trim(),per100:{kcal:v.kcal*m,p:v.p*m,c:v.c*m,f:v.f*m,mi:Object.keys(mi).length?mi:undefined},has:true,serv:null,servs:[{g:sv>0?sv:100,label:sv>0?'1 serving ('+r1(sv)+' g)':'1 serving'}],servOnly:servOnly||undefined,img:'',src:'me'};
-    const k=d.code||('c_'+fid());S.foods=S.foods||{};S.foods[k]=p;persistS();if(d.code)sharedPut(d.code,p);return amountSheet(k)}
+    const bc=(($('fl_code')||{}).value||'').replace(/\D/g,'')||d.code||'';
+    const p={code:bc||null,name:n,brand:($('fl_b').value||'').trim(),per100:{kcal:v.kcal*m,p:v.p*m,c:v.c*m,f:v.f*m,mi:Object.keys(mi).length?mi:undefined},has:true,serv:null,servs:[{g:sv>0?sv:100,label:sv>0?'1 serving ('+r1(sv)+' g)':'1 serving'}],servOnly:servOnly||undefined,img:'',src:'me'};
+    const k=bc||('c_'+fid());S.foods=S.foods||{};S.foods[k]=p;persistS();if(bc){sharedPut(bc,p);toast('Saved. Scanning this barcode will find it now.','ok')}return amountSheet(k)}
   if(b.id==='fesave'){const p=S.foods[d.k];p.name=$('fe_n').value.trim()||p.name;['kcal','p','c','f'].forEach(k=>p.per100[k]=fnum($('fp_'+k).value)||0);const sv=fnum($('fp_sv').value);p.serv=sv>0?{g:sv,label:r1(sv)+' g'}:null;p.src='me';persistS();fclose();renderFood();toast('Saved','ok');return}
   if(b.id==='fedel'){if(!confirm('Delete this food? Past logs keep their numbers.'))return;(S.food||[]).forEach(e=>{if(e.k===d.k){const m=fmac(e);e.q={n:S.foods[d.k].name,kcal:Math.round(m.kcal),p:r1(m.p)*1,c:r1(m.c)*1,f:r1(m.f)*1};delete e.k}});delete S.foods[d.k];persistS();fclose();renderFood();return}
   if(d.spst){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('spdays').classList.toggle('hide',d.spst!=='days');return}
