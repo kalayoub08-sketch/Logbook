@@ -405,7 +405,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v56</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v57</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile">👤</button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span>🏋️</span>Gym</button><button data-sec="food"><span>🍽️</span>Macros</button><button data-sec="team"><span>👥</span>Social</button></nav>
@@ -798,7 +798,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v56</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v57</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -2511,7 +2511,7 @@ function drawDrawer(){const pr=S.prof||{},nm=pr.name||PROF[P].name,on=(t,st)=>(t
    ${sec('🍽️ Macros',tab==='food',it('ftoday','📅','Food log')+it('chip','🌯','Build a Chipotle order')+it('cava','🥙','Build a CAVA order')+it('supps','💊','Supplements')+it('targets','🎯','Daily targets')+it('ftrend','📊','Trends')+it('ffoods','🥫','My saved foods'))}
    ${sec('👥 Social',tab==='team',it('me','🙂','My profile',on('team','me'))+it('feed','📰','Feed',on('team','feed'))+it('clubs','🏆','Clubs & competitions',on('team','clubs'))+it('coach','📋','Coach team',on('team','coach')))}
    ${sec('⚙️ Settings',tab==='set',it('set','⚙️','Settings, backup & PIN',on('set'))+(ACCT?'':it('switch','🔁','Switch profile'))+it('tour','❓','How the app works'))}
-   <div class="dver">Gym Logging ${esc(($('ver')||{}).textContent||'')}</div>`}
+   <div class="dver">Gym Logging ${esc(($('ver')||{}).textContent||'')} · <button class="linkb" data-go="upd">Check for updates</button></div>`}
 function openDrawer(){drawDrawer();$('drw').classList.remove('hide');document.body.style.overflow='hidden'}
 function closeDrawer(){$('drw').classList.add('hide');document.body.style.overflow=''}
 function goTo(t,extra){tab=t;if(t==='log'||t==='prog'||t==='hist')ls.set('tt_gtab',t);ls.set('tt_tab',t);if(extra)extra();render();window.scrollTo(0,0)}
@@ -2527,7 +2527,8 @@ $('drw').addEventListener('click',e=>{if(e.target===$('drw'))return closeDrawer(
   if(g==='targets'){goTo('food',()=>{FTAB='today'});return fopen(`${FHD('Daily targets')}${tForm(S.macroT||suggestT())}<button class="ghost" id="ftsug" style="width:100%">Suggest from my weight & phase</button>`)}
   if(['me','feed','clubs','coach'].includes(g))return goTo('team',()=>{STAB=g;PVIEW=null;ls.set('tt_stab',g);if(g!=='me')clubSync(true)});
   if(g==='switch')return $('pick').classList.remove('hide');
-  if(g==='tour')return tourSheet()});
+  if(g==='tour')return tourSheet();
+  if(g==='upd')return checkUpdate()});
 function tourSheet(){ls.set('tt_tour',1);fopen(`${FHD('How Gym Logging works')}<div class="tour">
   <div><span>🏋️</span><p><b>Gym</b><small>Log today's workout. Progress and History are the tabs at the top.</small></p></div>
   <div><span>🍽️</span><p><b>Macros</b><small>Log food by barcode, label photo, search, or quick add. Supplements and caffeine live here too.</small></p></div>
@@ -2598,7 +2599,12 @@ function maybeOB(){if(!S.onboard&&!S.sessions.length&&!TEST&&!(P==='fahad'&&!S.m
 render();
 if(!TEST&&pinHash()&&(()=>{try{return sessionStorage.getItem('lb_ok_'+P)!=='1'}catch(_){return true}})())showLock('unlock');
 if(synced&&$('auth').classList.contains('hide'))maybeOB();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+let SWREG=null;
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{SWREG=r}).catch(()=>{});
+  const hadCtl=!!navigator.serviceWorker.controller;let reloading=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||reloading)return;const busy=(typeof D!=='undefined'&&D&&D.t0)||!$('fov').classList.contains('hide');if(busy){toast('Update ready. Close and reopen the app to get it.');return}reloading=true;location.reload()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SWREG)SWREG.update().catch(()=>{})})}
+async function checkUpdate(){toast('Checking for updates…');try{if(SWREG)await SWREG.update();const r=await fetch('sw.js',{cache:'no-store'});const t=await r.text();const v=(t.match(/gymlog-v(\d+)/)||[])[1],cur=(($('ver')||{}).textContent||'').replace(/\D/g,'');if(v&&v!==cur){toast('Updating to v'+v+'…','ok');setTimeout(()=>location.reload(),600)}else toast('You’re on the latest version (v'+cur+')','ok')}catch(_){toast('Couldn’t check. Are you online?')}}
 }
 </script>
 </body>
