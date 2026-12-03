@@ -371,7 +371,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 .fchip{width:100%;margin-top:8px}.fbld{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.fbld button{margin:0;font-size:14px;padding:0 6px}
 .top{margin-bottom:12px}.hb{width:44px;height:44px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:12px;flex:none}.hb i{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink)}
 .ttl{flex:1;min-width:0;text-align:center}.ttl h1{font-size:20px;margin:0;line-height:1.1}.ttl small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.secs{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--card);border-top:1px solid var(--line);padding:4px max(4vw,14px) calc(4px + env(safe-area-inset-bottom))}
+.secs{position:fixed;left:0;right:0;bottom:0;z-index:15;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--card);border-top:1px solid var(--line);padding:4px max(4vw,14px) calc(4px + env(safe-area-inset-bottom))}
 .secs button{min-height:54px;border:0;border-radius:12px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;color:var(--mut)}.secs button span{font-size:22px;line-height:1;filter:grayscale(1);opacity:.6}
 .secs button.on{background:none;color:var(--red);border:0}.secs button.on span{filter:none;opacity:1}
 .wrap{padding-bottom:170px}.bar{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:8px}.restbar{bottom:calc(146px + env(safe-area-inset-bottom))}
@@ -384,12 +384,13 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 .ditem{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:0 10px;min-height:46px;border-radius:12px;font-weight:500}.ditem span{width:24px;text-align:center;font-size:18px}.ditem:active,.ditem.on{background:var(--card)}
 .dver{color:var(--mut);font-size:12px;text-align:center;margin-top:16px}
 .tour{display:grid;gap:10px;margin:6px 0 12px}.tour div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.tour b{display:block}.tour span{font-size:24px;line-height:1}.tour small{color:var(--mut)}
+.tour p{margin:0;flex:1;min-width:0}.mini{white-space:nowrap}.preempty{color:rgba(255,255,255,.75);margin:14px 0 4px}.preemp2{width:100%;margin-top:8px;color:#fff;border-color:rgba(255,255,255,.3);background:transparent}
 </style>
 </head>
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v51</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v52</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile">👤</button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span>🏋️</span>Gym</button><button data-sec="food"><span>🍽️</span>Macros</button><button data-sec="team"><span>👥</span>Social</button></nav>
@@ -434,7 +435,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
     <div class="card"><div class="lh"><div><b>🔒 PIN lock</b><div class="note" style="margin:2px 0 0" id="pinnote"></div></div><span class="acts"><button class="mini" id="pinset">Set PIN</button><button class="mini hide" id="pinoff">Remove</button></span></div></div>
     <div class="card"><div class="lh"><div><b>Training setup</b><div class="note" style="margin:2px 0 0" id="setupnote"></div></div><button class="mini" id="redo">Redo survey</button></div></div>
     <div class="card hide" id="modecard"><div class="lh"><b id="modetxt"></b><button class="mini" id="modechg">Change</button></div></div>
-    <div class="card"><h2>Backup</h2><div class="note" style="margin-top:0">Data lives on this phone only</div>
+    <div class="card"><h2>Backup</h2><div class="note" style="margin-top:0" id="bknote">Data lives on this phone only</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" id="exp">Save backup</button><label class="ghost" style="display:flex;align-items:center;justify-content:center;border-radius:10px;min-height:44px;margin:0;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer">Restore<input id="imp" type="file" accept=".json,application/json" style="display:none"></label></div>
       <div class="status" id="bks"></div></div>
   </section>
@@ -442,7 +443,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 
   <section id="v-hist" class="hide">
     <div class="list" id="hist"></div>
-    <div class="card" style="margin-top:10px"><label for="hv">Import workouts from another app (CSV)</label><input id="hv" type="file" accept=".csv,text/csv"><div class="status" id="hvs"></div></div>
+    <div class="card" style="margin-top:10px"><b>Import from Hevy or another app</b><div class="note" style="margin:2px 0 8px">Export a CSV from the other app, then pick it here</div><label class="ghost upl" style="margin:0">📥 Choose CSV file<input id="hv" type="file" accept=".csv,text/csv" hidden></label><div class="status" id="hvs"></div></div>
   </section>
 </div>
 <div class="drw hide" id="drw"><div class="drin" id="drin"></div></div>
@@ -782,7 +783,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v51</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v52</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -990,7 +991,7 @@ const fmtDur=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m
 function renderTimer(){const el=$('timer');clearInterval(tInt);
   el.innerHTML=D.t0?`<div class="timer on"><span>⏱</span><b id="tclock">${fmtDur(Date.now()-D.t0)}</b>${(S.gyms||[]).length?`<button class="mini" data-gym>📍 ${S.gym?esc(gymName(S.gym)):'Gym'}</button>`:''}<button class="mini" id="tend">End workout</button></div>`:`<button class="timer" id="tstart"><span>⏱</span><b>Start workout</b></button>`;
   if(D.t0)tInt=setInterval(()=>{const c=$('tclock');if(c)c.textContent=fmtDur(Date.now()-D.t0)},1000)}
-document.addEventListener('click',e=>{if(e.target.closest('[data-gym]')){gymSheet();return}if(e.target.closest('#prev')){PREVIEW=!PREVIEW;renderLog();return}if(e.target.closest('#tstart')){D.t0=Date.now();keepD();renderLog();window.scrollTo(0,0);navigator.vibrate&&navigator.vibrate(30)}if(e.target.closest('#tend'))$('finish').click()});
+document.addEventListener('click',e=>{if(e.target.closest('#preob')){openOB();return}if(e.target.closest('[data-gym]')){gymSheet();return}if(e.target.closest('#prev')){PREVIEW=!PREVIEW;renderLog();return}if(e.target.closest('#tstart')){D.t0=Date.now();keepD();renderLog();window.scrollTo(0,0);navigator.vibrate&&navigator.vibrate(30)}if(e.target.closest('#tend'))$('finish').click()});
 
 let PREVIEW=false;
 function preHTML(list,last){gymAuto();const past=sorted().filter(x=>x.day===D.day),durs=past.map(x=>x.dur).filter(Boolean).slice(-5),mins=durs.length?Math.round(avg(durs)/60000):list.length*8;
@@ -999,9 +1000,10 @@ function preHTML(list,last){gymAuto();const past=sorted().filter(x=>x.day===D.da
   const h=new Date().getHours(),hi=h<12?'Morning':h<17?'Afternoon':'Evening',nm=(PROF[P]&&PROF[P].name||'').split(' ')[0];
   return `<div class="prehero"><div class="prehi">${hi}${nm?', '+esc(nm):''}</div><div class="preday">${esc(D.day)}</div><button class="gymchip" data-gym>📍 ${S.gym?esc(gymName(S.gym)):(S.gyms||[]).length?'Pick your gym':'Add your gym'} <span>▾</span></button>
    ${D.wtitle?`<div class="prechip">📣 From coach: ${esc(D.wtitle)}</div>`:''}
+   ${list.length?'':`<div class="preempty">No exercises in this day yet.</div><button class="prego" id="preob">🧭 Build my plan</button><button class="ghost preemp2" id="tstart">Start an empty workout</button></div>`}${!list.length?'':`
    <div class="prestats"><div><b>${list.length}</b><small>exercises</small></div><div><b>~${mins}</b><small>minutes</small></div><div><b>${ago==null?'—':ago===0?'Today':ago+'d'}</b><small>${ago==null?'first time':'since last'}</small></div></div>
    ${gs.length?`<div class="pregs">${gs.slice(0,6).map(g=>`<span>${esc(g)}</span>`).join('')}</div>`:''}
-   <button class="prego" id="tstart">Start workout</button></div>
+   <button class="prego" id="tstart">Start workout</button></div>`}
    ${overallTip()}
    ${list.length?`<button class="ghost" id="prev" style="width:100%">${PREVIEW?'Hide':'Preview'} exercises</button>${PREVIEW?`<div class="card prelist">${list.map((ex,i)=>`<div><span>${i+1}</span>${esc(ex)}</div>`).join('')}</div>`:''}`:''}`}
 function cardHTML(ex,i,list){
@@ -1416,7 +1418,7 @@ $('blist').addEventListener('click',e=>{const d=e.target.dataset.bdel;if(d){S.bo
 
 /* ---------- history ---------- */
 function histThumbs(){document.querySelectorAll('#hist .hth[data-ph]').forEach(el=>{const id=el.dataset.ph;if(id)IDB.get(P+'_w_'+id).then(u=>{if(u)el.innerHTML=`<img src="${u}" alt="">`})})}
-function renderHist(){$('acctcard').classList.toggle('hide',!ACCT);$('signincard').classList.toggle('hide',ACCT||TEST||!fbAuth);if(ACCT&&fbAuth&&fbAuth.currentUser)$('acctnote').textContent=fbAuth.currentUser.email||'';const hp=!!pinHash();$('pinnote').textContent=TEST?'Off in test mode':hp?'On · asks every time you open the app':'Off';$('pinset').textContent=hp?'Change':'Set PIN';$('pinoff').classList.toggle('hide',!hp);$('setupnote').textContent=S.split?`${dayNames().join(' / ')}${S.split.perWeek?` · ${S.split.perWeek}×/week`:''}`:'Default: Anterior / Posterior';setTimeout(histThumbs,0);
+function renderHist(){if($('bknote'))$('bknote').textContent=ACCT?'Your data syncs to your account. This saves an extra copy as a file.':'Data lives on this phone only. Sign in or save a backup so you don’t lose it.';$('acctcard').classList.toggle('hide',!ACCT);$('signincard').classList.toggle('hide',ACCT||TEST||!fbAuth);if(ACCT&&fbAuth&&fbAuth.currentUser)$('acctnote').textContent=fbAuth.currentUser.email||'';const hp=!!pinHash();$('pinnote').textContent=TEST?'Off in test mode':hp?'On · asks every time you open the app':'Off';$('pinset').textContent=hp?'Change':'Set PIN';$('pinoff').classList.toggle('hide',!hp);$('setupnote').textContent=S.split?`${dayNames().join(' / ')}${S.split.perWeek?` · ${S.split.perWeek}×/week`:''}`:'Default: Anterior / Posterior';setTimeout(histThumbs,0);
   $('modecard').classList.toggle('hide',!MODED);if(MODED)$('modetxt').textContent='Mode: '+(S.mode==='crossfit'?'Functional Fitness':'Bodybuilding');
   const ss=sorted().reverse();
   $('hist').innerHTML=ss.length?ss.map(s=>{const g={};s.sets.forEach(t=>(g[t.ex]=g[t.ex]||[]).push(t));
@@ -1696,7 +1698,7 @@ function renderToday(){const d=fday(),T=S.macroT,tot=dayTot(d),es=(S.food||[]).f
     ${bar('Protein',tot.p,T&&T.p,'p')}${bar('Carbs',tot.c,T&&T.c,'c')}${bar('Fat',tot.f,T&&T.f,'f')}
     ${T?`<button class="mini" id="ftset" style="margin-top:8px">Edit targets</button>`:''}</div>
    ${cafCard(d)}${micCard(d)}
-   ${T?'':`<div class="card"><b>Set your daily targets</b><div class="note" style="margin:4px 0 8px">Starting point from your weight and phase. Adjust anytime.</div>${tForm(suggestT())}</div>`}
+   ${T?'':`<div class="card"><div class="lh"><div><b>🎯 Set your daily targets</b><div class="note" style="margin:2px 0 0">Calories and macros from your weight and phase</div></div><button class="mini" id="ftset">Set</button></div></div>`}
    <div class="facts"><button data-fa="scan"><span>▦</span>Scan barcode</button><button data-fa="label"><span>🏷️</span>Label photo</button><button data-fa="search"><span>🔍</span>Search</button><button data-fa="quick"><span>✏️</span>Quick add</button></div>
    ${rec.length?`<div class="lbl">Recent · tap to add again</div><div class="frec">${rec.map(e=>`<button data-frec="${esc(e.k)}">${esc(fname(e))}</button>`).join('')}</div>`:''}
    ${FMEALS.map(m=>{const xs=es.filter(e=>e.meal===m);const k=xs.reduce((a,e)=>a+fmac(e).kcal,0);
@@ -2023,7 +2025,7 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.fday){FDATE=d.fday===today()?null:d.fday;renderFood();return}
   if(d.fcopyday)return copyDaySheet(d.fcopyday);
   if(b.id==='ftsave'){const t={};['kcal','p','c','f'].forEach(k=>t[k]=Math.max(0,Math.round(fnum($('ft_'+k).value)||0)));if(!t.kcal)return toast('Enter calories');S.macroT=t;persistS();renderFood();toast('Targets saved','ok');return}
-  if(b.id==='ftset'){fopen(`${FHD('Daily targets')}${tForm(S.macroT)}<button class="ghost" id="ftsug" style="width:100%">Suggest from my weight & phase</button>`);return}
+  if(b.id==='ftset'){fopen(`${FHD('Daily targets')}${tForm(S.macroT||suggestT())}<button class="ghost" id="ftsug" style="width:100%">Suggest from my weight & phase</button>`);return}
   if(d.fa)FMEAL=null;
   if(d.fa==='scan')return openScan();
   if(d.fa==='label')return notFound('','','Snap the nutrition facts on the pack.');
