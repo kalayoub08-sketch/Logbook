@@ -369,17 +369,32 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 .chsum{position:sticky;top:-1px;z-index:2;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}.chsum b{font-size:20px}.chsum small{color:var(--mut);width:100%}
 select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px;font-size:15px}
 .fchip{width:100%;margin-top:8px}
+.top{margin-bottom:12px}.hb{width:44px;height:44px;padding:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:12px;flex:none}.hb i{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink)}
+.ttl{flex:1;min-width:0;text-align:center}.ttl h1{font-size:20px;margin:0;line-height:1.1}.ttl small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.secs{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--card);border-top:1px solid var(--line);padding:4px max(4vw,14px) calc(4px + env(safe-area-inset-bottom))}
+.secs button{min-height:54px;border:0;border-radius:12px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;color:var(--mut)}.secs button span{font-size:22px;line-height:1;filter:grayscale(1);opacity:.6}
+.secs button.on{background:none;color:var(--red);border:0}.secs button.on span{filter:none;opacity:1}
+.wrap{padding-bottom:170px}.bar{bottom:calc(62px + env(safe-area-inset-bottom));padding-bottom:8px}.restbar{bottom:calc(146px + env(safe-area-inset-bottom))}
+.tabs.gtabs,.tabs.stabs{grid-template-columns:repeat(3,1fr)}
+.drw{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);display:flex}.drw.hide{display:none}
+.drin{width:min(84vw,340px);height:100%;overflow-y:auto;background:var(--bg);padding:calc(16px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));animation:drin .18s ease-out}
+@keyframes drin{from{transform:translateX(-100%)}to{transform:none}}
+.dhd{display:flex;align-items:center;gap:10px;padding:4px 2px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}.dhd .ava{flex:none}.dhd b{display:block;font-size:17px}.dhd small{color:var(--mut)}
+.dsec{margin-top:10px}.dsec>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);padding:8px 2px;cursor:pointer}.dsec>summary::-webkit-details-marker{display:none}.dsec>summary::after{content:'›';font-size:18px;transition:transform .15s}.dsec[open]>summary::after{transform:rotate(90deg)}
+.ditem{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:0 10px;min-height:46px;border-radius:12px;font-weight:500}.ditem span{width:24px;text-align:center;font-size:18px}.ditem:active,.ditem.on{background:var(--card)}
+.dver{color:var(--mut);font-size:12px;text-align:center;margin-top:16px}
+.tour{display:grid;gap:10px;margin:6px 0 12px}.tour div{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.tour b{display:block}.tour span{font-size:24px;line-height:1}.tour small{color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v48</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v49</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
-  <div class="top"><div class="me"><button class="ava" id="ava" aria-label="Profile photo">👤</button><input id="avaf" type="file" accept="image/*" hidden><div><h1>Gym Logging</h1><button class="who" id="who"></button></div></div><div class="seg" aria-label="Units"><button id="u-kg">kg</button><button id="u-lb">lb</button></div></div>
-  <div class="secs" id="secs"><button data-sec="gym">🏋️ Gym</button><button data-sec="food">🍽️ Macros</button><button data-sec="team">👥 Social</button></div>
-  <nav class="tabs" id="gtabs"><button data-t="log">Workout</button><button data-t="prog">Progress</button><button data-t="body">Weight</button><button data-t="hist">History</button></nav>
-  <nav class="tabs stabs hide" id="stabs"><button data-st="feed">Feed</button><button data-st="clubs">Clubs</button><button data-st="coach">Coach</button><button data-st="me">Me</button></nav>
+  <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile">👤</button><input id="avaf" type="file" accept="image/*" hidden></div>
+  <nav class="secs" id="secs"><button data-sec="gym"><span>🏋️</span>Gym</button><button data-sec="food"><span>🍽️</span>Macros</button><button data-sec="team"><span>👥</span>Social</button></nav>
+  <nav class="tabs gtabs" id="gtabs"><button data-t="log">Workout</button><button data-t="prog">Progress</button><button data-t="hist">History</button></nav>
+  <nav class="tabs stabs hide" id="stabs"><button data-st="feed">Feed</button><button data-st="clubs">Clubs</button><button data-st="coach">Coach</button></nav>
   <nav class="tabs ftabs hide" id="ftabs"><button data-ft="today">Today</button><button data-ft="trend">Trends</button><button data-ft="foods">My foods</button></nav>
 
   <section id="v-log">
@@ -412,11 +427,8 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
     <div class="list" id="blist"></div>
   </section>
 
-  <section id="v-sum" class="hide"><div id="sum"></div><button class="btn red" style="width:100%;margin-top:6px" id="share">📤 Share workout</button><button class="btn" style="width:100%;margin-top:8px" id="sumdone">Done</button></section>
-
-  <section id="v-hist" class="hide">
-    <div class="list" id="hist"></div>
-    <div class="card" style="margin-top:10px"><label for="hv">Import workouts from another app (CSV)</label><input id="hv" type="file" accept=".csv,text/csv"><div class="status" id="hvs"></div></div>
+  <section id="v-set" class="hide">
+    <div class="card"><div class="lh"><div><b>Units</b><div class="note" style="margin:2px 0 0">Weights show in this unit everywhere</div></div><div class="seg" aria-label="Units"><button id="u-kg">kg</button><button id="u-lb">lb</button></div></div></div>
     <div class="card hide" id="acctcard"><div class="lh"><div><b>👤 Account</b><div class="note" style="margin:2px 0 0" id="acctnote"></div></div><button class="mini" id="signout">Sign out</button></div></div>
     <div class="card hide" id="signincard"><div class="lh"><div><b>☁️ Back up &amp; sync</b><div class="note" style="margin:2px 0 0">Make an account to keep your data safe</div></div><button class="mini" id="signin">Sign in</button></div></div>
     <div class="card"><div class="lh"><div><b>🔒 PIN lock</b><div class="note" style="margin:2px 0 0" id="pinnote"></div></div><span class="acts"><button class="mini" id="pinset">Set PIN</button><button class="mini hide" id="pinoff">Remove</button></span></div></div>
@@ -426,7 +438,14 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" id="exp">Save backup</button><label class="ghost" style="display:flex;align-items:center;justify-content:center;border-radius:10px;min-height:44px;margin:0;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer">Restore<input id="imp" type="file" accept=".json,application/json" style="display:none"></label></div>
       <div class="status" id="bks"></div></div>
   </section>
+  <section id="v-sum" class="hide"><div id="sum"></div><button class="btn red" style="width:100%;margin-top:6px" id="share">📤 Share workout</button><button class="btn" style="width:100%;margin-top:8px" id="sumdone">Done</button></section>
+
+  <section id="v-hist" class="hide">
+    <div class="list" id="hist"></div>
+    <div class="card" style="margin-top:10px"><label for="hv">Import workouts from another app (CSV)</label><input id="hv" type="file" accept=".csv,text/csv"><div class="status" id="hvs"></div></div>
+  </section>
 </div>
+<div class="drw hide" id="drw"><div class="drin" id="drin"></div></div>
 <div class="toast hide" id="toast"></div>
 <div class="fov hide" id="fov"><div class="fin" id="fin"></div></div>
 <div class="auth hide" id="auth"><div class="auin">
@@ -517,8 +536,8 @@ if(ACCT)document.querySelectorAll('#pick [data-p]').forEach(b=>{if(b.dataset.p!=
 if(NEEDAUTH&&fbAuth&&(()=>{try{return sessionStorage.getItem('lb_later')!=='1'}catch(_){return true}})())$('auth').classList.remove('hide');
 else if(NEEDAUTH&&!ls.get('lb_profile'))$('pick').classList.remove('hide');
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{ls.set('lb_profile',b.dataset.p);location.reload()}));
-const setWho=()=>{$('who').textContent=PROF[P].name+((P==='fahad'||P==='test'||ACCT)&&S.mode?' \u00b7 '+(S.mode==='crossfit'?'Functional Fitness':'Bodybuilding'):'')+(ACCT?'':' \u00b7 switch')};
-$('who').addEventListener('click',()=>{if(ACCT){tab='hist';render();return}$('pick').classList.remove('hide')});
+const setWho=()=>{if(!$('who'))return;$('who').textContent=PROF[P].name+((P==='fahad'||P==='test'||ACCT)&&S.mode?' \u00b7 '+(S.mode==='crossfit'?'Functional Fitness':'Bodybuilding'):'')+(ACCT?'':' \u00b7 switch')};
+if($('who'))$('who').addEventListener('click',()=>{if(ACCT){tab='set';render();return}$('pick').classList.remove('hide')});
 const SK='lb_state_'+P;
 const TEST=P==='test';
 let S=TEST?makeTest():(ls.get(SK)||(P==='ayoub'&&ls.get('lb_state'))||(PROF[P].seed?JSON.parse($(PROF[P].seed).textContent):{v:1,target:null,sessions:[],body:[],base:[]}));
@@ -763,7 +782,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v48</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v49</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1079,7 +1098,7 @@ function createForm(q){XCF={g:'',eq:'',pick:null};
    <button class="btn red" id="xcsave" style="width:100%;margin-top:12px">Create</button>`)}
 function drawSuggest(){const box=$('xcph');if(!box)return;const s=photoSuggest($('xc_n').value,XCF.g,XCF.eq);if(XCF.pick===null&&s.length&&s[0]._sc>=6)XCF.auto=s[0].id;else if(XCF.pick===null)XCF.auto=null;const sel=XCF.pick!==null?XCF.pick:XCF.auto;
   box.innerHTML=s.length?`<div class="xcpics">${s.map(x=>`<button data-xcp="${x.id}" class="${sel===x.id?'on':''}"><img src="${imgUrl(x.id,0)}" alt=""><small>${esc(x.n)}</small></button>`).join('')}<button data-xcp="" class="${sel===''?'on':''} nop"><span>🚫</span><small>No photo</small></button></div>`:(XCF.g?'No close match in the library, so no photo. That beats a wrong one.':'Pick a muscle and we’ll suggest matching photos.')}
-function finishPick(n){$('xp').classList.add('hide');if(XP.mode==='swap')replaceEx(XP.target,n);else{D.extra.push(n);keepD();renderLog();toast('Added '+n)}}
+function finishPick(n){$('xp').classList.add('hide');if(XP.mode==='browse')return howTo(n);if(XP.mode==='swap')replaceEx(XP.target,n);else{D.extra.push(n);keepD();renderLog();toast('Added '+n)}}
 
 function openPicker(mode,target){XP={mode,target};loadLib().then(()=>{if(!$('xp').classList.contains('hide'))drawPicker()}).catch(()=>{});$('xq').value='';$('xp').classList.remove('hide');drawPicker();setTimeout(()=>$('xq').focus(),60)}
 function drawPicker(){const q=$('xq').value.trim(),ql=q.toLowerCase(),m=logged(),toks=ql.split(/\s+/).filter(Boolean);
@@ -1174,7 +1193,7 @@ async function squareThumb(file,size){const url=URL.createObjectURL(file);const 
 let PH=null;
 $('phase').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(!b)return;PH=PH===b.dataset.ph?null:b.dataset.ph;document.querySelectorAll('#phase button').forEach(x=>x.classList.toggle('on',x.dataset.ph===PH))});
 $('wph').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{CQ.photo=await squareThumb(f,700);$('wphp').innerHTML=`<img class="wpi" src="${CQ.photo}" alt="Workout photo">`}catch(_){toast('Couldn’t load that photo')}e.target.value=''});
-$('ava').addEventListener('click',()=>{if(ACCT&&S.prof){tab='team';STAB='me';PVIEW=null;ls.set('tt_tab','team');ls.set('tt_stab','me');render();window.scrollTo(0,0)}else $('avaf').click()});
+$('ava').addEventListener('click',()=>{if(ACCT){tab='team';STAB='me';PVIEW=null;ls.set('tt_tab','team');ls.set('tt_stab','me');render();window.scrollTo(0,0)}else $('avaf').click()});
 $('avaf').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const u=await squareThumb(f,300);await IDB.set(P+'_ava',u);showAva(u);toast('Profile photo set')}catch(_){}e.target.value=''});
 const showAva=u=>{$('ava').innerHTML=u?`<img src="${u}" alt="">`:'👤'};
 IDB.get(P+'_ava').then(u=>{if(u)showAva(u);else if(S.prof&&S.prof.avatar)showAva(S.prof.avatar)});
@@ -1678,7 +1697,7 @@ function renderToday(){const d=fday(),T=S.macroT,tot=dayTot(d),es=(S.food||[]).f
     ${T?`<button class="mini" id="ftset" style="margin-top:8px">Edit targets</button>`:''}</div>
    ${cafCard(d)}${micCard(d)}
    ${T?'':`<div class="card"><b>Set your daily targets</b><div class="note" style="margin:4px 0 8px">Starting point from your weight and phase. Adjust anytime.</div>${tForm(suggestT())}</div>`}
-   <div class="facts"><button data-fa="scan"><span>▦</span>Scan barcode</button><button data-fa="label"><span>🏷️</span>Label photo</button><button data-fa="search"><span>🔍</span>Search</button><button data-fa="quick"><span>✏️</span>Quick add</button></div><button class="ghost fchip" data-fa="chip">🌯 Build a Chipotle order</button>
+   <div class="facts"><button data-fa="scan"><span>▦</span>Scan barcode</button><button data-fa="label"><span>🏷️</span>Label photo</button><button data-fa="search"><span>🔍</span>Search</button><button data-fa="quick"><span>✏️</span>Quick add</button></div>
    ${rec.length?`<div class="lbl">Recent · tap to add again</div><div class="frec">${rec.map(e=>`<button data-frec="${esc(e.k)}">${esc(fname(e))}</button>`).join('')}</div>`:''}
    ${FMEALS.map(m=>{const xs=es.filter(e=>e.meal===m);const k=xs.reduce((a,e)=>a+fmac(e).kcal,0);
      return `<div class="card fmeal"><div class="lh"><b>${m}</b><span class="note" style="margin:0">${xs.length?r0(k)+' kcal':''}</span></div>
@@ -2246,7 +2265,7 @@ function terr(e){const c=(e&&e.code)||'';return `<div class="card"><p><b>Couldn'
 async function shareSession(sess){if(!S.team||S.team.role!=='athlete'||S.team.share===false||!TOK())return;
   try{await tdb().collection('logs').doc(ACCT_UID+'_'+sess.id).set({uid:ACCT_UID,name:myName(),date:sess.date,day:sess.day,dur:sess.dur||null,sets:sess.sets.map(t=>({ex:t.ex,kg:t.kg,reps:t.reps,pr:!!t.pr})),prs:sess.sets.filter(t=>t.pr).length,scores:sess.scores||null,wid:sess.wid||null,wtitle:sess.wtitle||null,at:firebase.firestore.FieldValue.serverTimestamp()});TCACHE={}}catch(_){}}
 $('team').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,st=$('tst');
-  if(b.id==='tsignin'){tab='hist';render();const s=$('signin');if(s)s.click();return}
+  if(b.id==='tsignin'){tab='set';render();const s=$('signin');if(s)s.click();return}
   if(b.id==='tcreate'){const name=$('tname').value.trim();if(!name)return toast('Name your team');b.disabled=true;
     try{const ref=fbDb.collection('teams').doc(),code=tcode();await ref.set({name,coach:ACCT_UID,coachName:myName(),code,created:firebase.firestore.FieldValue.serverTimestamp()});
       await fbDb.collection('codes').doc(code).set({team:ref.id,coach:ACCT_UID});S.team={id:ref.id,role:'coach',name,code};persistS();TCACHE={};renderSocial();toast('Team created','ok')}
@@ -2384,15 +2403,52 @@ loadLib().then(()=>{if(tab==='log')renderLog()}).catch(()=>{});
 function render(){
   document.querySelectorAll('.ul').forEach(x=>x.textContent=U);
   $('u-kg').className=U==='kg'?'on':'';$('u-lb').className=U==='lb'?'on':'';
-  const inF=tab==='food',inT=tab==='team',sec=inF?'food':inT?'team':'gym';$('gtabs').classList.toggle('hide',inF||inT);$('ftabs').classList.toggle('hide',!inF);$('stabs').classList.toggle('hide',!inT);
+  if(tab==='me'){tab='team';STAB='me'}
+  const inF=tab==='food',inT=tab==='team',inX=tab==='body'||tab==='set',sec=inF?'food':inT?'team':'gym';$('gtabs').classList.toggle('hide',inF||inT||inX);
+  $('ttl').textContent=tab==='set'?'Settings':tab==='body'?'Weight & photos':inT?(STAB==='me'?'My profile':'Social'):inF?'Macros':'Gym';
+  $('ttls').textContent=inF?(fday()===today()?'Today':nice(fday())):inT?'':(new Date().toLocaleDateString('en',{weekday:'long',month:'short',day:'numeric'}));$('ftabs').classList.toggle('hide',!inF);$('stabs').classList.toggle('hide',!inT);
   document.querySelectorAll('#secs button').forEach(b=>b.classList.toggle('on',b.dataset.sec===sec));
   document.querySelectorAll('#ftabs button').forEach(b=>b.classList.toggle('on',b.dataset.ft===FTAB));
   document.querySelectorAll('#gtabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
   if(tab==='sum'&&!sumId)tab='log';
-  ['log','prog','body','food','team','hist','sum'].forEach(t=>$('v-'+t).classList.toggle('hide',t!==tab));
+  ['log','prog','body','food','team','hist','sum','set'].forEach(t=>$('v-'+t).classList.toggle('hide',t!==tab));
   $('fbar').classList.toggle('hide',tab!=='log');drawRest();
-  if(tab==='log')renderLog();if(tab==='prog')renderProg();if(tab==='body')renderBody();if(tab==='food')renderFood();if(tab==='team')renderSocial();if(tab==='hist')renderHist();if(tab==='sum')renderSum();
+  if(tab==='log')renderLog();if(tab==='prog')renderProg();if(tab==='body')renderBody();if(tab==='food')renderFood();if(tab==='team')renderSocial();if(tab==='hist'||tab==='set')renderHist();if(tab==='sum')renderSum();
+  maybeTour();
 }
+/* ---------- menu drawer ---------- */
+function drawDrawer(){const pr=S.prof||{},nm=pr.name||PROF[P].name,on=(t,st)=>(tab===t&&(!st||STAB===st))?' on':'';
+  const it=(go,ic,l,o='')=>`<button class="ditem${o}" data-go="${go}"><span>${ic}</span>${l}</button>`,sec=(t,o,body)=>`<details class="dsec"${o?' open':''}><summary>${t}</summary>${body}</details>`;
+  $('drin').innerHTML=`<div class="dhd">${$('ava').outerHTML.replace('id="ava"','data-go="me"')}<div><b>${esc(nm)}</b><small>${pr.handle?'@'+esc(pr.handle):ACCT?'Signed in':TEST?'Test mode':'Not signed in'}</small></div></div>
+   ${sec('🏋️ Gym',tab!=='food'&&tab!=='team',it('log','▶️','Workout',on('log'))+it('lib','📖','Exercise library')+it('gyms','📍','My gyms & machine weights')+it('prog','📈','Progress',on('prog'))+it('body','⚖️','Weight & photos',on('body'))+it('hist','🗓️','Workout history',on('hist'))+it('redo','🧭','Change my training plan'))}
+   ${sec('🍽️ Macros',tab==='food',it('ftoday','📅','Food log')+it('chip','🌯','Build a Chipotle order')+it('supps','💊','Supplements')+it('targets','🎯','Daily targets')+it('ftrend','📊','Trends')+it('ffoods','🥫','My saved foods'))}
+   ${sec('👥 Social',tab==='team',it('me','🙂','My profile',on('team','me'))+it('feed','📰','Feed',on('team','feed'))+it('clubs','🏆','Clubs & competitions',on('team','clubs'))+it('coach','📋','Coach team',on('team','coach')))}
+   ${sec('⚙️ Settings',tab==='set',it('set','⚙️','Settings, backup & PIN',on('set'))+(ACCT?'':it('switch','🔁','Switch profile'))+it('tour','❓','How the app works'))}
+   <div class="dver">Gym Logging ${esc(($('ver')||{}).textContent||'')}</div>`}
+function openDrawer(){drawDrawer();$('drw').classList.remove('hide');document.body.style.overflow='hidden'}
+function closeDrawer(){$('drw').classList.add('hide');document.body.style.overflow=''}
+function goTo(t,extra){tab=t;if(t==='log'||t==='prog'||t==='hist')ls.set('tt_gtab',t);ls.set('tt_tab',t);if(extra)extra();render();window.scrollTo(0,0)}
+$('hb').addEventListener('click',openDrawer);
+$('drw').addEventListener('click',e=>{if(e.target===$('drw'))return closeDrawer();const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;closeDrawer();
+  if(['log','prog','body','hist','set'].includes(g))return goTo(g);
+  if(g==='lib')return openPicker('browse');
+  if(g==='gyms')return gymSheet();
+  if(g==='redo')return openOB();
+  if(g==='ftoday'||g==='ftrend'||g==='ffoods')return goTo('food',()=>{FTAB=g.slice(1);ls.set('tt_ftab',FTAB)});
+  if(g==='chip'){goTo('food',()=>{FTAB='today'});return chipSheet()}
+  if(g==='supps'){goTo('food',()=>{FTAB='today'});return (S.supps||[]).length?suppManage():suppForm(null)}
+  if(g==='targets'){goTo('food',()=>{FTAB='today'});return fopen(`${FHD('Daily targets')}${tForm(S.macroT||suggestT())}<button class="ghost" id="ftsug" style="width:100%">Suggest from my weight & phase</button>`)}
+  if(['me','feed','clubs','coach'].includes(g))return goTo('team',()=>{STAB=g;PVIEW=null;ls.set('tt_stab',g);if(g!=='me')clubSync(true)});
+  if(g==='switch')return $('pick').classList.remove('hide');
+  if(g==='tour')return tourSheet()});
+function tourSheet(){ls.set('tt_tour',1);fopen(`${FHD('How Gym Logging works')}<div class="tour">
+  <div><span>🏋️</span><p><b>Gym</b><small>Log today's workout. Progress and History are the tabs at the top.</small></p></div>
+  <div><span>🍽️</span><p><b>Macros</b><small>Log food by barcode, label photo, search, or quick add. Supplements and caffeine live here too.</small></p></div>
+  <div><span>👥</span><p><b>Social</b><small>Follow friends, join clubs and step competitions, or run a coach team.</small></p></div>
+  <div><span>☰</span><p><b>Menu (top left)</b><small>Everything else: exercise library, gyms, weight, targets, settings, backup.</small></p></div>
+  <div><span>🙂</span><p><b>Your photo (top right)</b><small>Your profile and privacy.</small></p></div></div>
+  <button class="btn red" data-fx style="width:100%">Got it</button>`)}
+function maybeTour(){if(ls.get('tt_tour')||TEST||(S.sessions||[]).length||(S.food||[]).length)return;if(['auth','pick','ob','modepick','lock'].some(i=>$(i)&&!$(i).classList.contains('hide')))return;if(!$('fov').classList.contains('hide'))return;setTimeout(()=>{if($('fov').classList.contains('hide')&&!ls.get('tt_tour'))tourSheet()},600)}
 $('gtabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){tab=t;ls.set('tt_tab',t);ls.set('tt_gtab',t);render();window.scrollTo(0,0)}});
 $('secs').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;tab=b.dataset.sec==='food'?'food':b.dataset.sec==='team'?'team':(ls.get('tt_gtab')||'log');if(tab==='team')clubSync(true);ls.set('tt_tab',tab);render();window.scrollTo(0,0)});
 $('ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(!b)return;FTAB=b.dataset.ft;ls.set('tt_ftab',FTAB);render();window.scrollTo(0,0)});
