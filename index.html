@@ -390,7 +390,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v53</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v54</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile">👤</button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span>🏋️</span>Gym</button><button data-sec="food"><span>🍽️</span>Macros</button><button data-sec="team"><span>👥</span>Social</button></nav>
@@ -783,7 +783,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v53</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v54</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1743,7 +1743,7 @@ function copyDaySheet(src){const opts=[];for(let i=-1;i<14;i++){const x=new Date
    <button class="btn red" id="cpgo" data-src="${src}" style="width:100%;margin-top:8px">Copy</button>
    <button class="ghost" data-fclearday="${src}" style="width:100%">Clear this day</button>`)}
 
-function srcTag(p){const t={usda:p.fast?['🍔','USDA lab data (2015). Menus change, check the chain’s nutrition page if it matters.']:['🧪','USDA lab data'],off:['🌍','Open Food Facts (community database)'],shared:['👥','Added by a Gym Logging user'+(p.brand?' · '+esc(p.brand):'')],me:['✏️','Your numbers'],rest:p.brand==='Panera'?['🥖','Panera official nutrition guide (Nov 2026)']:p.brand==='CAVA'?['🥙','CAVA official menu calories + nutrition guide']:['🌯','Chipotle official nutrition facts'+(p.est?'. Caffeine is an estimate (Chipotle doesn’t publish it)':'')]}[p.src]||null;return t?`<small class="fsrc">${t[0]} ${t[1]}</small>`:''}
+function srcTag(p){const t={usda:p.fast?['🍔','USDA lab data (2015). Menus change, check the chain’s nutrition page if it matters.']:['🧪','USDA lab data'],off:['🌍','Open Food Facts (community database)'],shared:['👥','Added by a Gym Logging user'+(p.brand?' · '+esc(p.brand):'')],me:['✏️','Your numbers'],rest:p.brand==='Starbucks by Nespresso'?['☕',`Caffeine: Nespresso’s official range is ${esc(p.rg||'')} mg per pod. Logged at the middle. Calories are about 2 per pod, black`]:p.brand==='Panera'?['🥖','Panera official nutrition guide (Nov 2026)']:p.brand==='CAVA'?['🥙','CAVA official menu calories + nutrition guide']:['🌯','Chipotle official nutrition facts'+(p.est?'. Caffeine is an estimate (Chipotle doesn’t publish it)':'')]}[p.src]||null;return t?`<small class="fsrc">${t[0]} ${t[1]}</small>`:''}
 let USDA=null,USDAP=null;
 function loadUSDA(){if(USDA)return Promise.resolve(USDA);if(!USDAP)USDAP=fetch('foods/usda.json').then(r=>r.json()).then(a=>{a.forEach(x=>x._l=' '+x[0].toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ');return USDA=a}).catch(e=>{USDAP=null;throw e});return USDAP}
 const UPOP=[/^ chicken broilers or fryers breast meat only cooked (roasted|grilled) /,/^ chicken broilers or fryers thigh meat only cooked roasted /,/^ chicken broilers or fryers breast meat only raw /,
@@ -1771,10 +1771,10 @@ function sharedPut(code,p){if(!code||!TOK())return;fbDb.collection('foods').doc(
 // micronutrients: key, label, unit, FDA Daily Value (adults), 1 = limit (stay under)
 /* ---------- Restaurants (Panera, Chipotle) + caffeine ---------- */
 let REST=null,RESTP=null;
-function loadRest(){if(REST)return Promise.resolve(REST);if(!RESTP)RESTP=fetch('foods/rest.json').then(r=>r.json()).then(a=>{a.forEach(x=>x._l=' '+x.n.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ');return REST=a}).catch(e=>{RESTP=null;throw e});return RESTP}
-function restSearch(q){if(!REST||!q)return [];const toks=q.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean).map(t=>t.length>3&&/[^s]s$/.test(t)?t.slice(0,-1):t);
-  return REST.map(x=>{let sc=0;for(const t of toks){const i=x._l.indexOf(t);if(i<0)return null;sc+=x._l[i-1]===' '?2:0.5}return [sc-x.n.length*0.005,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,30).map(r=>r[1])}
-function restProd(x){return {code:null,name:x.n,brand:x.b,per100:{kcal:x.k,p:x.p,c:x.c,f:x.f,mi:Object.assign({},x.mi)},has:true,servs:[{g:100,label:x.sv}],servOnly:true,img:'',src:'rest',est:x.est||undefined}}
+function loadRest(){if(REST)return Promise.resolve(REST);if(!RESTP)RESTP=fetch('foods/rest.json').then(r=>r.json()).then(a=>{a.forEach(x=>x._l=' '+x.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ');return REST=a}).catch(e=>{RESTP=null;throw e});return RESTP}
+function restSearch(q){if(!REST||!q)return [];const toks=q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean).map(t=>t.length>3&&/[^s]s$/.test(t)?t.slice(0,-1):t);
+  return REST.map(x=>{let sc=0;for(const t of toks){if(x._l.includes(' '+t))sc+=2;else if(x._l.includes(t))sc+=0.5;else return null}return [sc-x.n.length*0.005,x]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,30).map(r=>r[1])}
+function restProd(x){return {code:null,name:x.n,brand:x.b,per100:{kcal:x.k,p:x.p,c:x.c,f:x.f,mi:Object.assign({},x.mi)},has:true,servs:[{g:100,label:x.sv}],servOnly:true,img:'',src:'rest',est:x.est||undefined,rg:x.rg||undefined}}
 function cafToday(d){return dayMic(d).t.caf||0}
 function cafCard(d){const v=cafToday(d);if(!v)return '';const pc=v/400*100;
   return `<div class="card cafc"><div class="lh"><b>☕ Caffeine</b><span class="${pc>100?'neg':''}"><b>${r0(v)}</b> / 400 mg</span></div><div class="mbg"><i style="width:${Math.min(100,pc)}%;background:${pc>100?'var(--red)':'#8b5a2b'}"></i></div>
@@ -2000,12 +2000,12 @@ async function readLabel(f,code,name){const st=$('fst');if(st)st.textContent='Lo
     labelForm(code,name,v,got===4?'Read from your photo. Double-check before saving.':got?'Got some of it. Fill in the blanks.':'Couldn’t read the label. Type the numbers in.')}
   catch(_){labelForm(code,name,{},'Couldn’t read the photo. Type the numbers in.')}}
 async function searchSheet(q){fopen(`${FHD('Search food')}<div class="frow"><input id="fq" placeholder="e.g. chicken breast, rice, Big Mac" value="${esc(q||'')}" autocomplete="off"><button class="btn sm" id="fqgo">Search</button></div>
-  <div class="seg fper" style="margin-top:8px"><button data-fflt="all" class="${FFLT==='all'?'on':''}">All</button><button data-fflt="whole" class="${FFLT==='whole'?'on':''}">Whole foods</button><button data-fflt="fast" class="${FFLT==='fast'?'on':''}">Fast food</button><button data-fflt="rest" class="${FFLT==='rest'?'on':''}">Panera / Chipotle</button></div><div class="fbld"><button class="ghost" data-fa="chip">🌯 Chipotle builder</button><button class="ghost" data-fa="cava">🥙 CAVA builder</button></div><div id="fres"></div>`);fLocal();loadUSDA().then(()=>{if($('fq'))fLocal()}).catch(()=>{});loadRest().then(()=>{if($('fq'))fLocal()}).catch(()=>{})}
+  <div class="seg fper" style="margin-top:8px"><button data-fflt="all" class="${FFLT==='all'?'on':''}">All</button><button data-fflt="whole" class="${FFLT==='whole'?'on':''}">Whole foods</button><button data-fflt="fast" class="${FFLT==='fast'?'on':''}">Fast food</button><button data-fflt="rest" class="${FFLT==='rest'?'on':''}">Restaurants</button></div><div class="fbld"><button class="ghost" data-fa="chip">🌯 Chipotle builder</button><button class="ghost" data-fa="cava">🥙 CAVA builder</button></div><div id="fres"></div>`);fLocal();loadUSDA().then(()=>{if($('fq'))fLocal()}).catch(()=>{});loadRest().then(()=>{if($('fq'))fLocal()}).catch(()=>{})}
 function fLocal(){const q=($('fq').value||'').toLowerCase().trim(),all=Object.entries(S.foods||{});
   const hits=all.filter(([,p])=>(FFLT==='all'||(FFLT==='rest'?p.src==='rest':(FFLT==='fast')===!!p.fast))&&(!q||(p.name+' '+p.brand).toLowerCase().includes(q))).slice(0,q?6:12);
   const us=q&&FFLT!=='rest'?usdaSearch(q,FFLT):[];FUS={};us.forEach((x,i)=>FUS['u'+i]=x);const rs=FFLT==='whole'?[]:FFLT==='rest'&&!q&&REST?REST.filter(x=>/Chipotle/.test(x.b)).slice(0,0):restSearch(q).slice(0,FFLT==='rest'?30:8);FRS={};rs.forEach((x,i)=>FRS['r'+i]=x);
   $('fres').innerHTML=(hits.length?`<div class="lbl">${q?'Your foods':'Your saved foods'}</div>`+hits.map(([k,p])=>resRow(k,p)).join(''):'')
-   +(rs.length?`<div class="lbl">Restaurants · official</div>`+rs.map((x,i)=>`<button class="fitem" data-frs="r${i}"><span><b>${esc(x.n)}</b><small>${esc(x.sv)} · ${r0(x.k)} kcal · P ${r1(x.p)} · C ${r1(x.c)} · F ${r1(x.f)}${x.mi.caf!=null?` · ☕ ${x.mi.caf} mg${x.est?'*':''}`:''}</small></span></button>`).join(''):'')
+   +(rs.length?`<div class="lbl">Restaurants & brands</div>`+rs.map((x,i)=>`<button class="fitem" data-frs="r${i}"><span><b>${esc(x.n)}</b><small>${esc(x.sv)} · ${r0(x.k)} kcal · P ${r1(x.p)} · C ${r1(x.c)} · F ${r1(x.f)}${x.mi.caf!=null?` · ☕ ${x.mi.caf} mg${x.est?'*':''}`:''}</small></span></button>`).join(''):'')
    +(q&&!USDA&&FFLT!=='rest'?'<div class="status">Loading food list…</div>':'')
    +(us.length?`<div class="lbl">${FFLT==='fast'?'Fast food':'Foods'} · USDA</div>`+us.map((x,i)=>`<button class="fitem" data-fus="u${i}"><span><b>${esc(x[0])}</b><small>${x[7]?'🍔 ':''}${r0(x[1])} kcal · P ${r1(x[2])} · C ${r1(x[3])} · F ${r1(x[4])} /100g${x[5]&&x[5][0]?` · ${esc(x[5][0][1])} = ${r0(x[1]*x[5][0][0]/100)} kcal`:''}</small></span></button>`).join(''):'')
    +(q&&(USDA||FFLT==='rest')&&!us.length&&!rs.length&&!hits.length?'<div class="status">No match in the built-in list.</div>':'')
