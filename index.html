@@ -324,6 +324,7 @@ textarea{font:inherit;font-size:16px;width:100%;border:1px solid var(--line);bor
 .gymchip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border-radius:20px;padding:0 14px;min-height:36px;font-size:14px;font-weight:600;margin:-4px 0 12px}.gymchip span{opacity:.7}
 .gymrow{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.gympick{flex:1;display:flex;align-items:center;gap:10px;text-align:left;padding:0;font-weight:400;min-height:48px}.gympick small{display:block;color:var(--mut);font-size:12px}.gympick.on .spchk{background:var(--up);border-color:var(--up);color:#fff}
 .gympick .spchk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.addset{width:100%;min-height:48px;margin-top:6px;border:1.5px dashed var(--line);border-radius:12px;color:var(--ink);font-weight:700;background:none}
 .skipped{color:var(--mut);font-size:14px;margin:4px 2px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .last{color:var(--mut);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
@@ -367,7 +368,7 @@ label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v45</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v46</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><div class="me"><button class="ava" id="ava" aria-label="Profile photo">👤</button><input id="avaf" type="file" accept="image/*" hidden><div><h1>Gym Logging</h1><button class="who" id="who"></button></div></div><div class="seg" aria-label="Units"><button id="u-kg">kg</button><button id="u-lb">lb</button></div></div>
   <div class="secs" id="secs"><button data-sec="gym">🏋️ Gym</button><button data-sec="food">🍽️ Macros</button><button data-sec="team">👥 Social</button></div>
@@ -756,7 +757,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v45</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v46</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1006,7 +1007,7 @@ function cardHTML(ex,i,list){
     ${n?'':liftTip(ex)}
     ${sugHTML(ex,i,n)}
     <div class="sets2">${mine.map(([t,j],k)=>`<div class="sr ok"><span class="sn">✓</span><span class="sl">Set ${k+1}</span><b>${esc(labx(t.kg,u))}${t.kg>0?' '+u:''} × ${t.reps}</b>${t.pr?'<span class="prb">PR</span>':''}<button class="x2" data-del="${j}" aria-label="Delete set">✕</button></div>`).join('')}
-      <div class="sr in"><span class="sn">${n+1}</span><input id="w${i}" type="text" inputmode="decimal" value="${w===''?'':esc(labx(w,u)==='BW'?'':labx(w,u))}" placeholder="weight" aria-label="Weight"><button class="ub" data-unit aria-label="Switch units">${u}</button><span class="xx">×</span><input id="r${i}" type="text" inputmode="numeric" placeholder="${ps?ps.reps:'reps'}" aria-label="Reps"><button class="save" data-add="${i}" aria-label="Save set">✓</button></div></div>
+      ${(D.open||{})[ex]?`<div class="sr in"><span class="sn">${n+1}</span><input id="w${i}" type="text" inputmode="decimal" value="" placeholder="${w===''||labx(w,u)==='BW'?'weight':esc(labx(w,u))}" aria-label="Weight"><button class="ub" data-unit aria-label="Switch units">${u}</button><span class="xx">×</span><input id="r${i}" type="text" inputmode="numeric" placeholder="${ps?ps.reps:'reps'}" aria-label="Reps"><button class="save" data-add="${i}" aria-label="Save set">✓</button></div>`:`<button class="addset" data-addrow="${i}">+ Add set ${n+1}</button>`}</div>
   </div>`}
 function repRange(ex){const t=(tmpl(D.day).find(x=>x.ex===ex)||{}).t||'';const m=t.match(/(\d+)\s*[–-]\s*(\d+)\s*reps/);if(m)return [+m[1],+m[2]];return /calf|crunch|lateral|raise|fly|curl|extension|pushdown|kickback/i.test(ex)?[8,15]:[6,10]}
 function sugFor(ex,idx){const prev=lastFor(ex);if(!prev)return null;const ps=prev.sets[Math.min(idx,prev.sets.length-1)];if(!ps||ps.kg<=0)return null;
@@ -1025,9 +1026,10 @@ function drawRest(){clearInterval(rInt);const R=D.rest,bar=$('restbar');if(!R||t
 $('restbar').addEventListener('click',e=>{const v=e.target.dataset.rt;if(!v||!D.rest)return;if(v==='skip'){D.rest=null;keepD();drawRest();return}D.rest.end+= +v*1000;D.rest.total=Math.max(15,D.rest.total+ +v);keepD();drawRest()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&D.rest)drawRest()});
 function addSet(i,list){const ex=list[i],u=UX(ex),w=parseNum($('w'+i).value),r=parseNum($('r'+i).value);
+  if(isNaN(w)&&$('w'+i).placeholder!=='weight'){$('w'+i).focus();toast('Enter the weight');return}
   if(isNaN(r)||r<=0){$('r'+i).focus();toast('Enter reps first');return}
   const kg=isNaN(w)?0:Math.round((u==='kg'?w:w/LB)*100)/100,pr=prFor(ex,kg,r),set={ex,kg,reps:r};if(pr&&pr.type!=='l')set.pr=pr.type;
-  if(!D.t0)D.t0=Date.now();D.sets.push(set);openSwap=-1;startRest(ex);keepD();renderLog();
+  if(!D.t0)D.t0=Date.now();D.sets.push(set);if(D.open)delete D.open[ex];openSwap=-1;startRest(ex);keepD();renderLog();
   toast(pr?pr.msg:`✓ Set ${D.sets.filter(t=>t.ex===ex).length} saved`,pr?'gold':'ok');try{navigator.vibrate&&navigator.vibrate(pr?[40,40,90]:25)}catch(_){}}
 let XP={};
 function allNames(){const m=logged(),lg=Object.keys(m).sort((a,b)=>m[a]<m[b]?1:-1);return [...new Set([...lg,...(S.custom||[]),...Object.keys(EXI)])]}
@@ -1117,6 +1119,7 @@ $('lifts').addEventListener('click',e=>{if(CF())return;
   const list=JSON.parse($('lifts').dataset.list||'[]'),t=e.target.closest('button');if(!t)return;const ds=t.dataset;
   const card=t.closest('[data-i]'),ci=card?+card.dataset.i:-1,ex=list[ci];
   if(ds.howto!==undefined)return howTo(ex);
+  if(ds.addrow!==undefined){D.open=D.open||{};D.open[ex]=1;if(!D.t0)D.t0=Date.now();keepD();renderLog();const w=$('w'+ds.addrow);if(w)w.focus();return}
   if(ds.add!==undefined)addSet(+ds.add,list);
   else if(ds.del!==undefined){D.sets.splice(+ds.del,1);keepD();renderLog();toast('Set deleted')}
   else if(ds.unit!==undefined){setExu(ex,UX(ex)==='kg'?'lb':'kg');renderLog()}
@@ -1134,7 +1137,7 @@ $('lifts').addEventListener('click',e=>{if(CF())return;
   else if(ds.cancel!==undefined){openSwap=-1;renderLog()}
   else if(ds.pick!==undefined)replaceEx(ex,ds.pick);
   else if(ds.search!==undefined)openPicker('swap',ex);
-  else if(ds.fill!==undefined){const u=UX(ex),k=+ds.kg;$('w'+ds.fill).value=labx(k,u)==='BW'?'':labx(k,u);$('r'+ds.fill).value=ds.reps;$('r'+ds.fill).focus()}
+  else if(ds.fill!==undefined){const u=UX(ex),k=+ds.kg;if(!$('w'+ds.fill)){D.open=D.open||{};D.open[ex]=1;keepD();renderLog()}$('w'+ds.fill).value=labx(k,u)==='BW'?'':labx(k,u);$('r'+ds.fill).value=ds.reps;$('r'+ds.fill).focus()}
   else if(ds.rest){exs(ex).rest=+ds.rest;persistS();renderLog()}
 });
 $('lifts').addEventListener('change',e=>{if(CF())return;const t=e.target,card=t.closest('[data-i]');if(!card)return;const ex=JSON.parse($('lifts').dataset.list||'[]')[+card.dataset.i];
