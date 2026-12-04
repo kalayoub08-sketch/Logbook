@@ -417,7 +417,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v59</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v60</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile"></button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Gym</button><button data-sec="food"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 12v9M17 3c-1.8 0-3 2.2-3 5.2 0 2.4 1.2 3.8 3 3.8v9"/></svg></span>Macros</button><button data-sec="team"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6M16 4.6a3.5 3.5 0 0 1 0 6.8M18.6 14.6c1.6.9 2.6 2.7 2.9 5.4"/></svg></span>Social</button></nav>
@@ -813,7 +813,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v59</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v60</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1171,7 +1171,13 @@ function renderLog(){
     +(D.removed.length?`<div class="skipped">Skipped: ${esc(D.removed.join(', '))} <button class="mini" data-unskip>Undo</button></div>`:'');
   $('lifts').dataset.list=JSON.stringify(list);
 }
-$('days').addEventListener('click',e=>{const d=e.target.dataset.d;if(d&&d!==D.day){D=resetD(d);openSwap=-1;keepD();renderLog()}});
+function dBackup(){try{if(D&&D.sets&&D.sets.length){const b=ls.get('tt_dbak_'+P)||[];b.unshift({at:Date.now(),d:JSON.parse(JSON.stringify(D))});ls.set('tt_dbak_'+P,b.slice(0,5))}}catch(_){}}
+function safeReset(nd,msg,ask){const n=(D.sets||[]).length;const go=()=>{const old=JSON.parse(JSON.stringify(D));dBackup();D=nd;openSwap=-1;keepD();renderLog();if(n)toast(`${msg} · Undo`,'ok',()=>{D=old;keepD();renderLog();toast('Workout restored','ok')});else if(msg)status(msg)};
+  if(!n||!ask)return go();
+  fopen(`${FHD('Lose this workout?')}<p class="note" style="margin:0 0 12px">You have <b>${n} set${n===1?'':'s'}</b> logged in this workout. ${esc(ask)}</p><button class="btn" data-fx style="width:100%">Keep my workout</button><button class="ghost" id="sreset" style="width:100%;margin-top:8px;color:var(--red)">${esc(msg)}</button>`);
+  SRESET=go}
+let SRESET=null;
+$('days').addEventListener('click',e=>{const d=e.target.dataset.d;if(d&&d!==D.day)safeReset(resetD(d),'Switch to '+d,`Switching to ${d} starts a new workout and clears these sets.`)});
 $('lifts').addEventListener('click',e=>{if(CF())return;
   const list=JSON.parse($('lifts').dataset.list||'[]'),t=e.target.closest('button');if(!t)return;const ds=t.dataset;
   const card=t.closest('[data-i]'),ci=card?+card.dataset.i:-1,ex=list[ci];
@@ -1247,7 +1253,7 @@ $('csave').addEventListener('click',()=>{$('cq').classList.add('hide');
   D=resetD(CF()?'Functional Fitness':nextDay(D.day));openSwap=-1;keepD();sumId=String(id);tab='sum';save('Workout saved.')});
 const fuelTxt0=s=>[['pre','Pre carbs','g','preT'],['intra','Intra carbs','g'],['caf','Caffeine','mg','cafT']].filter(([k])=>s[k]!=null).map(([k,l,u,t])=>`${l} ${+s[k]} ${u}${t&&s[t]!=null&&s[k]>0?` (${s[t]} min before)`:''}`).join(' \u00b7 ');
 const fuelTxt=s=>[s.kind?(s.kind==='pt'?'Personal coaching':'Class'):'',s.scores?Object.entries(s.scores).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join(' \u00b7 '):'',s.sleep!=null?`Sleep ${s.sleep} h`:'',s.rec!=null?`Recovery ${s.rec}%`:'',fuelTxt0(s)].filter(Boolean).join(' \u00b7 ');
-$('clear').addEventListener('click',()=>{D=resetD(D.day);openSwap=-1;keepD();renderLog();status('Cleared.')});
+$('clear').addEventListener('click',()=>safeReset(resetD(D.day),'Clear workout','Clearing removes every set you logged today.'));
 
 /* ---------- chart ---------- */
 function line(svg,pts,ref){
@@ -1452,10 +1458,19 @@ function renderHist(){if($('bknote'))$('bknote').textContent=ACCT?'Your data syn
   $('modecard').classList.toggle('hide',!MODED);if(MODED)$('modetxt').textContent='Mode: '+(S.mode==='crossfit'?'Functional Fitness':'Bodybuilding');
   const ss=sorted().reverse();
   $('hist').innerHTML=ss.length?ss.map(s=>{const g={};s.sets.forEach(t=>(g[t.ex]=g[t.ex]||[]).push(t));
-    return `<details><summary><span class="hth" data-ph="${s.photo?esc(String(s.id)):''}">${s.sets.some(t=>t.pr)?'🏆':'🏋️'}</span><strong style="flex:1">${esc(s.day)}</strong><span>${esc(nice(s.date))} · ${Object.keys(g).length} lifts${s.dur?' · '+fmtDur(s.dur).replace(/:\d\d$/,'')+'m':''}</span></summary><div class="sess">${fuelTxt(s)?`<p class="last" style="margin:0 0 6px">${esc(fuelTxt(s))}</p>`:''}${Object.entries(g).map(([k,v])=>`<p>${esc(k)} <em>${esc(setsTxt(v))}</em></p>`).join('')}<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" style="min-height:38px" data-sum="${esc(s.id)}">📊 Summary</button><button class="ghost" style="min-height:38px" data-sdel="${esc(s.id)}">Delete</button></div></div></details>`}).join(''):'<div class="empty">Finished workouts show up here.</div>';
+    return `<details><summary><span class="hth" data-ph="${s.photo?esc(String(s.id)):''}">${s.sets.some(t=>t.pr)?'🏆':'🏋️'}</span><strong style="flex:1">${esc(s.day)}</strong><span>${esc(nice(s.date))} · ${Object.keys(g).length} lifts${s.dur?' · '+fmtDur(s.dur).replace(/:\d\d$/,'')+'m':''}</span></summary><div class="sess">${fuelTxt(s)?`<p class="last" style="margin:0 0 6px">${esc(fuelTxt(s))}</p>`:''}${Object.entries(g).map(([k,v])=>`<p>${esc(k)} <em>${esc(setsTxt(v))}</em></p>`).join('')}<div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn" style="min-height:38px" data-sum="${esc(s.id)}">📊 Summary</button><button class="ghost" style="min-height:38px" data-sedit="${esc(s.id)}">Edit sets</button><button class="ghost" style="min-height:38px" data-sdel="${esc(s.id)}">Delete</button></div></div></details>`}).join(''):'<div class="empty">Finished workouts show up here.</div>';
 }
 $('modechg').addEventListener('click',()=>$('modepick').classList.remove('hide'));
-$('hist').addEventListener('click',e=>{if(e.target.dataset.sum){sumId=e.target.dataset.sum;tab='sum';render();window.scrollTo(0,0);return}const id=e.target.dataset.sdel;if(id){S.sessions=S.sessions.filter(s=>String(s.id)!==id);save('Deleted.')}});
+$('hist').addEventListener('click',e=>{if(e.target.dataset.sum){sumId=e.target.dataset.sum;tab='sum';render();window.scrollTo(0,0);return}if(e.target.dataset.sedit)return editSess(e.target.dataset.sedit);const id=e.target.dataset.sdel;if(id){const i=S.sessions.findIndex(s=>String(s.id)===id);if(i<0)return;const old=S.sessions[i];S.sessions.splice(i,1);save('Deleted.');toast('Workout deleted · Undo','ok',()=>{S.sessions.push(old);save('Restored.')})}});
+function editSess(id){const s=S.sessions.find(x=>String(x.id)===String(id));if(!s)return;const exs=[...new Set(s.sets.map(t=>t.ex))];
+  const g={};s.sets.forEach((t,j)=>(g[t.ex]=g[t.ex]||[]).push([t,j]));
+  fopen(`${FHD('Edit '+esc(s.day)+' · '+esc(nice(s.date)))}
+   ${Object.entries(g).map(([ex,v])=>`<div class="lbl">${esc(ex)}</div>${v.map(([t,j],k)=>`<div class="ncit"><span>Set ${k+1}</span><b>${esc(labx(t.kg,UX(ex)))}${t.kg>0?' '+UX(ex):''} × ${t.reps}</b><button class="x2" data-sesdel="${j}" data-sid="${esc(s.id)}" aria-label="Delete set">✕</button></div>`).join('')}`).join('')}
+   <div class="lbl">Add a missing set</div><div class="card" style="padding:10px">
+    <select id="se_ex" class="tin">${exs.map(x=>`<option>${esc(x)}</option>`).join('')}<option value="__new">+ Another exercise…</option></select>
+    <input id="se_new" class="hide" placeholder="Exercise name" style="margin-top:6px;width:100%">
+    <div class="frow" style="margin-top:6px"><input id="se_w" inputmode="decimal" placeholder="Weight (${esc(UX(exs[0]||''))})"><input id="se_r" inputmode="numeric" placeholder="Reps"><button class="btn sm red" id="se_add" data-sid="${esc(s.id)}">Add</button></div></div>
+   <p class="note">Changes save right away and update your progress and PRs view.</p>`)}
 function csv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
   else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}
@@ -2122,6 +2137,11 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.fa==='quick')return quickSheet();
   if(d.fa==='chip')return chipSheet('chipotle');
   if(d.fa==='cava')return chipSheet('cava');
+  if(d.sesdel!==undefined&&d.sid){const s=S.sessions.find(x=>String(x.id)===d.sid);if(s){s.sets.splice(+d.sesdel,1);if(!s.sets.length){S.sessions=S.sessions.filter(x=>x!==s);fclose()}else editSess(d.sid);save('Set removed.');renderHist()}return}
+  if(b.id==='se_add'){const s=S.sessions.find(x=>String(x.id)===d.sid);if(!s)return;let ex=$('se_ex').value;if(ex==='__new')ex=$('se_new').value.trim();if(!ex)return toast('Pick the exercise');
+    const u=UX(ex),w=parseNum($('se_w').value),r=parseNum($('se_r').value);if(isNaN(r)||r<=0)return toast('Enter reps');const kg=isNaN(w)?0:Math.round((u==='kg'?w:w/LB)*100)/100;
+    let at=s.sets.length;for(let j=s.sets.length-1;j>=0;j--)if(s.sets[j].ex===ex){at=j+1;break}s.sets.splice(at,0,{ex,kg,reps:r});save('Set added.');renderHist();editSess(d.sid);toast('✓ Set added','ok');return}
+  if(b.id==='sreset'){fclose();const f=SRESET;SRESET=null;if(f)f();return}
   if(d.fql)return quickLog(d.fql,d.qm||FMEAL||mealNow());
   if(d.frec)return amountSheet(d.frec);
   if(d.fmadd)return mealMenu(d.fmadd);
@@ -2157,6 +2177,11 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
     const lib=XCF.pick!==null?XCF.pick:(XCF.auto||'');
     S.custom=[...(S.custom||[]),n];S.exmeta=S.exmeta||{};S.exmeta[n]={mu:[GMUS[XCF.g]],se:[],eq:XCF.eq||'',lib};persistS();fclose();finishPick(n);toast('Created '+n,'ok');return}
   if(d.fa){const m=FMEAL;stopScan();if(d.fa==='chip'||d.fa==='cava'){FMEAL=m;return chipSheet(d.fa==='cava'?'cava':'chipotle')}if(d.fa==='scan')openScan();else if(d.fa==='label')notFound('','','Snap the nutrition facts on the pack.');else if(d.fa==='search')searchSheet('');else quickSheet();FMEAL=m;return}
+  if(d.sesdel!==undefined&&d.sid){const s=S.sessions.find(x=>String(x.id)===d.sid);if(s){s.sets.splice(+d.sesdel,1);if(!s.sets.length){S.sessions=S.sessions.filter(x=>x!==s);fclose()}else editSess(d.sid);save('Set removed.');renderHist()}return}
+  if(b.id==='se_add'){const s=S.sessions.find(x=>String(x.id)===d.sid);if(!s)return;let ex=$('se_ex').value;if(ex==='__new')ex=$('se_new').value.trim();if(!ex)return toast('Pick the exercise');
+    const u=UX(ex),w=parseNum($('se_w').value),r=parseNum($('se_r').value);if(isNaN(r)||r<=0)return toast('Enter reps');const kg=isNaN(w)?0:Math.round((u==='kg'?w:w/LB)*100)/100;
+    let at=s.sets.length;for(let j=s.sets.length-1;j>=0;j--)if(s.sets[j].ex===ex){at=j+1;break}s.sets.splice(at,0,{ex,kg,reps:r});save('Set added.');renderHist();editSess(d.sid);toast('✓ Set added','ok');return}
+  if(b.id==='sreset'){fclose();const f=SRESET;SRESET=null;if(f)f();return}
   if(d.fql)return quickLog(d.fql,d.qm||FMEAL||mealNow());
   if(d.frec)return amountSheet(d.frec);
   if(d.fcopy){const m=FMEAL,xs=(S.food||[]).filter(e=>e.date===d.fcopy&&e.meal===m);xs.forEach(e=>S.food.push(Object.assign(JSON.parse(JSON.stringify(e)),{id:fid(),date:fday()})));persistS();fclose();renderFood();toast(`Copied ${xs.length} item${xs.length===1?'':'s'}`,'ok');return}
@@ -2216,7 +2241,7 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
   if(b.id==='ftsave'){const t={};['kcal','p','c','f'].forEach(k=>t[k]=Math.max(0,Math.round(fnum($('ft_'+k).value)||0)));if(!t.kcal)return toast('Enter calories');S.macroT=t;persistS();fclose();renderFood();toast('Targets saved','ok');return}
   if(b.id==='ftsug'){const t=suggestT();['kcal','p','c','f'].forEach(k=>$('ft_'+k).value=t[k]);$('ftsplit').textContent=tSplit(t);return}});
 document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('fmic')){MICOPEN=e.target.open;ls.set('tt_micopen',MICOPEN)}if(e.target.classList&&e.target.classList.contains('pbox'))ls.set('tt_pbox',e.target.open)},true);
-$('fov').addEventListener('change',e=>{if(e.target.id==='chipdr'){CB.drink=e.target.value;chipDraw()}});
+$('fov').addEventListener('change',e=>{if(e.target.id==='chipdr'){CB.drink=e.target.value;chipDraw()}if(e.target.id==='se_ex'){$('se_new').classList.toggle('hide',e.target.value!=='__new');if(e.target.value!=='__new')$('se_w').placeholder='Weight ('+UX(e.target.value)+')'}});
 $('fov').addEventListener('input',e=>{if(e.target.id==='xc_n')drawSuggest();if(e.target.id==='famt')fprev();if(e.target.id==='fq')fLocal()});
 $('fov').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='fq'){e.preventDefault();fLocal();e.target.blur()}if(e.target.id==='fcode'){e.preventDefault();lookup(e.target.value)}});
 $('fov').addEventListener('change',async e=>{const t=e.target;if(!t.files||!t.files.length)return;
@@ -2404,7 +2429,7 @@ $('team').addEventListener('click',async e=>{const b=e.target.closest('button');
   if(b.id==='tback'){TSEL=null;renderSocial();return}
   if(d.tkick){if(!confirm('Remove this athlete?'))return;await tdb().collection('members').doc(d.tkick).delete().catch(()=>{});TSEL=null;TCACHE={};renderSocial();return}
   if(d.wdo){const w=(TCACHE.wo||[]).find(x=>x.id===d.wdo);if(!w)return;const pl=parseCoach(w.text);if(!pl.length)return toast('Couldn’t read that workout');
-    if(CF()||w.kind==='ff'){if(!CF()){S.mode='crossfit';persistS()}D=resetD('Functional Fitness');D.msg=w.text;D.plan=pl;D.kind='class';D.wid=w.id;D.wtitle=w.title}
+    dBackup();if(CF()||w.kind==='ff'){if(!CF()){S.mode='crossfit';persistS()}D=resetD('Functional Fitness');D.msg=w.text;D.plan=pl;D.kind='class';D.wid=w.id;D.wtitle=w.title}
     else{const fx=n=>{const f=fuzzyS(n);return f.length&&f[0].full?f[0].n:n};pl.forEach(p=>p.ex=fx(p.ex));D=resetD(D.day);D.cx=[...new Set(pl.map(p=>p.ex))];D.cxt={};pl.forEach(p=>{if(p.t&&!D.cxt[p.ex])D.cxt[p.ex]=p.t});D.wid=w.id;D.wtitle=w.title}
     keepD();tab='log';ls.set('tt_tab','log');ls.set('tt_gtab','log');render();window.scrollTo(0,0);toast('Loaded: '+w.title,'ok');return}
   if(b.id==='tleave'){if(!confirm(S.team.role==='coach'?'Leave coach mode? The team stays online, you can rejoin with the code.':'Leave this team?'))return;
@@ -2551,7 +2576,7 @@ function openDrawer(){drawDrawer();$('drw').classList.remove('hide');document.bo
 function closeDrawer(){$('drw').classList.add('hide');document.body.style.overflow=''}
 function goTo(t,extra){tab=t;if(t==='log'||t==='prog'||t==='hist')ls.set('tt_gtab',t);ls.set('tt_tab',t);if(extra)extra();render();window.scrollTo(0,0)}
 $('hb').addEventListener('click',openDrawer);
-$('toast').addEventListener('click',()=>{if(!UNDO)return;const id=UNDO;UNDO=null;S.food=(S.food||[]).filter(e=>e.id!==id);persistS();renderFood();toast('Removed')});
+$('toast').addEventListener('click',()=>{if(!UNDO)return;if(typeof UNDO==='function'){const f=UNDO;UNDO=null;f();return}const id=UNDO;UNDO=null;S.food=(S.food||[]).filter(e=>e.id!==id);persistS();renderFood();toast('Removed')});
 $('drw').addEventListener('click',e=>{if(e.target===$('drw'))return closeDrawer();const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;closeDrawer();
   if(['log','prog','body','hist','set'].includes(g))return goTo(g);
   if(g==='lib')return openPicker('browse');
