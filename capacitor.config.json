@@ -1,0 +1,9 @@
+{
+  "appId": "com.gymlogging.app",
+  "appName": "Gym Logging",
+  "webDir": "www",
+  "ios": { "contentInset": "never" },
+  "plugins": {
+    "FirebaseAuthentication": { "skipNativeAuth": false, "providers": ["google.com"] }
+  }
+}

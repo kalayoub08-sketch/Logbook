@@ -412,12 +412,13 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 .aqk span{color:var(--ink);height:22px}
 .sempty h2{margin:0 0 10px;font-size:20px}.srow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);text-align:left;width:100%}.srow:first-of-type{border-top:0}.srow .ic{color:var(--red)}.srow span{flex:1;display:flex;flex-direction:column}.srow small{color:var(--mut);font-size:12.5px}.sbtn{background:none;border:0;border-top:1px solid var(--line);border-radius:0;min-height:58px;padding:8px 0;font-size:15px;color:var(--ink)}
 .ava .ic{color:var(--mut)}
+.legal{font-size:12px;color:var(--mut);text-align:center;margin:10px 0 0}.legal a{color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v61</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v62</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile"></button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Gym</button><button data-sec="food"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 12v9M17 3c-1.8 0-3 2.2-3 5.2 0 2.4 1.2 3.8 3 3.8v9"/></svg></span>Macros</button><button data-sec="team"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6M16 4.6a3.5 3.5 0 0 1 0 6.8M18.6 14.6c1.6.9 2.6 2.7 2.9 5.4"/></svg></span>Social</button></nav>
@@ -462,6 +463,8 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
     <div class="card"><div class="lh"><div><b>🔒 PIN lock</b><div class="note" style="margin:2px 0 0" id="pinnote"></div></div><span class="acts"><button class="mini" id="pinset">Set PIN</button><button class="mini hide" id="pinoff">Remove</button></span></div></div>
     <div class="card"><div class="lh"><div><b>Training setup</b><div class="note" style="margin:2px 0 0" id="setupnote"></div></div><button class="mini" id="redo">Redo survey</button></div></div>
     <div class="card hide" id="modecard"><div class="lh"><b id="modetxt"></b><button class="mini" id="modechg">Change</button></div></div>
+    <div class="card"><div class="lh"><div><b>Privacy & legal</b><div class="note" style="margin:2px 0 0"><a href="privacy.html" target="_blank">Privacy Policy</a> · <a href="terms.html" target="_blank">Terms</a></div></div><button class="mini" id="rprob">Report a problem</button></div></div>
+    <div class="card hide" id="delcard"><div class="lh"><div><b>Delete my account</b><div class="note" style="margin:2px 0 0">Permanently deletes your account and all your data</div></div><button class="mini" id="delacct" style="color:var(--red)">Delete</button></div></div>
     <div class="card"><div class="lh"><div><b>Recover a workout</b><div class="note" style="margin:2px 0 0">Bring back a workout that got cleared by mistake</div></div><button class="mini" id="recov">Open</button></div></div>
     <div class="card"><h2>Backup</h2><div class="note" style="margin-top:0" id="bknote">Data lives on this phone only</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" id="exp">Save backup</button><label class="ghost" style="display:flex;align-items:center;justify-content:center;border-radius:10px;min-height:44px;margin:0;color:var(--ink);font-weight:600;font-size:16px;cursor:pointer">Restore<input id="imp" type="file" accept=".json,application/json" style="display:none"></label></div>
@@ -488,6 +491,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
   <button class="ghost aug" id="augoogle"><b>G</b> Continue with Google</button>
   <button class="linkb" id="auforgot">Forgot password?</button>
   <div class="status" id="aust"></div>
+  <p class="legal">By continuing you agree to the <a href="terms.html" target="_blank">Terms</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.</p>
   <div class="aualt"><button class="linkb" id="autest">Try test mode</button><span>·</span><button class="linkb" id="aulater">Not now</button></div>
 </div></div>
 <div class="auth hide" id="mig"><div class="auin"><h2>Which profile on this phone is yours?</h2><p class="obsub">Its workouts, settings and photos move into your account.</p><div id="migl"></div><div class="status" id="migst"></div></div></div>
@@ -604,13 +608,13 @@ const nice=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',m
 const setsTxt=ss=>ss.map(t=>`${lab(t.kg)} × ${t.reps}`).join(', ');
 let stT;const status=t=>{$('status').textContent=t;clearTimeout(stT);if(t)stT=setTimeout(()=>{$('status').textContent=''},3000)};
 let lT;const keepD=()=>{if(TEST)return;ls.set('tt_d2_'+P,D);clearTimeout(lT);lT=setTimeout(liveSave,1200)};
-function liveSave(){try{if(!ACCT||!fbDb||!fbAuth||!fbAuth.currentUser)return;const has=D&&D.sets&&D.sets.length;fbDb.collection('users').doc(ACCT_UID).collection('live').doc('cur').set({d:has?JSON.stringify(D):null,n:has?D.sets.length:0,at:Date.now(),dev:DEV}).catch(()=>{})}catch(_){}}
+function liveSave(){try{if(window.__deleting||!ACCT||!fbDb||!fbAuth||!fbAuth.currentUser)return;const has=D&&D.sets&&D.sets.length;fbDb.collection('users').doc(ACCT_UID).collection('live').doc('cur').set({d:has?JSON.stringify(D):null,n:has?D.sets.length:0,at:Date.now(),dev:DEV}).catch(()=>{})}catch(_){}}
 function liveRestore(){try{if(!ACCT||!fbDb)return;fbDb.collection('users').doc(ACCT_UID).collection('live').doc('cur').get().then(sn=>{if(!sn.exists)return;const x=sn.data();if(!x||!x.d||!x.n||Date.now()-x.at>18*3600e3)return;
   const rd=JSON.parse(x.d),ln=(D.sets||[]).length;if(rd.sets.length<=ln)return;if(S.sessions.some(z=>z.sets&&z.sets.length===rd.sets.length&&z.date===today()&&JSON.stringify(z.sets)===JSON.stringify(rd.sets)))return;
   dBackup();D=rd;ls.set('tt_d2_'+P,D);if(tab==='log')renderLog();toast(`Restored your workout in progress (${rd.sets.length} sets)`,'ok')}).catch(()=>{})}catch(_){}}
 
 let cT=null;
-function cloudSave(){if(!ACCT||!fbDb||!synced)return;clearTimeout(cT);cT=setTimeout(()=>{fbDb.collection('users').doc(ACCT_UID).set({data:JSON.stringify(S),name:PROF[P].name,dev:DEV,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});clubSync();profileSync()},600)}
+function cloudSave(){if(window.__deleting||!ACCT||!fbDb||!synced)return;clearTimeout(cT);cT=setTimeout(()=>{fbDb.collection('users').doc(ACCT_UID).set({data:JSON.stringify(S),name:PROF[P].name,dev:DEV,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});clubSync();profileSync()},600)}
 function save(msg){
   if(TEST){status('Test mode: nothing is saved.');render();return}
   cloudSave();
@@ -818,7 +822,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v61</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v62</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1069,7 +1073,7 @@ function cardHTML(ex,i,list){
     ${n?'':liftTip(ex)}
     ${sugHTML(ex,i,n)}
     <div class="sets2">${mine.map(([t,j],k)=>`<div class="sr ok"><span class="sn">✓</span><span class="sl">Set ${k+1}</span><b>${esc(labx(t.kg,u))}${t.kg>0?' '+u:''} × ${t.reps}</b>${t.pr?'<span class="prb">PR</span>':''}<button class="x2" data-del="${j}" aria-label="Delete set">✕</button></div>`).join('')}
-      ${(D.open||{})[ex]?`<div class="sr in"><span class="sn">${n+1}</span><input id="w${i}" type="text" inputmode="decimal" onfocus="this.select()" value="${w===''||labx(w,u)==='BW'?'':esc(labx(w,u))}" placeholder="${w===''||labx(w,u)==='BW'?'weight':esc(labx(w,u))}" aria-label="Weight"><button class="ub" data-unit aria-label="Switch units">${u}</button><span class="xx">×</span><input id="r${i}" type="text" inputmode="numeric" onfocus="this.select()" value="${ps?ps.reps:''}" placeholder="${ps?ps.reps:'reps'}" aria-label="Reps"><button class="save" data-add="${i}" aria-label="Save set">✓</button></div>`:`<button class="addset" data-addrow="${i}">+ Add set ${n+1}</button>`}</div>
+      ${(D.open||{})[ex]?`<div class="sr in"><span class="sn">${n+1}</span><input id="w${i}" type="text" inputmode="decimal" onfocus="this.select()" value="${w===''||labx(w,u)==='BW'?'':esc(labx(w,u))}" placeholder="${w===''||labx(w,u)==='BW'?'weight':esc(labx(w,u))}" aria-label="Weight"><button class="ub" data-unit aria-label="Switch units">${u}</button><span class="xx">×</span><input id="r${i}" type="text" inputmode="numeric" onfocus="this.select()" value="${n?mine[n-1][0].reps:(ps?ps.reps:'')}" placeholder="${ps?ps.reps:'reps'}" aria-label="Reps"><button class="save" data-add="${i}" aria-label="Save set">✓</button></div>`:`<button class="addset" data-addrow="${i}">+ Add set ${n+1}</button>`}</div>
   </div>`}
 function repRange(ex){const t=(tmpl(D.day).find(x=>x.ex===ex)||{}).t||'';const m=t.match(/(\d+)\s*[–-]\s*(\d+)\s*reps/);if(m)return [+m[1],+m[2]];return /calf|crunch|lateral|raise|fly|curl|extension|pushdown|kickback/i.test(ex)?[8,15]:[6,10]}
 function sugFor(ex,idx){const prev=lastFor(ex);if(!prev)return null;const ps=prev.sets[Math.min(idx,prev.sets.length-1)];if(!ps||ps.kg<=0)return null;
@@ -1258,6 +1262,9 @@ $('csave').addEventListener('click',()=>{$('cq').classList.add('hide');
   D=resetD(CF()?'Functional Fitness':nextDay(D.day));openSwap=-1;keepD();sumId=String(id);tab='sum';save('Workout saved.')});
 const fuelTxt0=s=>[['pre','Pre carbs','g','preT'],['intra','Intra carbs','g'],['caf','Caffeine','mg','cafT']].filter(([k])=>s[k]!=null).map(([k,l,u,t])=>`${l} ${+s[k]} ${u}${t&&s[t]!=null&&s[k]>0?` (${s[t]} min before)`:''}`).join(' \u00b7 ');
 const fuelTxt=s=>[s.kind?(s.kind==='pt'?'Personal coaching':'Class'):'',s.scores?Object.entries(s.scores).filter(([,v])=>v).map(([k,v])=>`${k}: ${v}`).join(' \u00b7 '):'',s.sleep!=null?`Sleep ${s.sleep} h`:'',s.rec!=null?`Recovery ${s.rec}%`:'',fuelTxt0(s)].filter(Boolean).join(' \u00b7 ');
+$('rprob').addEventListener('click',probSheet);
+$('delacct').addEventListener('click',()=>fopen(`${FHD('Delete my account')}<p class="note" style="margin:0 0 10px">This permanently deletes your account, workouts, food logs, body data, photos, profile, followers and club memberships. It can’t be undone. Barcodes you added stay in the shared database without your name.</p>
+  <p class="note" style="margin:0 0 6px">Want a copy first? Use Save backup in Settings.</p><label class="fsv">Type DELETE to confirm<input id="delty" autocomplete="off" autocapitalize="characters"></label><button class="ghost" id="delgo" style="width:100%;margin-top:10px;color:var(--red);border-color:var(--red)">Permanently delete</button><div class="status" id="delst"></div>`));
 $('recov').addEventListener('click',()=>{const b=(ls.get('tt_dbak_'+P)||[]).filter(x=>x.d&&x.d.sets&&x.d.sets.length);
   fopen(`${FHD('Recover a workout')}${b.length?b.map((x,i)=>`<button class="fitem" data-recov="${i}"><span><b>${esc(x.d.day||'Workout')} · ${x.d.sets.length} sets</b><small>${new Date(x.at).toLocaleString('en',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} · ${esc([...new Set(x.d.sets.map(t=>t.ex))].slice(0,3).join(', '))}</small></span></button>`).join(''):'<p class="note">Nothing to recover. Cleared workouts show up here for a while.</p>'}<p class="note">Restoring puts it back as your current workout. Then tap Finish to save it.</p>`)});
 $('clear').addEventListener('click',()=>safeReset(resetD(D.day),'Clear workout','Clearing removes every set you logged today.'));
@@ -1461,7 +1468,7 @@ $('blist').addEventListener('click',e=>{const d=e.target.dataset.bdel;if(d){S.bo
 
 /* ---------- history ---------- */
 function histThumbs(){document.querySelectorAll('#hist .hth[data-ph]').forEach(el=>{const id=el.dataset.ph;if(id)IDB.get(P+'_w_'+id).then(u=>{if(u)el.innerHTML=`<img src="${u}" alt="">`})})}
-function renderHist(){if($('bknote'))$('bknote').textContent=ACCT?'Your data syncs to your account. This saves an extra copy as a file.':'Data lives on this phone only. Sign in or save a backup so you don’t lose it.';$('acctcard').classList.toggle('hide',!ACCT);$('signincard').classList.toggle('hide',ACCT||TEST||!fbAuth);if(ACCT&&fbAuth&&fbAuth.currentUser)$('acctnote').textContent=fbAuth.currentUser.email||'';const hp=!!pinHash();$('pinnote').textContent=TEST?'Off in test mode':hp?'On · asks every time you open the app':'Off';$('pinset').textContent=hp?'Change':'Set PIN';$('pinoff').classList.toggle('hide',!hp);$('setupnote').textContent=S.split?`${dayNames().join(' / ')}${S.split.perWeek?` · ${S.split.perWeek}×/week`:''}`:'Default: Anterior / Posterior';setTimeout(histThumbs,0);
+function renderHist(){if($('delcard'))$('delcard').classList.toggle('hide',!ACCT);if($('bknote'))$('bknote').textContent=ACCT?'Your data syncs to your account. This saves an extra copy as a file.':'Data lives on this phone only. Sign in or save a backup so you don’t lose it.';$('acctcard').classList.toggle('hide',!ACCT);$('signincard').classList.toggle('hide',ACCT||TEST||!fbAuth);if(ACCT&&fbAuth&&fbAuth.currentUser)$('acctnote').textContent=fbAuth.currentUser.email||'';const hp=!!pinHash();$('pinnote').textContent=TEST?'Off in test mode':hp?'On · asks every time you open the app':'Off';$('pinset').textContent=hp?'Change':'Set PIN';$('pinoff').classList.toggle('hide',!hp);$('setupnote').textContent=S.split?`${dayNames().join(' / ')}${S.split.perWeek?` · ${S.split.perWeek}×/week`:''}`:'Default: Anterior / Posterior';setTimeout(histThumbs,0);
   $('modecard').classList.toggle('hide',!MODED);if(MODED)$('modetxt').textContent='Mode: '+(S.mode==='crossfit'?'Functional Fitness':'Bodybuilding');
   const ss=sorted().reverse();
   $('hist').innerHTML=ss.length?ss.map(s=>{const g={};s.sets.forEach(t=>(g[t.ex]=g[t.ex]||[]).push(t));
@@ -1828,8 +1835,9 @@ function usdaSearch(q,flt){USYN.forEach(([r,v])=>q=q.toLowerCase().replace(r,v))
   return res.sort((a,b)=>b[0]-a[0]).slice(0,25).map(r=>r[1])}
 function usdaProd(x){const mi={};(x[8]||[]).forEach((v,i)=>{if(v!=null)mi[MIU[i]]=v});return {code:null,name:x[0],brand:x[6]||'',per100:{kcal:x[1],p:x[2],c:x[3],f:x[4],mi},has:true,servs:(x[5]||[]).map(([g,l])=>({g,label:l})),serv:null,img:'',src:'usda',fast:x[7]?1:0}}
 let FFLT='all',FUS={},FRS={};
-async function sharedGet(code){if(!fbDb)return null;try{const sn=await Promise.race([fbDb.collection('foods').doc(code).get(),new Promise((_,no)=>setTimeout(()=>no('t'),4000))]);return sn.exists?sn.data():null}catch(_){return null}}
-function sharedPut(code,p){if(!code||!TOK())return;fbDb.collection('foods').doc(code).set({name:p.name,brand:p.brand||'',per100:p.per100,serv:p.serv||null,by:ACCT_UID,at:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})}
+function macroOK(m){if(!m)return false;const k=+m.kcal,p=+m.p||0,c=+m.c||0,f=+m.f||0;if(!(k>=0&&k<=5000)||p<0||c<0||f<0)return false;const calc=4*p+4*c+9*f;return Math.abs(calc-k)<=Math.max(40,0.25*k)}
+async function sharedGet(code){if(!fbDb)return null;try{const sn=await Promise.race([fbDb.collection('foods').doc(code).get(),new Promise((_,no)=>setTimeout(()=>no('t'),4000))]);if(!sn.exists)return null;const x=sn.data();if((x.flags||[]).length>=2||!macroOK(x.per100))return null;return x}catch(_){return null}}
+function sharedPut(code,p){if(!code||!TOK()||!macroOK(p.per100))return;fbDb.collection('foods').doc(code).set({name:p.name,brand:p.brand||'',per100:p.per100,serv:p.serv||null,by:ACCT_UID,at:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{})}
 
 // micronutrients: key, label, unit, FDA Daily Value (adults), 1 = limit (stay under)
 /* ---------- numbers + caffeine detail ---------- */
@@ -2045,7 +2053,7 @@ function amountSheet(k,eid){const p=S.foods[k],e=eid?(S.food||[]).find(x=>x.id==
    <div class="lbl">Meal</div><div class="seg4">${FMEALS.map(m=>`<button data-fm="${m}" class="${m===FCUR.meal?'on':''}">${m}</button>`).join('')}</div>
    <button class="btn red" id="fadd" style="width:100%;margin-top:12px">${e?'Save':'Add'}</button>
    ${e?`<button class="ghost" data-fdel="${e.id}" style="width:100%">Delete</button>`:''}
-   <details class="fedit"><summary>Numbers look wrong? Fix them</summary>${p100Form(p)}<button class="mini" id="fp100save" data-k="${esc(k)}" style="margin-top:6px">Save fixed numbers</button></details>`);
+   ${p.src==='shared'&&p.code?`<button class="linkb" data-fflag="${esc(p.code)}" style="margin:6px 0 2px">⚑ Report wrong numbers to everyone</button>`:''}<details class="fedit"><summary>Numbers look wrong? Fix them</summary>${p100Form(p)}<button class="mini" id="fp100save" data-k="${esc(k)}" style="margin-top:6px">Save fixed numbers</button></details>`);
   fprev()}
 function p100Form(p){return `<div class="tform">${[['kcal','kcal'],['p','Protein g'],['c','Carbs g'],['f','Fat g']].map(([k,l])=>`<label>${l}<input type="number" inputmode="decimal" id="fp_${k}" value="${r1(p.per100[k])}"><small>/100g</small></label>`).join('')}</div>
   <label class="fsv">Serving size (g, optional)<input type="number" inputmode="decimal" id="fp_sv" value="${p.serv?r1(p.serv.g):''}"></label>
@@ -2149,6 +2157,10 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
     const u=UX(ex),w=parseNum($('se_w').value),r=parseNum($('se_r').value);if(isNaN(r)||r<=0)return toast('Enter reps');const kg=isNaN(w)?0:Math.round((u==='kg'?w:w/LB)*100)/100;
     let at=s.sets.length;for(let j=s.sets.length-1;j>=0;j--)if(s.sets[j].ex===ex){at=j+1;break}s.sets.splice(at,0,{ex,kg,reps:r});s.ed=Date.now();save('Set added.');renderHist();editSess(d.sid);toast('✓ Set added','ok');return}
   if(d.recov!==undefined){const b=ls.get('tt_dbak_'+P)||[],x=b.filter(y=>y.d&&y.d.sets&&y.d.sets.length)[+d.recov];if(x){dBackup();D=x.d;keepD();fclose();tab='log';render();toast(`Restored ${x.d.sets.length} sets. Tap Finish to save.`,'ok')}return}
+  if(b.id==='prsend')return sendProb();
+  if(b.id==='delgo'){if(($('delty').value||'').trim().toUpperCase()!=='DELETE')return toast('Type DELETE to confirm');b.disabled=true;return deleteAccount()}
+  if(b.id==='delre'){$('signout').click();return}
+  if(d.fflag){if(!TOK())return toast('Sign in to report');fbDb.collection('foods').doc(d.fflag).update({flags:firebase.firestore.FieldValue.arrayUnion(ACCT_UID)}).then(()=>toast('✓ Reported. Thanks, we’ll stop showing it if others agree.','ok')).catch(()=>toast('Thanks. Fix the numbers below for yourself too.'));b.disabled=true;return}
   if(b.id==='sreset'){fclose();const f=SRESET;SRESET=null;if(f)f();return}
   if(d.fql)return quickLog(d.fql,d.qm||FMEAL||mealNow());
   if(d.frec)return amountSheet(d.frec);
@@ -2190,6 +2202,10 @@ $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();con
     const u=UX(ex),w=parseNum($('se_w').value),r=parseNum($('se_r').value);if(isNaN(r)||r<=0)return toast('Enter reps');const kg=isNaN(w)?0:Math.round((u==='kg'?w:w/LB)*100)/100;
     let at=s.sets.length;for(let j=s.sets.length-1;j>=0;j--)if(s.sets[j].ex===ex){at=j+1;break}s.sets.splice(at,0,{ex,kg,reps:r});s.ed=Date.now();save('Set added.');renderHist();editSess(d.sid);toast('✓ Set added','ok');return}
   if(d.recov!==undefined){const b=ls.get('tt_dbak_'+P)||[],x=b.filter(y=>y.d&&y.d.sets&&y.d.sets.length)[+d.recov];if(x){dBackup();D=x.d;keepD();fclose();tab='log';render();toast(`Restored ${x.d.sets.length} sets. Tap Finish to save.`,'ok')}return}
+  if(b.id==='prsend')return sendProb();
+  if(b.id==='delgo'){if(($('delty').value||'').trim().toUpperCase()!=='DELETE')return toast('Type DELETE to confirm');b.disabled=true;return deleteAccount()}
+  if(b.id==='delre'){$('signout').click();return}
+  if(d.fflag){if(!TOK())return toast('Sign in to report');fbDb.collection('foods').doc(d.fflag).update({flags:firebase.firestore.FieldValue.arrayUnion(ACCT_UID)}).then(()=>toast('✓ Reported. Thanks, we’ll stop showing it if others agree.','ok')).catch(()=>toast('Thanks. Fix the numbers below for yourself too.'));b.disabled=true;return}
   if(b.id==='sreset'){fclose();const f=SRESET;SRESET=null;if(f)f();return}
   if(d.fql)return quickLog(d.fql,d.qm||FMEAL||mealNow());
   if(d.frec)return amountSheet(d.frec);
@@ -2572,6 +2588,31 @@ function render(){
   if(tab==='log')renderLog();if(tab==='prog')renderProg();if(tab==='body')renderBody();if(tab==='food')renderFood();if(tab==='team')renderSocial();if(tab==='hist'||tab==='set')renderHist();if(tab==='sum')renderSum();
   maybeTour();
 }
+/* ---------- diagnostics + feedback ---------- */
+const ERRQ=[],ERRS=new Set();let errN=0;
+function logErr(m,st){try{m=String(m||'').slice(0,480);if(!m||/ResizeObserver|Script error|extension:|chrome-extension|Load failed|Failed to fetch|NetworkError|The operation was aborted/i.test(m)||ERRS.has(m)||errN>=5)return;ERRS.add(m);errN++;
+  const v=(($('ver')||{}).textContent||'').trim(),doc={m,s:String(st||'').slice(0,1800),v,ua:navigator.userAgent.slice(0,200),at:Date.now(),u:ACCT?'acct':'local',p:tab||''};ERRQ.push(doc);ls.set('tt_lasterr',ERRQ.slice(-5));
+  if(fbDb)fbDb.collection('errors').add(doc).catch(()=>{})}catch(_){}}
+window.addEventListener('error',e=>logErr(e.message||(e.error&&e.error.message),e.error&&e.error.stack));
+window.addEventListener('unhandledrejection',e=>{const r=e.reason;logErr(r&&r.message||r,r&&r.stack)});
+function probSheet(){fopen(`${FHD('Report a problem')}<p class="note" style="margin:0 0 8px">What happened, and what did you tap right before? Screens and exact numbers help a lot.</p>
+  <textarea id="prtxt" rows="6" class="tin" style="width:100%;padding:10px;min-height:130px" placeholder="e.g. I logged 4 sets of bench, switched to Macros, came back and 2 sets were gone"></textarea>
+  <label class="fsv" style="margin-top:8px">Email for a reply (optional)<input id="prmail" type="email" placeholder="you@example.com" value="${esc(ACCT&&fbAuth&&fbAuth.currentUser&&fbAuth.currentUser.email||'')}"></label>
+  <button class="btn red" id="prsend" style="width:100%;margin-top:10px">Send</button><p class="note">Sends your app version, phone type and recent error messages with it. No workout or food data.</p>`)}
+async function sendProb(){const t=($('prtxt').value||'').trim();if(t.length<5)return toast('Tell us a bit more');if(!fbDb)return toast('Can’t send offline. Try again with internet.');
+  try{await fbDb.collection('feedback').add({t:t.slice(0,2900),e:($('prmail').value||'').slice(0,120),v:(($('ver')||{}).textContent||'').trim(),ua:navigator.userAgent.slice(0,200),errs:JSON.stringify((ls.get('tt_lasterr')||[]).map(x=>x.m)).slice(0,1500),at:Date.now()});fclose();toast('✓ Sent. Thank you!','ok')}catch(e){toast('Couldn’t send: '+(e.code||e.message||e))}}
+async function deleteAccount(){if(!ACCT||!fbAuth||!fbAuth.currentUser)return;const u=fbAuth.currentUser,uid=u.uid,st=m=>{const el=$('delst');if(el)el.textContent=m};
+  window.__deleting=1;clearTimeout(lT);clearTimeout(cT);try{st('Deleting your data…');const del=async r=>{try{await r.delete()}catch(_){}};await del(fbDb.collection('users').doc(uid).collection('live').doc('cur'));
+    for(const sub of ['live','img']){try{const q=await fbDb.collection('users').doc(uid).collection(sub).get();for(const d of q.docs)await del(d.ref)}catch(_){}}
+    for(const f of (S.following||[]))await del(fbDb.collection('profiles').doc(f).collection('followers').doc(uid));
+    for(const c of (S.clubs||[]))await del(fbDb.collection('clubs').doc(c.id).collection('members').doc(uid));
+    if(S.team&&S.team.id&&S.team.role!=='coach')await del(fbDb.collection('teams').doc(S.team.id).collection('members').doc(uid));
+    if(S.prof&&S.prof.handle)await del(fbDb.collection('handles').doc(S.prof.handle));
+    await del(fbDb.collection('profiles').doc(uid));await fbDb.collection('users').doc(uid).delete();
+    st('Deleting your login…');await u.delete();
+    try{Object.keys(localStorage).filter(k=>/^(lb_|tt_)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(_){}try{IDB&&IDB.clear&&IDB.clear()}catch(_){}
+    document.body.innerHTML='<main style="padding:40px 24px;font:17px/1.5 -apple-system,sans-serif"><h1>Account deleted</h1><p>Your account and data have been deleted. Thanks for trying Gym Logging.</p></main>'}
+  catch(e){if(e&&e.code==='auth/requires-recent-login'){st('');fopen(`${FHD('Sign in again to finish')}<p class="note" style="margin:0 0 12px">Your data was deleted. For security, Google/Firebase needs a fresh sign-in before removing the login itself. Sign out, sign back in, then tap Delete my account again.</p><button class="btn red" id="delre" style="width:100%">Sign out now</button>`)}else st('Couldn’t finish: '+(e.code||e.message||e)+'. Try again with internet.')}}
 /* ---------- menu drawer ---------- */
 function drawDrawer(){const pr=S.prof||{},nm=pr.name||PROF[P].name,on=(t,st)=>(tab===t&&(!st||STAB===st))?' on':'';
   const it=(go,n,l,o='')=>`<button class="ditem${o}" data-go="${go}"><span>${ic(n)}</span>${l}</button>`,sec=(t,o,body)=>`<details class="dsec"${o?' open':''}><summary><span class="ich">${t}</span></summary>${body}</details>`;
@@ -2579,7 +2620,7 @@ function drawDrawer(){const pr=S.prof||{},nm=pr.name||PROF[P].name,on=(t,st)=>(t
    ${sec(ic('dumbbell',16)+' Gym',tab!=='food'&&tab!=='team',it('log','play','Workout',on('log'))+it('lib','book','Exercise library')+it('gyms','pin','My gyms & machine weights')+it('prog','trend','Progress',on('prog'))+it('body','scale','Weight & photos',on('body'))+it('hist','history','Workout history',on('hist'))+it('redo','compass','Change my training plan'))}
    ${sec(ic('utensils',16)+' Macros',tab==='food',it('ftoday','calendar','Food log')+it('chip','bowl','Build a Chipotle order')+it('cava','bowl','Build a CAVA order')+it('supps','pill','Supplements')+it('targets','target','Daily targets')+it('ftrend','chart','Trends')+it('ffoods','box','My saved foods'))}
    ${sec(ic('users',16)+' Social',tab==='team',it('me','user','My profile',on('team','me'))+it('feed','feed','Feed',on('team','feed'))+it('clubs','trophy','Clubs & competitions',on('team','clubs'))+it('coach','clipboard','Coach team',on('team','coach')))}
-   ${sec(ic('sliders',16)+' Settings',tab==='set',it('set','sliders','Settings, backup & PIN',on('set'))+(ACCT?'':it('switch','swap','Switch profile'))+it('tour','help','How the app works'))}
+   ${sec(ic('sliders',16)+' Settings',tab==='set',it('set','sliders','Settings, backup & PIN',on('set'))+(ACCT?'':it('switch','swap','Switch profile'))+it('tour','help','How the app works')+it('rprob','feed','Report a problem'))}
    <div class="dver">Gym Logging ${esc(($('ver')||{}).textContent||'')} · <button class="linkb" data-go="upd">Check for updates</button></div>`}
 function openDrawer(){drawDrawer();$('drw').classList.remove('hide');document.body.style.overflow='hidden'}
 function closeDrawer(){$('drw').classList.add('hide');document.body.style.overflow=''}
@@ -2598,7 +2639,8 @@ $('drw').addEventListener('click',e=>{if(e.target===$('drw'))return closeDrawer(
   if(['me','feed','clubs','coach'].includes(g))return goTo('team',()=>{STAB=g;PVIEW=null;ls.set('tt_stab',g);if(g!=='me')clubSync(true)});
   if(g==='switch')return $('pick').classList.remove('hide');
   if(g==='tour')return tourSheet();
-  if(g==='upd')return checkUpdate()});
+  if(g==='upd')return checkUpdate();
+  if(g==='rprob')return probSheet()});
 function tourSheet(){ls.set('tt_tour',1);fopen(`${FHD('How Gym Logging works')}<div class="tour">
   <div><span>🏋️</span><p><b>Gym</b><small>Log today's workout. Progress and History are the tabs at the top.</small></p></div>
   <div><span>🍽️</span><p><b>Macros</b><small>Log food by barcode, label photo, search, or quick add. Supplements and caffeine live here too.</small></p></div>

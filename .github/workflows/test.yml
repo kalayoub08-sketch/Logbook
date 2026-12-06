@@ -1,0 +1,22 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: JavaScript syntax check
+        run: |
+          python3 -c "import re;s=open('index.html').read();open('/tmp/app.js','w').write(re.findall(r'<script>([\s\S]*?)</script>',s)[-1])"
+          node --check /tmp/app.js && node --check sw.js
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install Playwright
+        run: pip install playwright && python -m playwright install --with-deps chromium
+      - name: Smoke test
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          python3 tests/smoke.py

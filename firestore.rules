@@ -21,9 +21,27 @@ service cloud.firestore {
 
     // Shared food database: anyone can read, signed-in users add products by barcode
     match /foods/{code} {
+      function okMac(m) { return m.kcal is number && m.kcal >= 0 && m.kcal <= 5000; }
       allow read: if true;
-      allow create: if signedIn() && request.resource.data.by == me() && request.resource.data.per100.kcal is number;
-      allow update: if signedIn() && resource.data.by == me() && request.resource.data.by == me();
+      allow create: if signedIn() && request.resource.data.by == me() && okMac(request.resource.data.per100);
+      // the creator can edit their product
+      allow update: if signedIn() && resource.data.by == me() && request.resource.data.by == me() && okMac(request.resource.data.per100);
+      // anyone signed in can flag wrong numbers (adds only their own id, changes nothing else)
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['flags'])
+        && request.resource.data.flags.hasAll(resource.data.get('flags', []))
+        && request.resource.data.flags.size() == resource.data.get('flags', []).size() + 1
+        && me() in request.resource.data.flags;
+    }
+
+    // Crash reports and feedback: write-only from the app, read in the Firebase console
+    match /errors/{id} {
+      allow create: if request.resource.data.m is string && request.resource.data.m.size() < 500
+        && request.resource.data.keys().hasOnly(['m','s','v','ua','at','u','p']);
+    }
+    match /feedback/{id} {
+      allow create: if request.resource.data.t is string && request.resource.data.t.size() < 3000
+        && request.resource.data.keys().hasOnly(['t','e','v','ua','errs','at']);
     }
 
     // Public profiles (private profiles are deleted, not stored)
