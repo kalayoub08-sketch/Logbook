@@ -53,7 +53,9 @@ async def main():
         check(await pg.is_visible('#sreset'), 'Clear asks first'); await pg.click('#fin [data-fx]')
         await pg.reload(); await pg.wait_for_timeout(800)
         check(await pg.locator('.sr.ok').count() == 2, 'workout survives reload')
-        await pg.click('#finish'); await pg.wait_for_timeout(300); await pg.click('#csave'); await pg.wait_for_timeout(500)
+        await pg.click('#finish'); await pg.wait_for_timeout(300); await pg.click('#csave'); await pg.wait_for_timeout(900)
+        check(await pg.is_visible('#planyes'), 'changed exercises asks to save as new plan')
+        if await pg.is_visible('#planyes'): await pg.click('#planyes'); await pg.wait_for_timeout(300)
         await pg.click('[data-sec="gym"]'); await pg.click('[data-t="hist"]'); await pg.wait_for_timeout(300)
         check(await pg.locator('#hist details').count() == 1, 'finished workout in history')
         await pg.locator('#hist details').first.click(); await pg.locator('[data-sedit]').first.click(); await pg.wait_for_timeout(200)
@@ -69,11 +71,12 @@ async def main():
             await pg.click('[data-frs="r0"]'); await pg.wait_for_timeout(200); await pg.click('#fadd'); await pg.wait_for_timeout(300)
         check(await pg.locator('[data-fe]').count() >= 1, 'food search and add works')
         await pg.locator('[data-fmadd]').first.click(); await pg.wait_for_timeout(300)
-        await pg.click('#fin [data-fa="chip"]'); await pg.wait_for_timeout(400)
-        await pg.click('[data-chn="Chicken"] [data-chm="2"]'); await pg.click('[data-chn="White Rice"] [data-chm="1"]')
-        txt = await pg.inner_text('#chipsum'); check('570 kcal' in txt, f'Chipotle double chicken + rice = 570 kcal ({txt.split()[0]})')
-        await pg.click('#chipadd'); await pg.wait_for_timeout(300)
-        check(await pg.locator('[data-fe]').count() >= 2, 'builder order logs')
+        check(await pg.locator('#fin [data-fa="chip"]').count() == 0, 'restaurant builders removed')
+        await pg.click('#fin [data-fx]'); await pg.wait_for_timeout(200)
+
+        # weekly volume map on Progress
+        await pg.click('[data-sec="gym"]'); await pg.click('[data-t="prog"]'); await pg.wait_for_timeout(300)
+        check(await pg.locator('#wvol .bm').count() == 1, 'weekly volume body map shows')
 
         # settings + legal
         await pg.click('#hb'); await pg.wait_for_timeout(250)
