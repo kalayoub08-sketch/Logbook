@@ -438,12 +438,21 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 .fswm{background:#4f6175}.fsw .fswa{opacity:0}.fsw.sw .fswa,.fsw.open .fswa{opacity:1}.fswd{background:var(--red)}
 .fmvpop{position:fixed;z-index:65;min-width:160px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:6px;display:flex;flex-direction:column}
 .fmvpop .fmvh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:6px 10px 4px}.fmvpop button{background:none;border:0;text-align:left;min-height:44px;padding:0 10px;border-radius:10px;font-size:15.5px;font-weight:600;color:var(--ink)}.fmvpop button:active{background:var(--soft)}
+.fc2{padding:14px 14px 12px}.fc2t{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.fc2t>div{display:flex;flex-direction:column}.fc2d{font:800 22px Archivo,sans-serif;letter-spacing:-.01em}.fc2t small{color:var(--mut);font-size:12.5px}
+.prb{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,#f6c445,#e59a12);color:#1b1300;font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 10px;box-shadow:0 4px 14px rgba(229,154,18,.35)}
+.fc2b{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:center;margin:10px 0 6px}.fc2s{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}.fc2s>div{background:var(--soft);border-radius:12px;padding:8px 10px}.fc2s b{font:800 19px Archivo,sans-serif;display:block}.fc2s b i{font-style:normal;font-size:13px;color:var(--mut);margin-left:1px}.fc2s small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.fc2m{height:96px}.fc2m .bm{height:96px}
+.fc2l{margin-top:4px}.fc2x{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.fc2x span{font-weight:600;font-size:14.5px;min-width:0}.fc2x b{font-weight:600;font-size:13.5px;color:var(--mut);white-space:nowrap}.fc2x b small{font-weight:500}
+.fc2x em{font-style:normal;font-size:10.5px;font-weight:800;background:#f6c445;color:#1b1300;border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:2px}.fc2x.more{display:none}.fc2.all .fc2x.more{display:flex}
+.fc2more{width:100%;background:none;border:0;color:var(--red);font-weight:700;min-height:40px;font-size:14px}
+.fc2a{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:4px;padding-top:8px}.props{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:0;border-radius:999px;min-height:38px;padding:0 14px;font-weight:700;font-size:14px;color:var(--ink);transition:transform .15s}
+.props.on{background:var(--red);color:#fff}.props.pop{transform:scale(1.15)}.props .pc{font-weight:800}.fc2hype{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}.h2n{font-size:13px;color:var(--mut);font-weight:600;margin-left:4px}
 </style>
 </head>
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v68</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v69</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Gym</button><button data-sec="food"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 12v9M17 3c-1.8 0-3 2.2-3 5.2 0 2.4 1.2 3.8 3 3.8v9"/></svg></span>Macros</button><button data-sec="team"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6M16 4.6a3.5 3.5 0 0 1 0 6.8M18.6 14.6c1.6.9 2.6 2.7 2.9 5.4"/></svg></span>Social</button></nav>
@@ -917,7 +926,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v68</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v69</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -2419,8 +2428,9 @@ function myDays(){const out={},from=dkey(34);
   Object.entries(S.steps||{}).forEach(([d,n])=>{if(d>=from)(out[d]=out[d]||{}).steps=n});
   if(S.macroT&&S.macroT.p)for(let i=0;i<35;i++){const d=dkey(i),t=dayTot(d);if(t.p>=S.macroT.p*0.95)(out[d]=out[d]||{}).protein=1}
   return out}
-function myRecent(){return sorted().slice(-6).reverse().map(s=>{const best={};s.sets.forEach(t=>{const e=e1(t.kg,t.reps);if(t.kg>0&&(!best[t.ex]||e>best[t.ex].e))best[t.ex]={e,kg:t.kg,reps:t.reps}});
-  return {date:s.date,day:s.day,sets:s.sets.length,prs:s.sets.filter(t=>t.pr).length,top:Object.entries(best).sort((a,b)=>b[1].e-a[1].e).slice(0,3).map(([ex,v])=>({ex,kg:v.kg,reps:v.reps}))}})}
+function myRecent(){return sorted().slice(-10).reverse().map(s=>{const best={},ord=[],pr={},rg={};s.sets.forEach(t=>{if(!ord.includes(t.ex))ord.push(t.ex);if(t.pr)pr[t.ex]=1;const e=e1(t.kg,t.reps);if(!best[t.ex]||e>best[t.ex].e)best[t.ex]={e,kg:t.kg,reps:t.reps,n:0};best[t.ex].n=(best[t.ex].n||0)+1;try{exRegs(t.ex).p.forEach(r=>rg[r]=(rg[r]||0)+1)}catch(_){}});
+  ord.forEach(ex=>{best[ex].n=s.sets.filter(t=>t.ex===ex).length});const ex=ord.map(x=>({ex:x,kg:best[x].kg,reps:best[x].reps,n:best[x].n,pr:pr[x]?1:0}));
+  return {date:s.date,day:s.day,sets:s.sets.length,prs:s.sets.filter(t=>t.pr).length,dur:s.dur?Math.round(s.dur/60000):0,vol:Math.round(s.sets.reduce((a,t)=>a+t.kg*t.reps,0)),rg,ex,top:[...ex].sort((a,b)=>e1(b.kg,b.reps)-e1(a.kg,a.reps)).slice(0,3)}})}
 let csT=null;
 function clubSync(now){if(!(S.clubs&&S.clubs.length)||!TOK())return;clearTimeout(csT);csT=setTimeout(()=>{const doc={name:myName(),days:myDays(),recent:myRecent(),at:firebase.firestore.FieldValue.serverTimestamp()};
   S.clubs.forEach(c=>fbDb.collection('clubs').doc(c.id).collection('members').doc(ACCT_UID).set(doc,{merge:false}).catch(()=>{}));CCACHE={}},now?0:2500)}
@@ -2644,11 +2654,24 @@ function profPage(P_,uid,fol,iF){const me=uid===ACCT_UID,sh=P_.show||{};
    ${sh.body&&P_.body?`<div class="card"><b>Body weight</b><div class="note" style="margin:4px 0 0">${r1(cv(P_.body.kg))} ${U} · ${P_.body.ch30>0?'+':''}${r1(cv(P_.body.ch30))} ${U} in 30 days</div></div>`:''}
    ${sh.prs&&P_.prs&&P_.prs.length?`<div class="card"><b>Top lifts</b>${P_.prs.map(t=>`<div class="tlx"><b>${esc(t.ex)}</b><small>${r1(cv(t.kg))} ${U} × ${t.reps} · est. 1RM ${r0(cv(t.e))} ${U}</small></div>`).join('')}</div>`:''}
    ${sh.clubs&&P_.clubs&&P_.clubs.length?`<div class="card"><b>Clubs</b><div class="pregs dark" style="margin:8px 0 0">${P_.clubs.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`:''}
-   ${sh.workouts&&P_.recent&&P_.recent.length?`<h2 style="margin:14px 0 8px">Recent workouts</h2>${P_.recent.map(r=>feedCard(P_,r,uid,true)).join('')}`:''}
+   ${sh.workouts&&P_.recent&&P_.recent.length?`<h2 style="margin:18px 0 8px">Recent workouts <small class="h2n">${P_.recent.length}</small></h2>${P_.recent.map(r=>feedCard(P_,r,uid,true)).join('')}`:''}
    ${!sh.workouts&&!sh.prs&&!me?'<div class="card note">This profile keeps workouts private.</div>':''}`}
-function feedCard(P_,r,uid,noHead){return `<div class="card fcard">${noHead?'':`<button class="fhead" data-pview="${esc(uid)}">${avatarHTML(P_.avatar,P_.name)}<span><b>${esc(P_.name)}</b><small>${nice(r.date)}</small></span></button>`}
-  <div class="lh"><b>${esc(r.day||'Workout')}</b><span class="note" style="margin:0">${noHead?nice(r.date)+' · ':''}${r.sets} sets${r.prs?` · ${r.prs} PR${r.prs>1?'s':''}`:''}</span></div>
-  ${(r.top||[]).map(t=>`<div class="tlx"><b>${esc(t.ex)}</b><small>${r1(cv(t.kg))} ${U} × ${t.reps}</small></div>`).join('')}</div>`}
+function feedCard(P_,r,uid,noHead){const L=r.ex||r.top||[],key=esc(uid+'|'+r.date+'|'+(r.day||'')),f={};Object.entries(r.rg||{}).forEach(([k,n])=>f[k]=n>=2?'var(--bm1)':'var(--bm2)');
+  const vol=r.vol?cv(r.vol):0,big=L.length>4;
+  return `<div class="card fc2">${noHead?'':`<button class="fhead" data-pview="${esc(uid)}">${avatarHTML(P_.avatar,P_.name)}<span><b>${esc(P_.name)}</b><small>${nice(r.date)}</small></span></button>`}
+  <div class="fc2t"><div><b class="fc2d">${esc(r.day||'Workout')}</b>${noHead?`<small>${nice(r.date)}</small>`:''}</div>${r.prs?`<span class="prb">${ic('trophy',14)} ${r.prs} PR${r.prs>1?'s':''}</span>`:''}</div>
+  <div class="fc2b"><div class="fc2s">${r.dur?`<div><b>${r.dur}<i>m</i></b><small>Time</small></div>`:''}<div><b>${r.sets}</b><small>Sets</small></div>${vol?`<div><b>${vol>=1000?(vol/1000).toFixed(1)+'<i>k</i>':r0(vol)}</b><small>${U} moved</small></div>`:''}<div><b>${L.length}</b><small>Exercises</small></div></div>
+   ${Object.keys(f).length?`<div class="fc2m">${bodySVG(f,'both',new Set())}</div>`:''}</div>
+  <div class="fc2l">${L.map((t,i)=>`<div class="fc2x${i>=4?' more':''}"><span>${esc(t.ex)}${t.pr?'<em>PR</em>':''}</span><b>${t.kg>0?r1(cv(t.kg))+' '+U+' × '+t.reps:t.reps+' reps'}${t.n>1?`<small> · ${t.n} sets</small>`:''}</b></div>`).join('')}</div>
+  ${big?`<button class="fc2more" data-fcmore>Show all ${L.length} exercises</button>`:''}
+  <div class="fc2a"><button class="props" data-props="${key}">${ic('flame',18)}<span>Props</span><b class="pc"></b></button>${r.prs?`<span class="fc2hype">${r.prs>2?'Monster session':r.prs>1?'Big day':'New PR'}</span>`:r.sets>=20?'<span class="fc2hype">High volume</span>':''}</div></div>`}
+const PROPS={};
+async function loadProps(uid){if(!fbDb||!TOK())return;try{const q=await fbDb.collection('profiles').doc(uid).collection('props').limit(400).get();const m={};q.docs.forEach(d=>{const x=d.data();const k=uid+'|'+x.k;(m[k]=m[k]||{n:0,me:false}).n++;if(x.by===ACCT_UID)m[k].me=true});PROPS[uid]=m;paintProps()}catch(_){}}
+function paintProps(){document.querySelectorAll('[data-props]').forEach(b=>{const [uid,...rest]=b.dataset.props.split('|'),k=uid+'|'+rest.join('|'),v=(PROPS[uid]||{})[k];b.classList.toggle('on',!!(v&&v.me));b.querySelector('.pc').textContent=v&&v.n?v.n:''})}
+document.addEventListener('click',async e=>{const mo=e.target.closest('[data-fcmore]');if(mo){const c=mo.closest('.fc2');c.classList.toggle('all');mo.textContent=c.classList.contains('all')?'Show less':'Show all '+c.querySelectorAll('.fc2x').length+' exercises';return}
+  const pb=e.target.closest('[data-props]');if(!pb)return;if(!TOK())return toast('Sign in to give props');const [uid,...rest]=pb.dataset.props.split('|'),k=rest.join('|'),id=(k.replace(/[^a-zA-Z0-9-]/g,'_')+'_'+ACCT_UID).slice(0,180),ref=fbDb.collection('profiles').doc(uid).collection('props').doc(id);
+  const m=PROPS[uid]=PROPS[uid]||{},kk=uid+'|'+k,v=m[kk]=m[kk]||{n:0,me:false};
+  if(v.me){v.me=false;v.n=Math.max(0,v.n-1);paintProps();ref.delete().catch(()=>{})}else{v.me=true;v.n++;paintProps();pb.classList.add('pop');setTimeout(()=>pb.classList.remove('pop'),400);navigator.vibrate&&navigator.vibrate(15);ref.set({by:ACCT_UID,k,at:Date.now()}).catch(()=>toast('Couldn’t send props'))}});
 async function renderFeed(){const el=$('team');
   if(!ACCT){el.innerHTML=`<div class="card sempty"><h2>Train with your people</h2>
     <div class="srow">${ic('feed',22)}<span><b>Follow friends</b><small>See their workouts and PRs as they happen</small></span></div>
@@ -2664,17 +2687,17 @@ async function renderFeed(){const el=$('team');
     <button class="srow sbtn" data-sgo="invite">${ic('share',22)}<span><b>Invite a friend</b><small>Send them the app with your username</small></span>›</button>
     <button class="srow sbtn" data-sgo="clubs">${ic('trophy',22)}<span><b>Join or start a club</b><small>Step challenges with your gym crew</small></span>›</button></div>`;return}
   try{const ps=await Promise.all(fl.map(u=>loadProf(u).then(x=>[u,x.p]).catch(()=>[u,null])));const items=[];ps.forEach(([u,p])=>{if(p&&p.recent)p.recent.forEach(r=>items.push([u,p,r]))});
-    items.sort((a,b)=>a[2].date<b[2].date?1:-1);const f=$('pfeed');if(f)f.innerHTML=items.length?items.slice(0,30).map(([u,p,r])=>feedCard(p,r,u)).join(''):'<div class="card note">No workouts shared yet by people you follow.</div>'}
+    items.sort((a,b)=>a[2].date<b[2].date?1:-1);const f=$('pfeed');setTimeout(()=>[...new Set(items.slice(0,30).map(z=>z[0]))].forEach(loadProps),50);if(f)f.innerHTML=items.length?items.slice(0,30).map(([u,p,r])=>feedCard(p,r,u)).join(''):'<div class="card note">No workouts shared yet by people you follow.</div>'}
   catch(e){const f=$('pfeed');if(f)f.innerHTML=terr(e)}}
 async function renderProfView(uid){const el=$('team');el.innerHTML=`<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button><div class="card"><div class="status">Loading…</div></div>`;
   try{const x=await loadProf(uid);if(!x.p){el.innerHTML=`<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button><div class="card"><p>This profile is private.</p></div>`;return}
-    el.innerHTML=`${uid===ACCT_UID&&STAB==='me'?'':'<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button>'}${profPage(x.p,uid,x.followers,x.iFollow)}`}
+    el.innerHTML=`${uid===ACCT_UID&&STAB==='me'?'':'<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button>'}${profPage(x.p,uid,x.followers,x.iFollow)}`;loadProps(uid)}
   catch(e){el.innerHTML=`<button class="mini" id="pback" style="margin-bottom:10px">‹ Back</button>`+terr(e)}}
 async function renderMe(){const el=$('team');
   if(!ACCT||!TOK()||!S.prof)return renderFeed();
   if(S.prof.vis==='private'){el.innerHTML=`<div class="card thero">${avatarHTML(S.prof.avatar,S.prof.name,'big')}<h2>${esc(S.prof.name)}</h2><p class="note">@${esc(S.prof.handle)} · Private. Nobody can see your profile.</p><button class="ghost" id="pfedit" style="width:100%">Edit profile & privacy</button></div>`;return}
   profileSync(true);el.innerHTML=`<div class="card"><div class="status">Loading…</div></div>`;setTimeout(async()=>{delete PCACHE[ACCT_UID];if(STAB!=='me'||tab!=='team')return;
-    try{const x=await loadProf(ACCT_UID,true);el.innerHTML=x.p?profPage(x.p,ACCT_UID,x.followers,false):`<div class="card"><p>Saving your profile…</p><button class="mini" id="pfedit">Edit</button></div>`}catch(e){el.innerHTML=terr(e)}},400)}
+    try{if(!window.__psync){window.__psync=1;profileSync(true)}const x=await loadProf(ACCT_UID,true);if(x.p)setTimeout(()=>loadProps(ACCT_UID),50);el.innerHTML=x.p?profPage(x.p,ACCT_UID,x.followers,false):`<div class="card"><p>Saving your profile…</p><button class="mini" id="pfedit">Edit</button></div>`}catch(e){el.innerHTML=terr(e)}},400)}
 $('team').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(b.id==='pfstart'||b.id==='pfedit')return profSetup();
   if(b.id==='pqgo'){const q=$('pq').value.trim().toLowerCase().replace(/^@/,'');if(!q)return;const box=$('pres');box.innerHTML='<div class="status">Searching…</div>';

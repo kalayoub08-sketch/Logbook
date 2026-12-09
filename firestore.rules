@@ -52,6 +52,12 @@ service cloud.firestore {
         allow read: if signedIn();
         allow create, delete: if signedIn() && me() == f;
       }
+      // "Props" on a workout: anyone signed in can give or take back their own
+      match /props/{id} {
+        allow read: if signedIn();
+        allow create: if signedIn() && request.resource.data.by == me() && id.matches('.*_' + me());
+        allow delete: if signedIn() && resource.data.by == me();
+      }
     }
     match /handles/{h} {
       allow get: if signedIn();
