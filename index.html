@@ -438,7 +438,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v66</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v67</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Gym</button><button data-sec="food"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 12v9M17 3c-1.8 0-3 2.2-3 5.2 0 2.4 1.2 3.8 3 3.8v9"/></svg></span>Macros</button><button data-sec="team"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6M16 4.6a3.5 3.5 0 0 1 0 6.8M18.6 14.6c1.6.9 2.6 2.7 2.9 5.4"/></svg></span>Social</button></nav>
@@ -565,8 +565,11 @@ const BMF=[ // front, left half (mirrored); [region, svg element]
  ['fdelt','<path d="M38 29.5 C33 29 29 31 27.5 35 C27 38 27.3 40 27.6 41 C30 39 33 37 36 36 Z"/>'],
  ['chestU','<path d="M49.5 29 L39 30.5 C37 32 36 34 36 36.5 L49.5 37.5Z"/>'],
  ['chestL','<path d="M49.5 38 L36 37 C35.5 41 36.5 45 39.5 47 C43 48.5 47 48 49.5 47Z"/>'],
- ['bic','<path d="M27.5 42 C24.5 44 23 49 23.3 55 C23.6 58 25 59.5 27 59 C29.5 56 30.5 50 29.8 45 C29.5 43.5 28.7 42.5 27.5 42Z"/>'],
+ ['bicL','<path d="M27.2 42 C24.6 44 23.2 49 23.4 55 C23.6 57.5 24.6 59 26 59.1 L26.6 42.6 Z"/>'],
+ ['bicS','<path d="M27.4 42.1 C28.6 42.6 29.5 43.6 29.8 45 C30.5 50 29.5 56 27 59 L26.4 59.1 L26.9 42.4 Z"/>'],
+ ['brach','<path d="M23.2 50 C22.3 53 22.3 56.5 23.4 59.3 L24.9 59 C24.1 56 24 53 24.4 50.2 Z"/>'],
  ['fore','<path d="M23.5 61 C21 64 19.5 70 19.6 77 L23 77.5 C25 72 27 66 27.3 61.5 Z"/>'],
+ ['brad','<path d="M23.4 60.8 C21.6 63.2 20.4 66.6 20.1 70.6 L22.4 71.1 C23.4 67.8 24.8 64.4 25.7 61.2 Z"/>'],
  ['abs','<path d="M44.5 49 L49.5 49 L49.5 77 C47 77 45 76 44.3 74 Z"/>'],
  ['obl','<path d="M43.3 49.5 L38 48.5 C36.6 55 36.7 64 37.7 71 L43.5 75.5 Z"/>'],
  ['quad','<path d="M44 83 C39 83 36 88 35.6 97 C35.5 107 37.5 116 41 121 C43.5 122.5 46 121.5 47 119 C48 110 48 96 47.5 86 Z"/>'],
@@ -584,7 +587,7 @@ const BMB=[ // back, left half (mirrored around 150)
  ['ubk','<path d="M149.5 47 C146 43 142 38 138.8 33 C137.5 36 137.6 40 139 44 C142 48 146 52 149.5 54 Z"/>'],
  ['lat','<path d="M139 45.5 C138 51 138.6 58 141.5 64 C144 68 147 70 149.5 70.5 L149.5 56 C145 53.5 141.5 50 139 45.5Z"/>'],
  ['tri','<path d="M127.5 42 C124.5 44 123 49 123.3 55 C123.6 58 125 59.5 127 59 C129.5 56 130.5 50 129.8 45 C129.5 43.5 128.7 42.5 127.5 42Z"/>'],
- ['fore','<path d="M123.5 61 C121 64 119.5 70 119.6 77 L123 77.5 C125 72 127 66 127.3 61.5 Z"/>'],
+ ['forex','<path d="M123.5 61 C121 64 119.5 70 119.6 77 L123 77.5 C125 72 127 66 127.3 61.5 Z"/>'],
  ['lbk','<path d="M149.5 71.5 L144.8 70 C144.2 73 144.3 77 145.2 80 L149.5 81 Z"/>'],
  ['glu','<path d="M149.5 82 C144 80.5 139 81.5 136.8 86 C135.6 91 137.5 96.5 142 98.5 C145 99.5 148 98.5 149.5 97 Z"/>'],
  ['ham','<path d="M148 100 C143 99.5 138.5 101 137 107 C136 114 137.5 120 141 124 C143.5 125 146 124 147.2 121 C148.2 114 148.5 107 148 100Z"/>'],
@@ -593,11 +596,12 @@ const BMB=[ // back, left half (mirrored around 150)
 const BMBB=['<circle cx="150" cy="12.5" r="8"/>','<path d="M119.6 78 C118.5 81 118.8 85 121 86.5 C123 86 123.6 82 123.2 78.5Z"/>',
  '<path d="M141 124.5 C139.5 126 139 128.5 139.4 130.5 L144 131 C145 129 146 127 147 124.5 Z"/>','<path d="M138.6 154 C137.5 159 137 162.5 138.5 164.5 L144 164.5 C144.5 161 144 157 143.5 154 Z"/>',
  '<path d="M137.6 64 C136.5 70 136.6 76 137.5 80 L144 80 C143.5 76 143.6 72 144.3 69.5 Z"/>'];
-const BMN={trap:'Traps',sdelt:'Side delts',fdelt:'Front delts',rdelt:'Rear delts',chestU:'Upper chest',chestL:'Chest',bic:'Biceps',tri:'Triceps',fore:'Forearms',abs:'Abs',obl:'Obliques',quad:'Quads',add:'Adductors',calf:'Calves',ubk:'Upper back',lat:'Lats',lbk:'Lower back',glu:'Glutes',ham:'Hamstrings'};
-const BMBACK=new Set(['rdelt','ubk','lat','tri','lbk','glu','ham']),BMFRONT=new Set(['fdelt','chestU','chestL','bic','abs','obl','quad','add']);
+const BMN={trap:'Traps',sdelt:'Side delts',fdelt:'Front delts',rdelt:'Rear delts',chestU:'Upper chest',chestL:'Chest',bicL:'Biceps long head',bicS:'Biceps short head',brach:'Brachialis',brad:'Brachioradialis',tri:'Triceps',fore:'Forearm flexors',forex:'Forearm extensors',abs:'Abs',obl:'Obliques',quad:'Quads',add:'Adductors',calf:'Calves',ubk:'Upper back',lat:'Lats',lbk:'Lower back',glu:'Glutes',ham:'Hamstrings'};
+const BMBACK=new Set(['rdelt','ubk','lat','tri','lbk','glu','ham','forex']),BMFRONT=new Set(['fdelt','chestU','chestL','bicL','bicS','brach','brad','abs','obl','quad','add']);
+function regsOf(a){const o=[];(a||[]).forEach(m=>{const r=regOf(m);if(r==='bic')o.push('bicL','bicS');else if(r)o.push(r)});return o}
 function regOf(m){m=String(m).toLowerCase();if(/clavicular/.test(m))return 'chestU';if(/pec/.test(m))return 'chestL';if(/anterior delt/.test(m))return 'fdelt';if(/lateral delt/.test(m))return 'sdelt';if(/posterior delt/.test(m))return 'rdelt';
-  if(/upper traps|^traps/.test(m))return 'trap';if(/mid traps|lower traps|rhomboid/.test(m))return 'ubk';if(/lat|teres/.test(m))return 'lat';if(/triceps/.test(m))return 'tri';if(/biceps|brachialis/.test(m))return 'bic';
-  if(/brachioradialis|forearm|wrist/.test(m))return 'fore';if(/oblique/.test(m))return 'obl';if(/abdominis|^abs|core/.test(m))return 'abs';if(/erector|lower back/.test(m))return 'lbk';if(/glute/.test(m))return 'glu';
+  if(/upper traps|^traps/.test(m))return 'trap';if(/mid traps|lower traps|rhomboid/.test(m))return 'ubk';if(/lat|teres/.test(m))return 'lat';if(/triceps/.test(m))return 'tri';if(/brachioradialis/.test(m))return 'brad';if(/brachialis/.test(m))return 'brach';if(/biceps/.test(m))return /long/.test(m)?'bicL':/short/.test(m)?'bicS':'bic';
+  if(/(wrist|finger) extensor/.test(m))return 'forex';if(/forearm|wrist|finger/.test(m))return 'fore';if(/oblique/.test(m))return 'obl';if(/abdominis|^abs|core/.test(m))return 'abs';if(/erector|lower back/.test(m))return 'lbk';if(/glute/.test(m))return 'glu';
   if(/hamstring/.test(m))return 'ham';if(/quad|rectus femoris|vastus/.test(m))return 'quad';if(/adductor|gracilis|pectineus/.test(m))return 'add';if(/gastroc|soleus|calf|calves|tibialis/.test(m))return 'calf';return null}
 
 
@@ -609,7 +613,7 @@ function bodySVG(fill,view,pulse,cls,zoom){view=view||'both';pulse=pulse||new Se
     const b=base.map(el=>el.replace(/^<(\w+)/,'<$1 class="bmb"')).join('');const half=b+sh.join('');return half+`<g transform="translate(${cx*2},0) scale(-1,1)">${half}</g>`};
   const y=zoom==='up'?[3,86]:zoom==='low'?[76,92]:[2,166],vb=view==='front'?`14 ${y[0]} 72 ${y[1]}`:view==='back'?`114 ${y[0]} 72 ${y[1]}`:`14 ${y[0]} 172 ${y[1]}`;
   return `<svg class="bm ${cls||''}" viewBox="${vb}" aria-hidden="true">${view!=='back'?part(BMF,BMFB,50):''}${view!=='front'?part(BMB,BMBB,150):''}</svg>`}
-function libMap(l){const p=new Set((l.mu||[]).map(regOf).filter(Boolean)),sc=new Set((l.se||[]).map(regOf).filter(r=>r&&!p.has(r)));const f={};sc.forEach(r=>f[r]='var(--bm2)');p.forEach(r=>f[r]='var(--bm1)');let fb=0,bb=0;p.forEach(r=>{if(BMBACK.has(r))bb++;if(BMFRONT.has(r))fb++});return bodySVG(f,bb>fb?'back':'front',new Set(),'',bmZoom(new Set([...p,...sc])))}
+function libMap(l){const p=new Set(regsOf(l.mu)),sc=new Set(regsOf(l.se).filter(r=>!p.has(r)));const f={};sc.forEach(r=>f[r]='var(--bm2)');p.forEach(r=>f[r]='var(--bm1)');let fb=0,bb=0;p.forEach(r=>{if(BMBACK.has(r))bb++;if(BMFRONT.has(r))fb++});return bodySVG(f,bb>fb?'back':'front',new Set(),'',bmZoom(new Set([...p,...sc])))}
 
 
 const ICP={"grip": "<circle cx=\"9\" cy=\"6\" r=\"1.2\"/><circle cx=\"15\" cy=\"6\" r=\"1.2\"/><circle cx=\"9\" cy=\"12\" r=\"1.2\"/><circle cx=\"15\" cy=\"12\" r=\"1.2\"/><circle cx=\"9\" cy=\"18\" r=\"1.2\"/><circle cx=\"15\" cy=\"18\" r=\"1.2\"/>", "dumbbell": "<path d=\"M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11\"/>", "utensils": "<path d=\"M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 12v9M17 3c-1.8 0-3 2.2-3 5.2 0 2.4 1.2 3.8 3 3.8v9\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6M16 4.6a3.5 3.5 0 0 1 0 6.8M18.6 14.6c1.6.9 2.6 2.7 2.9 5.4\"/>", "scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8\"/>", "camera": "<path d=\"M14.5 4h-5L7.5 7H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1h-3.5z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "pencil": "<path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/>", "coffee": "<path d=\"M17 8h1a3 3 0 0 1 0 6h-1M3 8h14v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM7 2.5v2.5M11 2.5v2.5\"/>", "pill": "<path d=\"M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7z\"/><path d=\"m8.5 8.5 7 7\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>", "chart": "<path d=\"M3 3v18h18M8 17v-5M13 17V8M18 17v-3\"/>", "book": "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>", "pin": "<path d=\"M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>", "scale": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\"/><path d=\"M8.5 10a5 5 0 0 1 7 0L13 12.5\"/>", "history": "<path d=\"M3 12a9 9 0 1 0 2.6-6.4L3 8\"/><path d=\"M3 3v5h5M12 7v5l3 2\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>", "trophy": "<path d=\"M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3\"/>", "clipboard": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V3h6v1M9 11h6M9 15h4\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4.2-6 8-6s7 2 8 6\"/>", "sliders": "<path d=\"M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>", "swap": "<path d=\"M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7\"/>", "help": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.2v.1\"/>", "feed": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M7 8h10M7 12h10M7 16h6\"/>", "play": "<path d=\"M7 4v16l13-8z\"/>", "trend": "<path d=\"M3 17l6-6 4 4 8-8M15 7h6v6\"/>", "box": "<path d=\"M21 8 12 3 3 8v8l9 5 9-5z\"/><path d=\"m3 8 9 5 9-5M12 13v8\"/>", "bowl": "<path d=\"M3 11h18a9 9 0 0 1-18 0zM9 7.5c0-1.2.8-2 2-2M13.5 7.5c0-1.6.8-3 2.3-3\"/>", "flask": "<path d=\"M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3\"/><path d=\"M7 15h10\"/>", "calendar": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>", "share": "<path d=\"M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6\"/>", "flame": "<path d=\"M12 22c4 0 7-2.8 7-7 0-4.5-4-7-5-11-2 2.5-3 4.5-3 7-1-1-1.6-2.3-1.8-3.5C7 9.3 5 12 5 15c0 4.2 3 7 7 7z\"/>", "refresh": "<path d=\"M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5\"/>", "muscle": "<path d=\"M7 20c-2-2-3-5-2-8l3-6c1-2 3-2 4-1l-1 4 3 1c3 1 5 3 5 6 0 2-2 4-4 4z\"/>"};
@@ -907,7 +911,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v66</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v67</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1208,7 +1212,7 @@ function sideKind(ex){const n=ex.toLowerCase();
   if(/rectus abdominis|oblique|spinal|abs/i.test(mu))return null;
   return 'arm'}
 function howTo(ex,lid,add){const x=lid?libById(lid):libById(photoId(ex));const mm=add&&x?{p:x.mu||[],s:x.se||[]}:exMus(ex);
-  const p=new Set(mm.p.map(regOf).filter(Boolean)),sc=new Set(mm.s.map(regOf).filter(r=>r&&!p.has(r)));
+  const p=new Set(regsOf(mm.p)),sc=new Set(regsOf(mm.s).filter(r=>!p.has(r)));
   if(!p.size&&!sc.size&&!x){fopen(`${FHD(esc(ex))}<p class="note">No muscle data for this one yet.</p>`);return}
   const f={};sc.forEach(r=>f[r]='var(--bm2)');p.forEach(r=>f[r]='var(--bm1)');const t=tipFor(ex),tg=(tmpl(D.day).find(z=>z.ex===ex)||{}).t;
   fopen(`${FHD(esc(add&&x?x.n:ex))}<div class="howmap">${bodySVG(f,'both',p,'big')}</div>
@@ -1698,18 +1702,18 @@ const EXI={
  'Kelso Shrug':[['Scapular retraction'],['Mid traps','Rhomboids'],['Lower traps'],'Arms stay straight: only the shoulder blades move, isolating the mid back.'],
  'Rear Delt Reverse Fly (Machine)':[['Shoulder horizontal abduction'],['Posterior delt'],['Infraspinatus','Teres minor','Mid traps','Rhomboids'],'Isolation for the rear delts.'],
  'Reverse Fly Single Arm (Cable)':[['Shoulder horizontal abduction'],['Posterior delt'],['Infraspinatus','Teres minor','Mid traps'],'One arm with a cable keeps tension where the rear delt is stretched.'],
- 'Recline Curl':[['Elbow flexion'],['Biceps','Brachialis'],['Brachioradialis'],'Shoulder is extended behind the body, which stretches the biceps long head.'],
- 'Preacher Curl (Machine)':[['Elbow flexion'],['Biceps','Brachialis'],['Brachioradialis'],'Shoulder is flexed (arms in front), so the biceps are short; hardest near the bottom with the elbow straight.'],
- 'Preacher Curl (Dumbbell)':[['Elbow flexion'],['Biceps','Brachialis'],['Brachioradialis'],'Arms in front; hardest near the bottom with the elbow straight.'],
- 'Preacher Curl (Barbell)':[['Elbow flexion'],['Biceps','Brachialis'],['Brachioradialis'],'Arms in front; hardest near the bottom with the elbow straight.'],
- 'Bicep Curl (Cable)':[['Elbow flexion','Forearm supination'],['Biceps','Brachialis'],['Brachioradialis'],'Cable keeps tension through the whole curl.'],
- 'Seated Incline Curl (Dumbbell)':[['Elbow flexion','Forearm supination'],['Biceps'],['Brachialis','Brachioradialis'],'Arm hangs behind the body, so the biceps long head is stretched.'],
- 'Behind the Back Curl (Cable)':[['Elbow flexion','Forearm supination'],['Biceps'],['Brachialis','Brachioradialis'],'Arm behind the body stretches the biceps long head.'],
- 'Hammer Curl (Dumbbell)':[['Elbow flexion'],['Brachialis','Brachioradialis'],['Biceps'],'Neutral grip takes some load off the biceps and puts it on the brachialis and forearm.'],
- 'Hammer Curl (Cable)':[['Elbow flexion'],['Brachialis','Brachioradialis'],['Biceps'],'Neutral grip takes some load off the biceps and puts it on the brachialis and forearm.'],
- 'Seated Incline Hammer Curl (Dumbbell)':[['Elbow flexion'],['Brachialis','Brachioradialis'],['Biceps'],'Neutral grip with the arm behind the body.'],
- 'Reverse Curl (Cable)':[['Elbow flexion'],['Brachioradialis','Brachialis'],['Biceps','Wrist extensors (isometric)'],'Palms-down grip puts the biceps at a disadvantage, so the brachioradialis and brachialis do more.'],
- 'Reverse Curl (Barbell)':[['Elbow flexion'],['Brachioradialis','Brachialis'],['Biceps','Wrist extensors (isometric)'],'Palms-down grip puts the biceps at a disadvantage, so the brachioradialis and brachialis do more.'],
+ 'Recline Curl':[['Elbow flexion'],['Biceps long head','Brachialis'],['Biceps short head','Brachioradialis'],'Shoulder is extended behind the body, which stretches the biceps long head.'],
+ 'Preacher Curl (Machine)':[['Elbow flexion'],['Biceps short head','Brachialis'],['Biceps long head','Brachioradialis'],'Shoulder is flexed (arms in front), so the biceps are short; hardest near the bottom with the elbow straight.'],
+ 'Preacher Curl (Dumbbell)':[['Elbow flexion'],['Biceps short head','Brachialis'],['Biceps long head','Brachioradialis'],'Arms in front; hardest near the bottom with the elbow straight.'],
+ 'Preacher Curl (Barbell)':[['Elbow flexion'],['Biceps short head','Brachialis'],['Biceps long head','Brachioradialis'],'Arms in front; hardest near the bottom with the elbow straight.'],
+ 'Bicep Curl (Cable)':[['Elbow flexion'],['Biceps long head','Biceps short head','Brachialis'],['Brachioradialis'],'Cable keeps tension through the whole curl.'],
+ 'Seated Incline Curl (Dumbbell)':[['Elbow flexion'],['Biceps long head'],['Biceps short head','Brachialis','Brachioradialis'],'Arm hangs behind the body, so the biceps long head is stretched.'],
+ 'Behind the Back Curl (Cable)':[['Elbow flexion'],['Biceps long head'],['Biceps short head','Brachialis','Brachioradialis'],'Arm behind the body stretches the biceps long head.'],
+ 'Hammer Curl (Dumbbell)':[['Elbow flexion'],['Brachialis','Brachioradialis'],['Biceps long head'],'Neutral grip takes some load off the biceps and puts it on the brachialis and forearm.'],
+ 'Hammer Curl (Cable)':[['Elbow flexion'],['Brachialis','Brachioradialis'],['Biceps long head'],'Neutral grip takes some load off the biceps and puts it on the brachialis and forearm.'],
+ 'Seated Incline Hammer Curl (Dumbbell)':[['Elbow flexion'],['Brachialis','Brachioradialis'],['Biceps long head'],'Neutral grip with the arm behind the body.'],
+ 'Reverse Curl (Cable)':[['Elbow flexion'],['Brachioradialis','Brachialis'],['Biceps short head','Wrist extensors (isometric)'],'Palms-down grip puts the biceps at a disadvantage, so the brachioradialis and brachialis do more.'],
+ 'Reverse Curl (Barbell)':[['Elbow flexion'],['Brachioradialis','Brachialis'],['Biceps short head','Wrist extensors (isometric)'],'Palms-down grip puts the biceps at a disadvantage, so the brachioradialis and brachialis do more.'],
  'Supination':[['Forearm supination'],['Supinator','Biceps'],[],'Rotating the palm up is one of the biceps’ main jobs, along with the supinator.'],
  'Seated Palms Up Wrist Curl':[['Wrist flexion'],['Wrist flexors'],['Finger flexors'],'Isolation for the forearm flexors.'],
  'Triceps Extension (Cable)':[['Elbow extension'],['Triceps (lateral & medial heads)'],['Triceps (long head)'],'Arms at your sides: the long head is short, so the lateral and medial heads do more.'],
@@ -1737,7 +1741,7 @@ const EXI={
  'Seated Row (Machine)':[['Shoulder extension','Scapular retraction','Elbow flexion'],['Lats','Mid traps','Rhomboids'],['Posterior delt','Biceps','Brachialis'],'Chest-supported machine row; elbows tucked = more lats.'],
  'Chest Supported T Bar Row':[['Shoulder horizontal abduction','Scapular retraction','Elbow flexion'],['Mid traps','Rhomboids','Posterior delt'],['Lats','Teres major','Biceps','Brachialis'],'Elbows flared: upper back and rear delts do the work, not the lats.'],
  'Iso-Lateral Row (Machine)':[['Shoulder extension','Scapular retraction','Elbow flexion'],['Lats','Mid traps','Rhomboids'],['Posterior delt','Biceps'],'Each arm moves independently, which allows a longer stretch.'],
- 'Bicep Curl (Barbell)':[['Elbow flexion','Forearm supination'],['Biceps','Brachialis'],['Brachioradialis'],'Free-weight curl: hardest when the forearm is parallel to the floor.'],
+ 'Bicep Curl (Barbell)':[['Elbow flexion'],['Biceps short head','Biceps long head','Brachialis'],['Brachioradialis'],'Free-weight curl: hardest when the forearm is parallel to the floor.'],
  'Single Arm Triceps Pushdown (Cable)':[['Elbow extension'],['Triceps (lateral & medial heads)'],['Triceps (long head)'],'Arm at your side: the long head is short, so the lateral and medial heads do more.'],
  'Triceps Dip (Weighted)':[['Elbow extension','Shoulder extension','Scapular depression'],['Triceps','Pec major (sternal)'],['Anterior delt'],'Upright torso keeps the focus on the triceps; deep reps stretch the chest and front delts.'],
  'Seated Dip Machine':[['Elbow extension','Shoulder extension'],['Triceps'],['Pec major (sternal)','Anterior delt'],'Machine dip: triceps-focused pressing down.'],
@@ -1814,12 +1818,12 @@ function renderSum(){
   ${winL.length?`<div class="card"><h2>Wins</h2>${winL.map(([k,ex,v])=>`<div class="srw"><span class="stag">${k}</span><span class="sex">${esc(ex)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}
   <div class="card"><h2>Muscles worked</h2><div class="vleg">${VT.slice(1).map(([,c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}<small>sets</small></div>
    <div class="wvmap">${bodySVG(sf,'both',new Set(),'big')}</div>
-   ${M.filter(([m])=>regOf(m)).length?`<div class="vtop">${Object.entries(sv).filter(([,n])=>n>0).sort((x,y)=>y[1]-x[1]).map(([r,n])=>`<div><i style="background:${vCol(n)}"></i><span>${BMN[r]}</span><b>${r1(n)}</b></div>`).join('')}</div>`:''}
+   ${M.filter(([m])=>regsOf([m]).length).length?`<div class="vtop">${Object.entries(sv).filter(([,n])=>n>0).sort((x,y)=>y[1]-x[1]).map(([r,n])=>`<div><i style="background:${vCol(n)}"></i><span>${BMN[r]}</span><b>${r1(n)}</b></div>`).join('')}</div>`:''}
    <p class="note" style="margin:8px 0 0">Main muscle = 1 set, helping = ½. Past ${DR2} sets in one session adds little.</p></div>
   ${red.length?`<div class="card"><h2>Too much for one day</h2>${red.map(([ex,v])=>`<p class="note" style="margin:0 0 6px"><b>${esc(ex)}</b>: ${v.n} set${v.n>1?'s':''} after ${esc(v.g.join(', '))} already passed ${DR2} sets. Move ${v.n>1?'them':'it'} to another day.</p>`).join('')}</div>`:''}
   ${fuelTxt(s)?`<div class="fchips">${fuelTxt(s).split(' · ').map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
   <div class="card"><h2>Per exercise</h2>
-   ${Object.entries(by).map(([ex,n])=>{const d=exiFor(ex);const m=d?{p:d[1],s:d[2]}:exMus(ex),pr=[...new Set(m.p.map(regOf).filter(Boolean))].map(r=>BMN[r]),hr=[...new Set(m.s.map(regOf).filter(Boolean))].map(r=>BMN[r]).filter(x=>!pr.includes(x));
+   ${Object.entries(by).map(([ex,n])=>{const d=exiFor(ex);const m=d?{p:d[1],s:d[2]}:exMus(ex),pr=[...new Set(regsOf(m.p))].map(r=>BMN[r]),hr=[...new Set(regsOf(m.s))].map(r=>BMN[r]).filter(x=>!pr.includes(x));
      return `<details class="pex"><summary><span class="pexm">${exMap(ex)}</span><span class="pexn"><b>${esc(ex)}</b><small>${n} set${n>1?'s':''} · ${esc(pr.join(', ')||'')}</small></span></summary>
       <div class="pexb">${pr.length?`<div><small>Main</small><b>${esc(pr.join(', '))}</b></div>`:''}${hr.length?`<div><small>Helping</small><b>${esc(hr.join(', '))}</b></div>`:''}
       ${d&&d[0].length?`<div><small>Joint actions</small><b>${esc(d[0].map(a=>(ACTX[a]||[a])[0]).join(' · '))}</b></div>`:''}
@@ -2737,7 +2741,7 @@ async function deleteAccount(){if(!ACCT||!fbAuth||!fbAuth.currentUser)return;con
     document.body.innerHTML='<main style="padding:40px 24px;font:17px/1.5 -apple-system,sans-serif"><h1>Account deleted</h1><p>Your account and data have been deleted. Thanks for trying Gym Logging.</p></main>'}
   catch(e){if(e&&e.code==='auth/requires-recent-login'){st('');fopen(`${FHD('Sign in again to finish')}<p class="note" style="margin:0 0 12px">Your data was deleted. For security, Google/Firebase needs a fresh sign-in before removing the login itself. Sign out, sign back in, then tap Delete my account again.</p><button class="btn red" id="delre" style="width:100%">Sign out now</button>`)}else st('Couldn’t finish: '+(e.code||e.message||e)+'. Try again with internet.')}}
 function exMus(ex){const d=(typeof exiS==='function'&&exiS(S,ex))||null;if(d)return {p:d[1]||[],s:d[2]||[]};const l=typeof libById==='function'&&photoId(ex)?libById(photoId(ex)):null;return l?{p:l.mu||[],s:l.se||[]}:{p:[],s:[]}}
-function exRegs(ex){const m=exMus(ex),p=new Set(m.p.map(regOf).filter(Boolean)),s=new Set(m.s.map(regOf).filter(r=>r&&!p.has(r)));return {p,s}}
+function exRegs(ex){const m=exMus(ex),p=new Set(regsOf(m.p)),s=new Set(regsOf(m.s).filter(r=>!p.has(r)));return {p,s}}
 function exMap(ex,view){const {p,s}=exRegs(ex);if(!p.size&&!s.size)return '';const f={};s.forEach(r=>f[r]='var(--bm2)');p.forEach(r=>f[r]='var(--bm1)');
   if(!view){let fb=0,bb=0;p.forEach(r=>{if(BMBACK.has(r))bb+=2;if(BMFRONT.has(r))fb+=2});s.forEach(r=>{if(BMBACK.has(r))bb++;if(BMFRONT.has(r))fb++});view=bb>fb?'back':'front'}
   return bodySVG(f,view,new Set(),'',bmZoom(new Set([...p,...s])))}
