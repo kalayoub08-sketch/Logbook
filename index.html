@@ -459,7 +459,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v73</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v74</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Gym</button><button data-sec="food"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 12v9M17 3c-1.8 0-3 2.2-3 5.2 0 2.4 1.2 3.8 3 3.8v9"/></svg></span>Macros</button><button data-sec="team"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6M16 4.6a3.5 3.5 0 0 1 0 6.8M18.6 14.6c1.6.9 2.6 2.7 2.9 5.4"/></svg></span>Social</button></nav>
@@ -933,7 +933,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v73</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v74</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1902,7 +1902,7 @@ function renderToday(){const d=fday(),T=S.macroT,tot=dayTot(d),es=(S.food||[]).f
    <div class="card fsum"><div class="fk"><div><span class="fbig">${r0(tot.kcal)}</span><small>${T?` / ${r0(T.kcal)} kcal`:' kcal'}</small></div>${T?`<div class="fleft ${left<0?'neg':''}"><b>${r0(Math.abs(left))}</b><small>${left<0?'over':'left'}</small></div>`:''}</div>
     ${T?`<div class="mbg big"><i class="k${tot.kcal>T.kcal*1.05?' over':''}" style="width:${Math.min(100,tot.kcal/T.kcal*100)}%"></i></div>`:''}
     ${bar('Protein',tot.p,T&&T.p,'p')}${bar('Carbs',tot.c,T&&T.c,'c')}${bar('Fat',tot.f,T&&T.f,'f')}
-    <div class="fsact">${es.length?`<button class="mini" data-fnum="1">${ic('chart',15)} Breakdown</button>`:''}${T?`<button class="mini" id="ftset">Edit targets</button>`:''}</div></div>
+    <div class="fsact">${es.length?`<button class="mini" data-fnum="1">${ic('chart',15)} Breakdown</button>`:''}${T?`<button class="mini" id="ftset">Edit targets</button>`:''}<button class="mini" data-calc>${ic('target',15)} Calculate</button></div></div>
    ${T?'':`<div class="card"><div class="lh"><div><b class="ich">${ic('target',18)}Set your daily targets</b><div class="note" style="margin:2px 0 0">Find your maintenance and pick cut, maintain or bulk</div></div><button class="mini" data-calc>Calculate</button></div></div>`}
    ${FMEALS.map(m=>{const xs=es.filter(e=>e.meal===m);
      return `<div class="card fmeal">${mealHead(m,xs,tot)}
@@ -2350,7 +2350,7 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.calc!==undefined)return calcSheet();
   if(d.mic)return micSheet(fday(),d.mic);
   if(b.id==='ftsave'){const t={};['kcal','p','c','f'].forEach(k=>t[k]=Math.max(0,Math.round(fnum($('ft_'+k).value)||0)));if(!t.kcal)return toast('Enter calories');S.macroT=t;persistS();renderFood();toast('Targets saved','ok');return}
-  if(b.id==='ftset'){fopen(`${FHD('Daily targets')}${tForm(S.macroT||suggestT())}<button class="ghost" data-calc style="width:100%">Calculate from my stats</button>`);return}
+  if(b.id==='ftset'){fopen(`${FHD('Daily targets')}<button class="btn red" data-calc style="width:100%;margin-bottom:10px">Calculate my calories</button>${tForm(S.macroT||suggestT())}`);return}
   if(d.fa)FMEAL=null;
   if(d.fa==='scan')return openScan();
   if(d.fa==='label')return notFound('','','Snap the nutrition facts on the pack.');
