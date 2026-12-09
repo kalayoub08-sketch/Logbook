@@ -433,12 +433,17 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 #xp{display:flex;align-items:stretch;justify-content:center;padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))}
 #xp .xpbox{height:auto;max-height:100%;min-height:0;flex:1 1 auto;max-width:520px}#xl{min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .bm{contain:content}.bmp{will-change:opacity}
+.fsw{position:relative;overflow:hidden;border-radius:12px;margin:2px 0}.fsw .fitem{position:relative;z-index:1;background:var(--card);touch-action:pan-y;transition:transform .2s ease;width:100%}
+.fswa{position:absolute;top:0;right:0;bottom:0;display:flex;width:152px}.fswa button{flex:1;border:0;border-radius:0;min-height:0;height:100%;color:#fff;font-weight:600;font-size:14px;padding:0}
+.fswm{background:#4f6175}.fsw .fswa{opacity:0}.fsw.sw .fswa,.fsw.open .fswa{opacity:1}.fswd{background:var(--red)}
+.fmvpop{position:fixed;z-index:65;min-width:160px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:6px;display:flex;flex-direction:column}
+.fmvpop .fmvh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:6px 10px 4px}.fmvpop button{background:none;border:0;text-align:left;min-height:44px;padding:0 10px;border-radius:10px;font-size:15.5px;font-weight:600;color:var(--ink)}.fmvpop button:active{background:var(--soft)}
 </style>
 </head>
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v67</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v68</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb" id="hb" aria-label="Menu"><i></i><i></i><i></i></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava" id="ava" aria-label="My profile"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Gym</button><button data-sec="food"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M7 12v9M17 3c-1.8 0-3 2.2-3 5.2 0 2.4 1.2 3.8 3 3.8v9"/></svg></span>Macros</button><button data-sec="team"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6M16 4.6a3.5 3.5 0 0 1 0 6.8M18.6 14.6c1.6.9 2.6 2.7 2.9 5.4"/></svg></span>Social</button></nav>
@@ -508,6 +513,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
     <div class="card" style="margin-top:10px"><b>Import from Hevy or another app</b><div class="note" style="margin:2px 0 8px">Export a CSV from the other app, then pick it here</div><label class="ghost upl" style="margin:0">Choose CSV file<input id="hv" type="file" accept=".csv,text/csv" hidden></label><div class="status" id="hvs"></div></div>
   </section>
 </div>
+<div class="fmvpop hide" id="fmvpop"></div>
 <div class="drw hide" id="drw"><div class="drin" id="drin"></div></div>
 <div class="toast hide" id="toast"></div>
 <div class="fov hide" id="fov"><div class="fin" id="fin"></div></div>
@@ -911,7 +917,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v67</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v68</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1884,7 +1890,7 @@ function renderToday(){const d=fday(),T=S.macroT,tot=dayTot(d),es=(S.food||[]).f
    ${T?'':`<div class="card"><div class="lh"><div><b class="ich">${ic('target',18)}Set your daily targets</b><div class="note" style="margin:2px 0 0">Calories and macros from your weight and phase</div></div><button class="mini" id="ftset">Set</button></div></div>`}
    ${FMEALS.map(m=>{const xs=es.filter(e=>e.meal===m);
      return `<div class="card fmeal">${mealHead(m,xs,tot)}
-      ${xs.map(e=>{const x=fmac(e);return `<button class="fitem" data-fe="${e.id}"><span><b>${esc(fname(e))}</b><small>${esc(famt(e))} · P ${r0(x.p)} · C ${r0(x.c)} · F ${r0(x.f)}${(()=>{const mi=fmic(e);return mi&&mi.caf>0?` · caffeine ${r0(mi.caf)} mg`:''})()}</small></span><span class="fkc">${r0(x.kcal)}</span></button>`}).join('')||`<div class="note" style="margin:4px 0 0">Nothing yet</div>`}${(()=>{const u=d<=today()?usualFor(m,d,3):[];return u.length?`<div class="fqcs fqin">${u.map(e=>qchip(e,m)).join('')}</div>`:''})()}<button class="fmadd" data-fmadd="${m}">+ Add food</button></div>`}).join('')}${cafCard(d)}${micCard(d)}${suppCard(d)}
+      ${xs.map(e=>{const x=fmac(e);return `<div class="fsw" data-sw="${e.id}"><div class="fswa"><button class="fswm" data-fmv="${e.id}">Move</button><button class="fswd" data-fdel="${e.id}">Delete</button></div><button class="fitem" data-fe="${e.id}"><span><b>${esc(fname(e))}</b><small>${esc(famt(e))} · P ${r0(x.p)} · C ${r0(x.c)} · F ${r0(x.f)}${(()=>{const mi=fmic(e);return mi&&mi.caf>0?` · caffeine ${r0(mi.caf)} mg`:''})()}</small></span><span class="fkc">${r0(x.kcal)}</span></button></div>`}).join('')||`<div class="note" style="margin:4px 0 0">Nothing yet</div>`}${(()=>{const u=d<=today()?usualFor(m,d,3):[];return u.length?`<div class="fqcs fqin">${u.map(e=>qchip(e,m)).join('')}</div>`:''})()}<button class="fmadd" data-fmadd="${m}">+ Add food</button></div>`}).join('')}${cafCard(d)}${micCard(d)}${suppCard(d)}
    <button class="fab" data-fmadd="${mealNow()}" aria-label="Add food">+</button>`}
 function usualFor(m,day,n){const cut=new Date(Date.now()-45*864e5).toLocaleDateString('en-CA'),cnt={},last={};
   (S.food||[]).forEach(e=>{if(e.k&&e.meal===m&&e.date>=cut&&S.foods&&S.foods[e.k]){cnt[e.k]=(cnt[e.k]||0)+1;last[e.k]=e}});
@@ -2300,7 +2306,10 @@ $('food').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
   if(d.spall){S.food=S.food||[];(S.supps||[]).forEach(x=>{if(isDue(x,fday())&&!takenOn(x,fday()))S.food.push({id:fid(),date:fday(),meal:'Supplements',sp:x.id,amt:x.dose||1})});persistS();renderFood();toast('Today’s pills taken','ok');return}
   if(d.pbx){const [id,k]=d.pbx.split('|'),x=(S.supps||[]).find(v=>v.id===id);if(!x)return;S.food=S.food||[];const ex=S.food.filter(e=>e.date===k&&e.sp===id);if(ex.length)S.food=S.food.filter(e=>!ex.includes(e));else S.food.push({id:fid(),date:k,meal:'Supplements',sp:id,amt:x.dose||1});persistS();renderFood();return}
   if(d.fedit)return foodEdit(d.fedit);
-  if(d.fe){const en=(S.food||[]).find(x=>x.id===d.fe);if(!en)return;if(en.q){if(confirm('Delete '+en.q.n+'?')){S.food=S.food.filter(x=>x!==en);persistS();renderFood()}return}amountSheet(en.k,en.id)}});
+  if(d.fdel){const en=(S.food||[]).find(x=>x.id===d.fdel);if(!en)return;const i=S.food.indexOf(en);S.food.splice(i,1);persistS();renderFood();toast(`Deleted ${fname(en).slice(0,24)} · Undo`,'ok',()=>{S.food.splice(Math.min(i,S.food.length),0,en);persistS();renderFood()});return}
+  if(d.fmv){const en=(S.food||[]).find(x=>x.id===d.fmv);if(!en)return;const r=b.getBoundingClientRect(),pop=$('fmvpop');pop.innerHTML=`<div class="fmvh">Move to</div>${FMEALS.filter(m=>m!==en.meal).map(m=>`<button data-fmto="${m}" data-fid="${en.id}">${m}</button>`).join('')}`;
+    pop.classList.remove('hide');const ph=pop.offsetHeight,top=r.bottom+6+ph>innerHeight-80?r.top-ph-6:r.bottom+6;pop.style.top=Math.max(8,top)+'px';pop.style.right=Math.max(8,innerWidth-r.right)+'px';return}
+  if(d.fe){if(SWOPEN){swClose();return}const en=(S.food||[]).find(x=>x.id===d.fe);if(!en)return;if(en.q){if(confirm('Delete '+en.q.n+'?')){S.food=S.food.filter(x=>x!==en);persistS();renderFood()}return}amountSheet(en.k,en.id)}});
 $('fov').addEventListener('click',e=>{if(e.target===$('fov'))return fclose();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.fx!==undefined)return fclose();
   if(d.pclose&&d.pview){fclose();PVIEW=d.pview;STAB='feed';ls.set('tt_stab','feed');tab='team';render();window.scrollTo(0,0);return}
@@ -2758,6 +2767,21 @@ function openDrawer(){drawDrawer();$('drw').classList.remove('hide');document.bo
 function closeDrawer(){$('drw').classList.add('hide');document.body.style.overflow=''}
 function goTo(t,extra){tab=t;if(t==='log'||t==='prog'||t==='hist')ls.set('tt_gtab',t);ls.set('tt_tab',t);if(extra)extra();render();window.scrollTo(0,0)}
 $('hb').addEventListener('click',openDrawer);
+/* swipe left on food rows */
+let SWOPEN=null,SWG=null;const SWW=152;
+function swClose(){if(SWOPEN){const w=SWOPEN;w.querySelector('.fitem').style.transform='';w.classList.remove('open');setTimeout(()=>w.classList.remove('sw'),220);SWOPEN=null}}
+(()=>{const box=$('food');
+  box.addEventListener('pointerdown',e=>{const it=e.target.closest('.fsw .fitem');if(!it)return;const w=it.parentNode;if(SWOPEN&&SWOPEN!==w)swClose();SWG={w,it,x0:e.clientX,y0:e.clientY,base:w.classList.contains('open')?-SWW:0,dx:0,on:false}});
+  box.addEventListener('pointermove',e=>{if(!SWG)return;const dx=e.clientX-SWG.x0,dy=e.clientY-SWG.y0;if(!SWG.on){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){SWG.on=true;SWG.w.classList.add('sw');SWG.it.style.transition='none';try{SWG.it.setPointerCapture(e.pointerId)}catch(_){}}else if(Math.abs(dy)>10){SWG=null;return}else return}
+    SWG.dx=dx;const x=Math.max(-SWW-24,Math.min(0,SWG.base+dx));SWG.it.style.transform=`translateX(${x}px)`});
+  const up=()=>{if(!SWG)return;const g=SWG;SWG=null;g.it.style.transition='';if(!g.on)return;const fin=g.base+g.dx;
+    if(fin<-SWW/2){g.it.style.transform=`translateX(${-SWW}px)`;g.w.classList.add('open');SWOPEN=g.w}else{g.it.style.transform='';g.w.classList.remove('open');setTimeout(()=>g.w.classList.remove('sw'),220);if(SWOPEN===g.w)SWOPEN=null}
+    g.it.dataset.noclick='1';setTimeout(()=>{delete g.it.dataset.noclick},350)};
+  box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+  box.addEventListener('click',e=>{const it=e.target.closest('.fitem[data-noclick]');if(it){e.stopPropagation();e.preventDefault()}},true)})();
+document.addEventListener('click',e=>{const pop=$('fmvpop');const t=e.target.closest('[data-fmto]');if(t){const en=(S.food||[]).find(x=>x.id===t.dataset.fid);pop.classList.add('hide');if(en){en.meal=t.dataset.fmto;persistS();SWOPEN=null;renderFood();toast('Moved to '+en.meal,'ok')}return}
+  if(!pop.classList.contains('hide')&&!e.target.closest('#fmvpop')&&!e.target.closest('[data-fmv]'))pop.classList.add('hide');
+  if(SWOPEN&&!e.target.closest('.fsw'))swClose()});
 $('toast').addEventListener('click',()=>{if(!UNDO)return;if(typeof UNDO==='function'){const f=UNDO;UNDO=null;f();return}const id=UNDO;UNDO=null;S.food=(S.food||[]).filter(e=>e.id!==id);persistS();renderFood();toast('Removed')});
 $('drw').addEventListener('click',e=>{if(e.target===$('drw'))return closeDrawer();const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;closeDrawer();
   if(['log','prog','body','hist','set'].includes(g))return goTo(g);
