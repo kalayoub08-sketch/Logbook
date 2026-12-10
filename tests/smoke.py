@@ -25,14 +25,15 @@ async def main():
         await pg.goto(URL); await pg.wait_for_timeout(1000)
 
         # navigation
-        for sec in ['gym', 'food', 'team', 'gym']:
+        check(await pg.locator('[data-sec="food"]').count() == 0, 'food tab removed')
+        for sec in ['gym', 'prog', 'me', 'gym']:
             await pg.click(f'[data-sec="{sec}"]'); await pg.wait_for_timeout(200)
-        await pg.click('#hb'); await pg.wait_for_timeout(250)
-        check(await pg.is_visible('#drw'), 'menu drawer opens')
-        await pg.evaluate("document.getElementById('drw').click()"); await pg.wait_for_timeout(150)
+        await pg.click('[data-sec="me"]'); await pg.wait_for_timeout(200)
+        check(await pg.locator('#v-me [data-go="set"]').count() == 1, 'Me hub lists settings')
+        await pg.click('[data-sec="gym"]'); await pg.wait_for_timeout(200)
 
         # workout: start, one-tap prefilled set, safety confirm, finish
-        await pg.click('[data-t="log"]'); await pg.click('#tstart'); await pg.wait_for_timeout(300)
+        await pg.locator('#tstart').first.click(); await pg.wait_for_timeout(300)
         if not await pg.locator('[data-addrow]').count():
             await pg.click('#addbtn'); await pg.wait_for_timeout(400); await pg.fill('#xq', 'bench press'); await pg.wait_for_timeout(400)
             await pg.locator('#xl [data-xn]').first.click(); await pg.wait_for_timeout(300)
@@ -43,45 +44,35 @@ async def main():
         check(await pg.input_value('#w0') == '60', 'next set pre-fills last numbers')
         await pg.locator('[data-add]').first.click(); await pg.wait_for_timeout(250)
         n = await pg.locator('.sr.ok').count(); check(n == 2, f'two sets logged ({n})')
-        days = await pg.eval_on_selector_all('#days [data-d]:not(.on)', 'e=>e.map(x=>x.dataset.d)')
-        if days:
-            await pg.click(f'#days [data-d="{days[0]}"]'); await pg.wait_for_timeout(200)
+        check(not await pg.is_visible('#days'), 'day switch hidden during workout')
+        await pg.click('#tmore'); await pg.wait_for_timeout(200)
+        if await pg.locator('#fin [data-tsw]').count():
+            await pg.locator('#fin [data-tsw]').first.click(); await pg.wait_for_timeout(200)
             check(await pg.is_visible('#sreset'), 'switching day mid-workout asks first')
             await pg.click('#fin [data-fx]'); await pg.wait_for_timeout(150)
             check(await pg.locator('.sr.ok').count() == 2, 'sets kept after Keep my workout')
-        await pg.click('#clear'); await pg.wait_for_timeout(150)
-        check(await pg.is_visible('#sreset'), 'Clear asks first'); await pg.click('#fin [data-fx]')
+            await pg.click('#tmore'); await pg.wait_for_timeout(200)
+        await pg.click('#fin [data-tdis]'); await pg.wait_for_timeout(150)
+        check(await pg.is_visible('#sreset'), 'Discard asks first'); await pg.click('#fin [data-fx]')
         await pg.reload(); await pg.wait_for_timeout(800)
         check(await pg.locator('.sr.ok').count() == 2, 'workout survives reload')
         await pg.click('#finish'); await pg.wait_for_timeout(300); await pg.click('#csave'); await pg.wait_for_timeout(900)
         check(await pg.is_visible('#planyes'), 'changed exercises asks to save as new plan')
         if await pg.is_visible('#planyes'): await pg.click('#planyes'); await pg.wait_for_timeout(300)
-        await pg.click('[data-sec="gym"]'); await pg.click('[data-t="hist"]'); await pg.wait_for_timeout(300)
+        await pg.click('[data-sec="prog"]'); await pg.click('[data-t="hist"]'); await pg.wait_for_timeout(300)
         check(await pg.locator('#hist details').count() == 1, 'finished workout in history')
         await pg.locator('#hist details').first.click(); await pg.locator('[data-sedit]').first.click(); await pg.wait_for_timeout(200)
         await pg.fill('#se_w', '50'); await pg.fill('#se_r', '10'); await pg.click('#se_add'); await pg.wait_for_timeout(300)
         check(await pg.locator('#fin [data-sesdel]').count() == 3, 'can add a missing set to a past workout')
         await pg.click('#fin [data-fx]')
 
-        # food: + button, search, add; Chipotle builder
-        await pg.click('[data-sec="food"]'); await pg.wait_for_timeout(300)
-        await pg.click('.fab'); await pg.wait_for_timeout(1200)
-        await pg.fill('#fq', 'turkey cheddar'); await pg.dispatch_event('#fq', 'input'); await pg.wait_for_timeout(600)
-        if await pg.locator('[data-frs="r0"]').count():
-            await pg.click('[data-frs="r0"]'); await pg.wait_for_timeout(200); await pg.click('#fadd'); await pg.wait_for_timeout(300)
-        check(await pg.locator('[data-fe]').count() >= 1, 'food search and add works')
-        await pg.locator('[data-fmadd]').first.click(); await pg.wait_for_timeout(300)
-        check(await pg.locator('#fin [data-fa="chip"]').count() == 0, 'restaurant builders removed')
-        await pg.click('#fin [data-fx]'); await pg.wait_for_timeout(200)
-
         # weekly volume map on Progress
-        await pg.click('[data-sec="gym"]'); await pg.click('[data-t="prog"]'); await pg.wait_for_timeout(300)
+        await pg.click('[data-sec="prog"]'); await pg.click('[data-t="prog"]'); await pg.wait_for_timeout(300)
         check(await pg.locator('#wvol .bm').count() == 1, 'weekly volume body map shows')
 
         # settings + legal
-        await pg.click('#hb'); await pg.wait_for_timeout(250)
-        await pg.evaluate("document.querySelectorAll('#drin details').forEach(d=>d.open=true)")
-        await pg.click('[data-go="set"]'); await pg.wait_for_timeout(300)
+        await pg.click('[data-sec="me"]'); await pg.wait_for_timeout(250)
+        await pg.click('#v-me [data-go="set"]'); await pg.wait_for_timeout(300)
         check(await pg.locator('a[href="privacy.html"]').count() >= 1, 'privacy policy linked')
 
         check(not errs, f'no JavaScript errors {errs[:3]}')
