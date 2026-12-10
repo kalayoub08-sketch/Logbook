@@ -486,7 +486,7 @@ select.tin{width:100%;min-height:42px;border-radius:10px;border:1px solid var(--
 <body>
 <div class="zoom hide" id="zoom"><img id="zimg" alt="Screenshot"></div>
 <div class="pick hide" id="modepick"><div><h1>Fahad</h1><p>What do you train?</p><button class="btn red" data-mode="bodybuilding">Bodybuilding</button><button class="btn" data-mode="crossfit">Functional Fitness</button></div></div>
-<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v78</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
+<div class="pick hide" id="pick"><div><h1>Gym Logging</h1><small id="ver">v79</small><p>Who's training?</p><button class="btn red" data-p="ayoub">Ayoub</button><button class="btn" data-p="shuaib">Shuaib</button><button class="btn" data-p="fahad">Fahad</button><button class="ghost" data-p="test" style="min-height:52px">Test mode (fake data, nothing saved)</button></div></div>
 <div class="wrap">
   <div class="top"><button class="hb vh" id="hb" aria-label="Back"><b>‹</b></button><div class="ttl"><h1 id="ttl">Gym</h1><small id="ttls"></small></div><button class="ava vh" id="ava" aria-label="My profile"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></button><input id="avaf" type="file" accept="image/*" hidden></div>
   <nav class="secs" id="secs"><button data-sec="gym"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></span>Train</button><button data-sec="prog"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Progress</button><button data-sec="me"><span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>Me</button></nav>
@@ -811,7 +811,7 @@ const logged=()=>{const m={};sorted().forEach(s=>s.sets.forEach(t=>m[t.ex]=s.dat
 function alts(ex,list){const g=MUS[ex],m=logged();if(!g)return [];
   return Object.keys(m).filter(e=>MUS[e]===g&&e!==ex&&!list.includes(e)).sort((a,b)=>m[a]<m[b]?1:-1)}
 function replaceEx(cur,nw){const k=Object.keys(D.swaps).find(k=>D.swaps[k]===cur);
-  if(k)D.swaps[k]=nw;else if(D.extra.includes(cur))D.extra[D.extra.indexOf(cur)]=nw;else D.swaps[cur]=nw;openSwap=-1;keepD();renderLog()}
+  if(k)D.swaps[k]=nw;else if(D.extra.includes(cur))D.extra[D.extra.indexOf(cur)]=nw;else D.swaps[cur]=nw;if(D.order&&D.order.includes(cur))D.order=D.order.map(e=>e===cur?nw:e);openSwap=-1;keepD();renderLog()}
 function plan(){
   const ss=sorted().filter(s=>s.day===D.day);const last=ss[ss.length-1];
   const base=CF()?(D.started?[...new Set(D.plan.map(p=>p.ex))]:[]):D.cx?D.cx:(S.dayPlan&&S.dayPlan[D.day]&&S.dayPlan[D.day].length)?S.dayPlan[D.day]:last?[...new Set(last.sets.map(t=>t.ex))]:tmpl(D.day).map(x=>x.ex);
@@ -961,7 +961,7 @@ function renderCoach(){
     $('coach').innerHTML=`<div class="card"><h2>Today's workout</h2>
       <div class="seg2" id="kind"><button data-k="class" class="${D.kind!=='pt'?'on':''}">Class</button><button data-k="pt" class="${D.kind==='pt'?'on':''}">Personal coaching</button></div>
       <label for="cmsg" style="margin-top:12px">Paste coach's message</label><textarea id="cmsg" rows="7" placeholder="e.g.\nStrength: Back squat 5x5 @ 75%\nAMRAP 12:\n10 wall balls 9kg\n10 box jumps\n200m run">${esc(D.msg||'')}</textarea>
-      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v78</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
+      <label class="ghost upl">\ud83d\udcf7 Add screenshot <small style="margin-left:6px">v79</small><input id="cimg" type="file" accept="image/*" multiple style="display:none"></label>
       <div id="cthumbs">${imgsHTML()}</div>
       <div class="status" id="cst"></div>
       <button class="btn red" id="cbuild" style="width:100%;margin-top:8px">Build workout</button></div>`;
@@ -1387,14 +1387,15 @@ $('lifts').addEventListener('click',e=>{if(CF())return;
   else if(ds.sedx!==undefined)editSet(+ds.sedx);
   else if(ds.rest){exs(ex).rest=+ds.rest;persistS();renderLog()}
 });
-(()=>{let dr=null;const box=$('lifts');
+(()=>{let dr=null,dmove=null;const box=$('lifts');
   box.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-drag]');if(!h||CF())return;const it=h.closest('[data-pi],.card.lift[data-i]');if(!it)return;e.preventDefault();
     const sel=it.dataset.pi!==undefined?'[data-pi]':'.card.lift[data-i]',items=[...it.parentNode.querySelectorAll(':scope > '+sel)],from=items.indexOf(it);
-    const rects=items.map(x=>x.getBoundingClientRect()),gap=items.length>1?rects[1].top-rects[0].bottom:8;dr={it,items,from,to:from,y0:e.clientY,rects,hh:rects[from].height+gap,pi:it.dataset.pi!==undefined};
-    it.classList.add('dragging');try{h.setPointerCapture(e.pointerId)}catch(_){}navigator.vibrate&&navigator.vibrate(10)});
-  box.addEventListener('pointermove',e=>{if(!dr)return;e.preventDefault();const dy=e.clientY-dr.y0;dr.it.style.transform=`translateY(${dy}px)`;const c=dr.rects[dr.from].top+dr.rects[dr.from].height/2+dy;let to=dr.from;
+    const rects=items.map(x=>x.getBoundingClientRect()),gap=items.length>1?rects[1].top-rects[0].bottom:8;dr={it,items,from,to:from,y0:e.clientY,cy:e.clientY,sy0:scrollY,rects,hh:rects[from].height+gap,pi:it.dataset.pi!==undefined};
+    it.classList.add('dragging');const loop=()=>{if(!dr)return;const top=110,bot=innerHeight-170;let v=0;if(dr.cy<top)v=-Math.min(22,(top-dr.cy)/4+4);else if(dr.cy>bot)v=Math.min(22,(dr.cy-bot)/4+4);if(v){const y=scrollY;scrollBy(0,v);if(scrollY!==y)dmove()}requestAnimationFrame(loop)};requestAnimationFrame(loop);try{h.setPointerCapture(e.pointerId)}catch(_){}navigator.vibrate&&navigator.vibrate(10)});
+  dmove=()=>{const dy=dr.cy-dr.y0+(scrollY-dr.sy0);dr.it.style.transform=`translateY(${dy}px)`;const c=dr.rects[dr.from].top+dr.rects[dr.from].height/2+dy;let to=dr.from;
     dr.rects.forEach((r,k)=>{const m=r.top+r.height/2;if(k<dr.from&&c<m)to=Math.min(to,k);if(k>dr.from&&c>m)to=Math.max(to,k)});dr.to=to;
-    dr.items.forEach((x,k)=>{if(x===dr.it)return;const sh=(dr.from<k&&k<=to)?-dr.hh:(to<=k&&k<dr.from)?dr.hh:0;x.style.transform=sh?`translateY(${sh}px)`:''})});
+    dr.items.forEach((x,k)=>{if(x===dr.it)return;const sh=(dr.from<k&&k<=to)?-dr.hh:(to<=k&&k<dr.from)?dr.hh:0;x.style.transform=sh?`translateY(${sh}px)`:''})};
+  box.addEventListener('pointermove',e=>{if(!dr)return;e.preventDefault();dr.cy=e.clientY;dmove()});
   const end=()=>{if(!dr)return;const d=dr;dr=null;d.items.forEach(x=>{x.style.transform='';x.classList.remove('dragging')});if(d.to===d.from)return;
     const list=JSON.parse(box.dataset.list||'[]'),o=[...list],[m]=o.splice(d.from,1);o.splice(d.to,0,m);if(d.pi)setPlan(o);else{D.order=o;keepD();renderLog()}};
   box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end)})();
